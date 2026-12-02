@@ -11,6 +11,7 @@ body.classical {
 }
 
 .classical .sticky-masthead {
+  margin-block-end: 0;
   background: rgba(243, 245, 239, .96);
   border: 0;
   border-bottom: 1px solid var(--rule);
@@ -30,18 +31,23 @@ body.classical {
 }
 
 .classical .hero {
+  --motto-spacing: clamp(2rem, 5vw, 4.5rem);
   width: min(90%, 82rem);
-  margin: clamp(2.5rem, 7vw, 7rem) auto 0;
+  margin: var(--motto-spacing) auto 0;
   display: grid;
-  gap: 1.15rem clamp(2rem, 5vw, 6rem);
+  gap: var(--motto-spacing);
   text-align: center;
   justify-items: center;
 }
-.classical .hero-motto {
+@media (width > 44rem) {
+  .classical .hero { margin-block-start: calc(var(--motto-spacing) + .65rem); }
+}
+.classical #thinking-music {
   width: min(100%, 72rem);
-  margin: clamp(1.25rem, 3vw, 2.75rem) 0;
+  margin: 0;
   font-family: 'Cormorant SC', var(--body);
-  font-size: calc(clamp(2.45rem, 5vw, 4.65rem) + 45pt);
+  font-weight: 300;
+  font-size: calc(clamp(2.45rem, 5vw, 4.65rem) + 40pt);
   font-style: normal;
   line-height: 1;
   text-align: left;

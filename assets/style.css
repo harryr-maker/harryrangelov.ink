@@ -102,14 +102,10 @@ html:has(.sticky-masthead) { scroll-padding-top: calc(var(--masthead-height, 6re
 .wordmark .wordmark-tree { overflow: visible; }
 .tree-leaf { opacity: 0; fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .wordmark:hover .wordmark-thoughts > span {
-    animation: wordmark-letter .09s steps(1, end) calc(var(--letter-index) * .09s) both;
-  }
   .wordmark:hover .tree-branches { transform-origin: 11px 30px; animation: tree-shake .48s ease-out; }
   .wordmark:hover .tree-leaf { animation: tree-leaf-fall .95s ease-in both; }
   .wordmark:hover .tree-leaf:last-child { animation-delay: .13s; --leaf-drift: 6px; }
 }
-@keyframes wordmark-letter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes tree-shake {
   22% { transform: rotate(-4deg); }
   46% { transform: rotate(3deg); }

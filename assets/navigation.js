@@ -41,6 +41,20 @@ const phrase = motto.textContent;
 const ending = phrase === 'Thinking Music' ? 'ally' : '';
 const fullPhrase = phrase + ending;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const wordmark = masthead.querySelector('.wordmark');
+const wordmarkLetters = [...wordmark.querySelectorAll('.wordmark-thoughts > span')];
+let wordmarkAnimations = [];
+wordmark.addEventListener('pointerenter', (event) => {
+  if (event.pointerType !== 'mouse' || motion.matches) return;
+  for (const animation of wordmarkAnimations) animation.cancel();
+  wordmarkAnimations = wordmarkLetters.map((letter, index) => letter.animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    { duration: 90, delay: index * 90, easing: 'steps(1, end)', fill: 'backwards' }
+  ));
+});
+motion.addEventListener('change', () => {
+  for (const animation of wordmarkAnimations) animation.cancel();
+});
 const typed = document.createElement('span');
 typed.className = 'motto-animated';
 typed.setAttribute('aria-hidden', 'true');
