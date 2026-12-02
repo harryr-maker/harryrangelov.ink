@@ -82,7 +82,6 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) { width: 
   border: 1px solid #8d786e45;
   border-radius: .8rem;
   background: color-mix(in srgb, var(--paper) 87%, transparent);
-  box-shadow: 0 .2rem .8rem #29241f1f;
 }
 .sticky-masthead .section-nav { font-size: calc(1.1rem + 2pt); }
 .sticky-masthead:has(.language-switcher) .section-nav { margin-inline-start: auto; }
@@ -379,7 +378,8 @@ body.monochrome { padding-inline: clamp(1rem, 5vw, 6rem); }
 }
 
 @media (hover: hover) {
-  .classical a:not(.skip, .browse-tags a), .lesson-subheading .heading-with-tree {
+  .classical a:not(.skip, .browse-tags a),
+  .classical :is(.branch-heading, .lesson-subheading) .heading-with-tree {
     text-decoration: none;
     background-image: var(--handwritten-line);
     background-repeat: no-repeat;
@@ -387,23 +387,27 @@ body.monochrome { padding-inline: clamp(1rem, 5vw, 6rem); }
     background-size: 0 3px;
   }
   .classical a:not(.skip, .browse-tags a):is(:hover, :focus-visible),
-  .lesson-subheading :is(h2, h3):hover .heading-with-tree {
+  .lesson-subheading :is(h2, h3):hover .heading-with-tree,
+  .classical .branch-heading:is(:hover, :focus-visible) .heading-with-tree {
     text-decoration: none;
     background-size: 100% 3px;
   }
-  .classical a:not(.skip, .browse-tags a):hover, .lesson-subheading :is(h2, h3):hover .heading-with-tree { text-shadow: 0 .2rem .4rem #221f1d59; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .classical a:not(.skip, .browse-tags a), .lesson-subheading .heading-with-tree {
+  .classical a:not(.skip, .browse-tags a),
+  .classical :is(.branch-heading, .lesson-subheading) .heading-with-tree {
     position: relative;
     top: 0;
-    transition: top .2s ease, text-shadow .2s ease;
+    transition: top .2s ease;
   }
   .classical a:not(.skip, .browse-tags a):is(:hover, :focus-visible),
-  .lesson-subheading :is(h2, h3):hover .heading-with-tree {
-    transition: top .2s ease, text-shadow .2s ease, background-size .32s ease-out;
+  .lesson-subheading :is(h2, h3):hover .heading-with-tree,
+  .classical .branch-heading:is(:hover, :focus-visible) .heading-with-tree {
+    transition: top .2s ease, background-size .32s ease-out;
   }
-  .classical a:not(.skip, .wordmark, .browse-tags a):hover, .lesson-subheading :is(h2, h3):hover .heading-with-tree { top: -.15rem; }
+  .classical a:not(.skip, .wordmark, .browse-tags a):hover,
+  .lesson-subheading :is(h2, h3):hover .heading-with-tree,
+  .classical .branch-heading:hover .heading-with-tree { top: -.15rem; }
 }
 
 .publication-title { position: relative; }
@@ -421,14 +425,9 @@ a:is(:hover, :focus-visible) > .heading-with-tree > .wordmark-tree { opacity: 1;
 .title-with-tree:is(:hover, :focus-visible) .wordmark-tree { opacity: 1; }
 .publication-word, .publication-word > span { display: inline-block; }
 @media (hover: hover) {
-  .publication-text:hover {
-    background-color: #eee5d8;
-    box-shadow: 0 .35rem .9rem #29241f26;
-  }
   .publication-title > a:hover .wordmark-tree { opacity: 1; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .publication-text { transition: box-shadow .2s ease, background-color .2s ease; }
   .publication-title { transition: translate .2s ease; }
   .publication-text:hover .publication-title { translate: .25rem 0; }
   .publication-title:hover .publication-word > span { animation: publication-shiver .26s ease-out; }
@@ -498,7 +497,7 @@ body.classical.article-reader { width: min(94%, 95rem); }
 
 @media (max-width: 64.999rem) {
   .reader-dialog-ready .reader-contents { display: none; }
-  .reader-contents-trigger { position: fixed; z-index: 2; inset: auto 1rem 1rem auto; box-shadow: 0 .2rem .6rem #29241f26; }
+  .reader-contents-trigger { position: fixed; z-index: 2; inset: auto 1rem 1rem auto; }
 }
 
 @media (min-width: 65rem) {
@@ -660,30 +659,21 @@ body.classical.article-reader { width: min(94%, 95rem); }
   .hero-links a, .publication-links a, .contact-button, .back-link, .ongoing-more,
   .publication-type-badge, .browse-tags li, .browse-filters button,
   .reader-contents-trigger, .reader-dialog-header button,
-  .lesson-book-button, .lesson-booking button, .lesson-format label, .seminar-price
+  .lesson-book-button, .lesson-booking button, .lesson-format label
 ) {
   @media (hover: hover) {
-    background-image: var(--handwritten-line);
-    background-repeat: no-repeat;
-    background-position: left .3rem bottom .12rem;
-    background-size: 0 3px;
-
     &:not(:disabled):is(:hover, :focus-visible, :has(:focus-visible)) {
       border-color: var(--accent);
-      background-color: #eee1d4;
-      background-size: calc(100% - .6rem) 3px;
-      box-shadow: 0 .2rem .45rem #221f1d35;
-      text-shadow: 0 .2rem .4rem #221f1d59;
+      background-image: none;
     }
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     &:is(a):hover { top: 0; }
-    transition: translate .2s ease, text-shadow .2s ease, box-shadow .2s ease, background-color .2s ease;
+    transition: translate .2s ease;
 
     &:is(:hover, :focus-visible, :has(:focus-visible)) {
       translate: 0 -.15rem;
-      transition: translate .2s ease, text-shadow .2s ease, box-shadow .2s ease, background-color .2s ease, background-size .32s ease-out;
     }
   }
 }
@@ -709,15 +699,18 @@ body.classical.article-reader { width: min(94%, 95rem); }
 
 .classical .lesson-subheading h2 { font-size: calc(clamp(1.7rem, 3vw, 2.8rem) - 5pt); font-weight: 300; margin: 0; }
 .seminar-page .lesson-prose h3 { font-weight: 300; }
+.seminar-page .lesson-subheading {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  justify-items: start;
+}
+.seminar-page .lesson-book-button { grid-area: 1 / 2; }
 .seminar-price {
-  margin-inline-start: auto;
-  padding: .25rem .45rem;
-  border: 1px solid var(--rule);
-  border-radius: .3rem;
+  grid-column: 1 / -1;
   color: var(--accent);
-  background: var(--paper);
-  font: 700 .875rem/1.2 'Cormorant Unicase', var(--body);
-  cursor: pointer;
+  font: 700 1rem/1.2 var(--body);
+  text-align: start;
 }
 .lesson-prose ol { padding-inline-start: 1.4em; }
 .lesson-prose ol li + li { margin-top: .75em; }
@@ -808,7 +801,7 @@ body.classical.article-reader { width: min(94%, 95rem); }
   .ongoing-panels { min-block-size: 13rem; }
   .research-highlights { padding-block-end: 1.5rem; }
   .classical .section h2 { font-size: clamp(1.7rem, 7vw, 2.3rem); }
-  .classical :is(.hero-links a, .back-link, .lesson-book-button, .seminar-price, .reader-contents-trigger) {
+  .classical :is(.hero-links a, .back-link, .lesson-book-button, .reader-contents-trigger) {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

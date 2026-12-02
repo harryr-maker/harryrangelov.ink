@@ -1,3 +1,8 @@
+// The parent page already filters the pixels of an inline reading panel.
+if (window.self !== window.top) {
+  document.documentElement.classList.add('embedded-edition');
+}
+
 document.addEventListener('pointerdown', () => {
   document.body.setAttribute('data-pointer-focus', '');
 }, { capture: true, passive: true });

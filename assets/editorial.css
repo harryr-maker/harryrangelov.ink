@@ -1,0 +1,249 @@
+/* Editorial edition. Keep interaction styles in the base stylesheet. */
+:root:not(.embedded-edition) { filter: grayscale(50%); }
+
+body.classical {
+  --paper: #f3f5ef;
+  --ink: #24352f;
+  --text-grey: #465850;
+  --accent: #244c41;
+  --rule: #a9b8ac;
+  --heading-font: "Cormorant", Georgia, serif;
+}
+
+.classical .sticky-masthead {
+  background: rgba(243, 245, 239, .96);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .classical .sticky-masthead a.wordmark:hover {
+    background-image: none;
+    text-shadow: none;
+  }
+}
+.classical .wordmark-thoughts { font-family: 'Cormorant SC', var(--body); }
+.classical .sticky-masthead .section-nav > a:not(.phone-navigation-link) {
+  font-size: calc(1em + 3pt);
+}
+
+.classical .hero {
+  width: min(90%, 82rem);
+  margin: clamp(2.5rem, 7vw, 7rem) auto 0;
+  display: grid;
+  gap: 1.15rem clamp(2rem, 5vw, 6rem);
+  text-align: center;
+  justify-items: center;
+}
+.classical .hero-motto {
+  width: min(100%, 72rem);
+  margin: clamp(1.25rem, 3vw, 2.75rem) 0;
+  font-family: 'Cormorant SC', var(--body);
+  font-size: calc(clamp(2.45rem, 5vw, 4.65rem) + 45pt);
+  font-style: normal;
+  line-height: 1;
+  text-align: left;
+}
+.classical .hero-motto .motto-animated::after {
+  position: static;
+  height: 1cap;
+  margin: 0 0 0 .1em;
+  vertical-align: baseline;
+}
+.classical .hero-introduction {
+  width: min(100%, 72rem);
+  margin: 0;
+  text-align: left;
+}
+.classical .hero-introduction p {
+  max-width: none;
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt);
+  line-height: 1.45;
+}
+.classical .hero-links { justify-content: flex-end; }
+
+.classical .about-portrait img {
+  border-radius: 0;
+}
+body.classical:not(.book) #main > :is(.sections, .research-highlights) {
+  width: min(90%, 82rem);
+}
+.classical .research-highlights {
+  background: var(--paper);
+  padding: clamp(1.15rem, 3.6vw, 3.2rem);
+  text-align: center;
+}
+.classical .recent-writing-meta { justify-content: center; }
+.classical .dissertation-panel { text-align: start; }
+.classical .sections { margin-block-start: 2rem; }
+.classical .sections > .section { padding: clamp(1rem, 3vw, 2rem) 0; }
+.classical .sections > .section[hidden] { display: none; }
+.classical .sections > .section::before { display: none; }
+
+.branch-headings {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: .35rem;
+}
+.branch-heading {
+  min-height: 44px;
+  padding: .3rem .1rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 calc(clamp(.93rem, 2.4vw, 2.25rem) + 4pt)/1.05 var(--heading-font);
+  cursor: pointer;
+}
+.branch-canopy {
+  min-height: clamp(24rem, 66vw, 48rem);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .35rem;
+}
+@media (min-width: 48.01rem) {
+  .branch-headings,
+  .branch-canopy { margin-inline: -2.5%; }
+}
+.branch-slot {
+  position: relative;
+  min-width: 0;
+  padding: .5rem .3rem .5rem .75rem;
+}
+.branch-line {
+  position: absolute;
+  inset-block: .35rem;
+  left: calc(50% - 1.55rem);
+  width: 3.1rem;
+  height: calc(100% - .7rem);
+  pointer-events: none;
+  color: var(--accent);
+  opacity: .65;
+}
+.branch-slot:nth-child(even) .branch-line { transform: scaleX(-1); }
+.branch-leaf {
+  position: absolute;
+  top: 8%;
+  left: calc(50% + .55rem);
+  width: 4px;
+  height: 6px;
+  border-radius: 80% 0 80% 0;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.branch-leaf + .branch-leaf {
+  top: 20%;
+  left: calc(50% - .65rem);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .branch-slot[data-shaking] .branch-line {
+    transform-origin: center bottom;
+    animation: branch-shake .48s ease-out;
+  }
+  .branch-slot[data-shaking] .branch-leaf {
+    --leaf-drift: 15px;
+    animation: tree-leaf-fall .95s ease-in both;
+  }
+  .branch-slot[data-shaking] .branch-leaf + .branch-leaf {
+    --leaf-drift: -13px;
+    animation-delay: .13s;
+  }
+  @keyframes branch-shake {
+    22% { rotate: -.5deg; }
+    46% { rotate: .4deg; }
+    70% { rotate: -.2deg; }
+  }
+}
+.branch-slot ul {
+  position: absolute;
+  inset: .35rem 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: calc(clamp(.85rem, 1.65vw, 1.18rem) + 5pt);
+  overflow-wrap: anywhere;
+}
+.branch-slot:has(ul:not([hidden])) { z-index: 1; }
+.branch-slot li {
+  position: absolute;
+  top: var(--twig-height);
+  width: min(11vw, 11rem);
+  transform: translateY(-50%);
+  line-height: 1.15;
+}
+.branch-slot li[data-side="right"] { left: calc(50% + 2.05rem); }
+.branch-slot li[data-side="left"] { right: calc(50% + 2.05rem); text-align: right; }
+@media (prefers-reduced-motion: no-preference) {
+  .branch-slot:not([data-section="music"]) ul:not([hidden]) li {
+    animation: twig-label-reveal .32s ease-out calc(var(--twig-order) * .085s) both;
+  }
+  .branch-slot li[data-side="right"] { --twig-reveal-start: -.65rem; }
+  .branch-slot li[data-side="left"] { --twig-reveal-start: .65rem; }
+  @keyframes twig-label-reveal {
+    from { opacity: 0; translate: var(--twig-reveal-start) 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+.branch-slot[data-section="music"] li[data-side] {
+  inset: 0 0 auto;
+  width: auto;
+  font-size: calc(1em - 2pt);
+  text-align: center;
+  transform: none;
+}
+.branch-slot[data-section="music"]:has(ul:not([hidden])) .branch-line {
+  top: 3rem;
+  height: calc(100% - 3.35rem);
+}
+.sections[data-branch-open] > :is(#music, #about) { padding: 0; }
+.sections[data-branch-open] #music > :is(h2, .music-construction) { display: none; }
+.sections[data-branch-open] #about > :is(h2, .about-details) { display: none; }
+@media (max-width: 48rem) {
+  .branch-canopy:has(ul:not([hidden])) .branch-slot:not(:has(ul:not([hidden]))) { display: none; }
+  .branch-slot:has(ul:not([hidden])) { grid-column: 1 / -1; }
+  .branch-slot[data-section="music"]:has(ul:not([hidden])) { grid-column: 2; }
+  .branch-slot li { width: min(38vw, 11rem); }
+}
+.sections[data-branch-open] > .section[data-branch-preview] {
+  padding: 0;
+}
+.sections > .section[data-branch-preview] > [data-panel="overview"] {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sections[data-branch-open] > .section:not([hidden]) {
+    animation: unfold-branch 320ms ease-out;
+  }
+  @keyframes unfold-branch {
+    from { clip-path: inset(0 42% 65%); opacity: 0; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+}
+
+.classical .sections > .section h2 { font-size: clamp(1.65rem, 2.05vw, 2.35rem); }
+.classical .section .subsection-list { padding-inline-start: 0; }
+.classical .section .subsection-list h3 { font-size: 1.25rem; }
+.classical .music-construction p { text-align: start; font-size: 1rem; }
+.classical .section .about-links { flex-wrap: wrap; }
+.classical.book .book-title { border-block-end: 1px solid var(--rule); }
+.classical.book .book-title h1 { line-height: 1.05; }
+.classical.book .return-masthead { background: var(--paper); }
+.classical.book :is(.reader-rail-label, .reader-prose h2) { color: var(--accent); }
+
+.classical .lesson-prose .teaching-intro {
+  grid-template-columns: minmax(0, 1fr);
+}
+.classical.lesson-page .lesson-subheading .lesson-book-button { opacity: 1; }
+
+.branch-heading .heading-with-tree {
+  display: inline-block;
+  padding-bottom: .15em;
+}

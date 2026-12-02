@@ -80,6 +80,12 @@ function setMottoMotion() {
 setMottoMotion();
 motion.addEventListener('change', setMottoMotion);
 
+const slideDuration = 240;
+const slideOut = (panel, direction) => panel.animate(
+  [{ transform: 'translateX(0)' }, { transform: `translateX(${direction * 105}%)` }],
+  { duration: slideDuration, easing: 'ease-in' }
+).finished;
+
 document.addEventListener('click', async (event) => {
   const link = event.target.closest('[data-show-panel]');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -95,15 +101,11 @@ document.addEventListener('click', async (event) => {
   const returning = next.dataset.panel === 'overview';
   const direction = (section.dataset.slide === 'right' ? 1 : -1) * (returning ? -1 : 1);
   const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const duration = 240;
 
   section.setAttribute('data-animating', '');
   try {
     if (animate) {
-      await current.animate(
-        [{ transform: 'translateX(0)' }, { transform: `translateX(${direction * 105}%)` }],
-        { duration, easing: 'ease-in' }
-      ).finished;
+      await slideOut(current, direction);
     }
     current.hidden = true;
     next.hidden = false;
@@ -120,10 +122,157 @@ document.addEventListener('click', async (event) => {
     if (animate) {
       await next.animate(
         [{ transform: `translateX(${-direction * 105}%)` }, { transform: 'translateX(0)' }],
-        { duration, easing: 'ease-out' }
+        { duration: slideDuration, easing: 'ease-out' }
       ).finished;
     }
   } finally {
     section.removeAttribute('data-animating');
   }
 });
+
+const sections = document.querySelector('.sections');
+const branchHeadings = document.createElement('div');
+branchHeadings.className = 'branch-headings';
+branchHeadings.setAttribute('role', 'group');
+branchHeadings.setAttribute('aria-label', 'Explore the website');
+const canopy = document.createElement('div');
+canopy.className = 'branch-canopy';
+let activeBranch;
+
+const branchPath = `M45 0 L61 12 L40 24 L63 38 L39 53 L60 68 L42 84 L51 100
+  M53 6 L8 2.8 M61 12 L106 7.5 M40 24 L-7 20 M63 38 L105 33
+  M39 53 L-8 48.5 M60 68 L108 62.8 M42 84 L-5 79.5 M47.0625 93 L97 89
+  M83.5 9.75 L90 7.5 M16.5 22 L12 19.8 M84 35.5 L94 35.8
+  M15.5 50.75 L7 51.1 M84 65.4 L91 63 M18.5 81.75 L9 82.1`;
+const bendHeights = [0, 12, 24, 38, 53, 68, 84, 100];
+const bendOffsets = [
+  [0, -1, 1, 0, -1, 1, 0, 0],
+  [0, 1, 0, -1, 1, -1, 0, 0],
+  [0, 0, -1, 1, 0, 1, -1, 0],
+  [0, -1, 0, 1, -1, 0, 1, 0],
+  [0, 1, -1, 0, 1, 0, -1, 0],
+];
+
+function shiftedBendHeight(height, offsets) {
+  const end = bendHeights.findIndex((bend, index) => index > 0 && bend >= height);
+  const start = end - 1;
+  const fraction = (height - bendHeights[start]) / (bendHeights[end] - bendHeights[start]);
+  return height + offsets[start] + fraction * (offsets[end] - offsets[start]);
+}
+
+const branches = [...sections.querySelectorAll(':scope > .section')].map((section, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'branch-heading';
+  const label = document.createElement('span');
+  label.className = 'heading-with-tree';
+  label.textContent = section.querySelector('h2').textContent.trim();
+  button.append(label);
+  button.setAttribute('aria-controls', section.id);
+  button.setAttribute('aria-expanded', 'false');
+  section.hidden = true;
+  branchHeadings.append(button);
+  const slot = document.createElement('div');
+  slot.className = 'branch-slot';
+  slot.dataset.section = section.id;
+  slot.innerHTML = `<svg class="branch-line" viewBox="-12 0 124 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="${branchPath.replace(/([ML]-?[\d.]+ )([\d.]+)/g, (_, x, y) =>
+      x + shiftedBendHeight(Number(y), bendOffsets[index]).toFixed(3))}"
+      fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+      stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <span class="branch-leaf" aria-hidden="true"></span>
+  <span class="branch-leaf" aria-hidden="true"></span>`;
+  canopy.append(slot);
+  button.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') slot.setAttribute('data-shaking', '');
+  });
+  button.addEventListener('pointerleave', () => slot.removeAttribute('data-shaking'));
+
+  const list = section.querySelector('.subsection-list');
+  const preview = document.createElement('ul');
+  preview.hidden = true;
+  const labels = list?.querySelectorAll('h3') ??
+    section.querySelectorAll('.music-construction p, #about > h2 a, .about-links a, .about-contact h3');
+  if (labels.length) {
+    if (list) section.setAttribute('data-branch-preview', '');
+    [...labels].forEach((heading, labelIndex) => {
+      const item = document.createElement('li');
+      item.style.setProperty('--twig-order', labelIndex);
+      // These heights match alternating twig tips in the branch path.
+      item.style.setProperty('--twig-height',
+        `${shiftedBendHeight([7.5, 20, 33, 48.5][labelIndex], bendOffsets[index])}%`);
+      item.dataset.side = (labelIndex + index) % 2 === 0 ? 'right' : 'left';
+      const source = heading.querySelector('a');
+      const label = heading.textContent.trim();
+      if (source) {
+        source.tabIndex = -1;
+        const link = document.createElement('a');
+        link.href = source.href;
+        link.textContent = label;
+        item.append(link);
+      } else if (heading.matches('a, .about-contact h3')) {
+        const link = document.createElement('a');
+        link.href = heading.href ?? heading.parentElement.querySelector('a').href;
+        link.textContent = label;
+        item.append(link);
+      } else {
+        item.textContent = label;
+      }
+      preview.append(item);
+    });
+    slot.append(preview);
+  }
+  const branch = { section, button, preview };
+  button.addEventListener('click', () => {
+    if (activeBranch === branch) {
+      closeBranch();
+      return;
+    }
+    openBranch(branch);
+    branchHeadings.scrollIntoView({
+      block: 'start',
+      behavior: motion.matches ? 'instant' : 'smooth',
+    });
+  });
+  return branch;
+});
+
+function closeBranch() {
+  if (!activeBranch) return;
+  activeBranch.section.hidden = true;
+  activeBranch.preview.hidden = true;
+  activeBranch.button.setAttribute('aria-expanded', 'false');
+  activeBranch = undefined;
+  sections.removeAttribute('data-branch-open');
+}
+
+function openBranch(branch) {
+  if (activeBranch === branch) return;
+  if (activeBranch?.section.contains(document.activeElement)) branch.button.focus({ preventScroll: true });
+  closeBranch();
+  activeBranch = branch;
+  branch.section.hidden = false;
+  branch.preview.hidden = false;
+  branch.button.setAttribute('aria-expanded', 'true');
+  sections.setAttribute('data-branch-open', '');
+}
+
+function revealBranchForHash(hash) {
+  const id = hash.slice(1);
+  const target = document.getElementById(id);
+  const branch = branches.find(({ section }) => section.contains(target));
+  if (branch) openBranch(branch);
+  return branch ? target : null;
+}
+
+sections.prepend(branchHeadings, canopy);
+primaryNavigation.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link) revealBranchForHash(link.hash);
+});
+window.addEventListener('hashchange', () => revealBranchForHash(window.location.hash)?.scrollIntoView());
+const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+if (navigationType !== 'reload') {
+  revealBranchForHash(window.location.hash)?.scrollIntoView();
+}
