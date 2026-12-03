@@ -1,5 +1,5 @@
 // The parent page already filters the pixels of an inline reading panel.
-if (window.self !== window.top) {
+if (window.self !== window.top && window.name !== 'editorial-phone-preview') {
   document.documentElement.classList.add('embedded-edition');
 }
 

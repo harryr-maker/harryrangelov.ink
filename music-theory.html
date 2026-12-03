@@ -6,12 +6,16 @@
 <title>Lessons in Music Theory · Harry Rangelov</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/mobile.css" media="(max-width: 48rem)">
 </head>
 <body class="classical book lesson-page" id="top">
 <a href="#main" class="skip">Skip to content</a>
 
 <header class="masthead return-masthead">
-      <a class="back-link" href="index.html">Back to the Website</a></header>
+      <a class="back-link" href="index.html">Back to the Website</a>
+
+  <div class="edition-languages" role="group" aria-label="Language"><a href="music-theory.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="music-theory.bg.html" lang="bg" hreflang="bg" aria-label="Български">BG</a></div>
+</header>
 <main id="main" tabindex="-1" class="book-main">
   <header class="book-title"><h1>Lessons in Music Theory</h1></header>
   <nav class="reader-contents teaching-contents" aria-label="On this page">
@@ -53,7 +57,11 @@
       </div>
       <form method="dialog"><button type="submit">Close</button></form>
     </div>
-    <form id="lesson-request">
+    <form id="lesson-request" name="music-theory-booking" method="post" action="/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="music-theory-booking">
+      <p hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="lesson">
+      <input type="hidden" name="requested-time">
       <div class="lesson-availability" data-booked-slots="[]">
         <p>Available hours (Sofia time)</p>
         <div class="lesson-week-controls">
@@ -82,6 +90,7 @@
         </p>
         <button type="submit">Send</button>
       </div>
+      <p class="lesson-send-status" role="status"></p>
     </form>
   </dialog>
 </main>

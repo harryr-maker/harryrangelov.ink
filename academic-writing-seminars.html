@@ -6,12 +6,16 @@
 <title>Group Seminars in Academic Writing (for Students) · Harry Rangelov</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/mobile.css" media="(max-width: 48rem)">
 </head>
 <body class="classical book lesson-page seminar-page" id="top">
 <a href="#main" class="skip">Skip to content</a>
 
 <header class="masthead return-masthead">
-      <a class="back-link" href="index.html">Back to the Website</a></header>
+      <a class="back-link" href="index.html">Back to the Website</a>
+
+  <div class="edition-languages" role="group" aria-label="Language"><a href="academic-writing-seminars.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="academic-writing-seminars.bg.html" lang="bg" hreflang="bg" aria-label="Български">BG</a></div>
+</header>
 <main id="main" tabindex="-1" class="book-main">
   <header class="book-title"><h1>Group Seminars in Academic Writing (for Students)</h1></header>
   <nav class="reader-contents teaching-contents" aria-label="On this page">
@@ -28,7 +32,7 @@
 </div>
     </section><div class="lesson-subheading">
     <h2 id="bachelor-students"><button type="button" class="lesson-heading-button" data-book-lesson aria-haspopup="dialog" aria-controls="lesson-booking">For Bachelor Students</button></h2>
-    <p class="seminar-price">5 euro per person for a 2 hour seminar<br>the first lesson is free of charge</p>
+    <p class="seminar-price">7 euro per person for a 2 hour seminar<br>the first lesson is free of charge</p>
     <button type="button" class="lesson-book-button" data-book-lesson aria-haspopup="dialog" aria-controls="lesson-booking">Book an hour</button>
   </div><h3>Bachelor’s Seminar: Seven Foundations of Academic Writing</h3>
 <p>The Bachelor’s seminar introduces the essential practices needed to write a clear, well-organised academic essay. We begin with reading and planning, establishing what a text should argue and how its parts will support that argument before moving towards a complete draft.</p>
@@ -38,7 +42,7 @@
 <p>The aim is to develop a reliable process for moving from a difficult reading or assignment to a planned, argued, and carefully revised essay.</p>
 <div class="lesson-subheading">
     <h2 id="master-students"><button type="button" class="lesson-heading-button" data-book-lesson aria-haspopup="dialog" aria-controls="lesson-booking">For Master Students</button></h2>
-    <p class="seminar-price">5 euro per person for a 2 hour seminar<br>the first lesson is free of charge</p>
+    <p class="seminar-price">7 euro per person for a 2 hour seminar<br>the first lesson is free of charge</p>
     <button type="button" class="lesson-book-button" data-book-lesson aria-haspopup="dialog" aria-controls="lesson-booking">Book an hour</button>
   </div><h3>Master’s Seminar: Seven Pillars of Independent Academic Research and Writing</h3>
 <p>The Master’s seminar develops the greater independence required for substantial philosophical writing. Its central task is to help students locate a meaningful question within an existing field of research and develop a sustained argument of their own.</p>
@@ -57,11 +61,15 @@
           <h2 id="lesson-booking-title">Book a seminar</h2>
           <p class="lesson-booking-selection">for <span id="lesson-booking-subject"></span></p>
         </div>
-        <p class="lesson-booking-price">5 euro per person for a 2 hour seminar<br>the first lesson is free of charge</p>
+        <p class="lesson-booking-price">7 euro per person for a 2 hour seminar<br>the first lesson is free of charge</p>
       </div>
       <form method="dialog"><button type="submit">Close</button></form>
     </div>
-    <form id="lesson-request">
+    <form id="lesson-request" name="academic-writing-seminars-booking" method="post" action="/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="academic-writing-seminars-booking">
+      <p hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="lesson">
+      <input type="hidden" name="requested-time">
       <fieldset class="lesson-format">
         <legend>Seminar time (Sofia time)</legend>
         <label><input type="radio" name="seminar-time" value="Thursday, 17:00–19:00" data-program="Bachelor Students" required> Thursday 17:00–19:00 · Bachelor</label>
@@ -85,6 +93,7 @@
         </p>
         <button type="submit">Send</button>
       </div>
+      <p class="lesson-send-status" role="status"></p>
     </form>
   </dialog>
 </main>

@@ -1,7 +1,16 @@
 const booking = document.querySelector('.lesson-booking');
+function reportBookingVisibility() {
+  if (window.parent === window) return;
+  const parentOrigin = location.protocol === 'file:' ? '*' : location.origin;
+  window.parent.postMessage({ type: 'lesson-booking-visibility', open: booking.open }, parentOrigin);
+}
+booking.addEventListener('close', reportBookingVisibility);
+const bulgarian = document.documentElement.lang === 'bg';
+const bookingLanguage = bulgarian ? 'bg-BG' : 'en-GB';
 const lesson = document.querySelector('#lesson-booking-subject');
 const request = document.querySelector('#lesson-request');
-const emailLink = booking.querySelector('a[href^="mailto:"]');
+const sendButton = request.querySelector('button[type="submit"]');
+const sendStatus = request.querySelector('.lesson-send-status');
 const kind = booking.dataset.bookingKind;
 const availability = booking.querySelector('.lesson-availability');
 const weekGrid = availability?.querySelector('.lesson-week-grid');
@@ -15,10 +24,10 @@ const sofiaClock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
-const dayLabel = new Intl.DateTimeFormat('en-GB', {
+const dayLabel = new Intl.DateTimeFormat(bookingLanguage, {
   weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC',
 });
-const dateLabel = new Intl.DateTimeFormat('en-GB', {
+const dateLabel = new Intl.DateTimeFormat(bookingLanguage, {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
 const hourSlots = Array.from({ length: 6 }, (_, index) => index + 8);
@@ -63,13 +72,16 @@ function renderWeek() {
       button.dataset.state = state.toLowerCase();
       button.disabled = state !== 'Free';
       button.setAttribute('aria-pressed', String(selectedSlot?.key === key));
-      button.setAttribute('aria-label', `${heading.textContent}, ${time}, ${state}`);
-      button.textContent = `${time} · ${state}`;
+      const stateLabel = bulgarian ? { Free: 'Свободен', Booked: 'Зает', Past: 'Изтекъл' }[state] ?? state : state;
+      button.setAttribute('aria-label', `${heading.textContent}, ${time}, ${stateLabel}`);
+      button.textContent = `${time} · ${stateLabel}`;
       button.addEventListener('click', () => {
         weekGrid.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
         button.setAttribute('aria-pressed', 'true');
         selectedSlot = { key, date: dateKey, time };
-        slotStatus.textContent = `Selected: ${dateLabel.format(date)} at ${time} (Sofia time).`;
+        slotStatus.textContent = bulgarian
+          ? `Избран час: ${dateLabel.format(date)} в ${time} (софийско време).`
+          : `Selected: ${dateLabel.format(date)} at ${time} (Sofia time).`;
       });
       column.append(button);
     }
@@ -82,7 +94,7 @@ for (const button of document.querySelectorAll('[data-book-lesson]')) {
     const heading = button.closest('.lesson-subheading');
     const title = button.dataset.lessonSubject ?? heading?.dataset.lessonSubject
       ?? heading.querySelector('.lesson-heading-button').textContent.trim();
-    lesson.textContent = kind === 'seminar' ? title.replace(/^For /, '') : title;
+    lesson.textContent = kind === 'seminar' ? title.replace(/^(For|За) /, '') : title;
     for (const option of seminarTimes) option.checked = option.dataset.program === lesson.textContent;
     if (availability) {
       selectedSlot = undefined;
@@ -93,6 +105,8 @@ for (const button of document.querySelectorAll('[data-book-lesson]')) {
       renderWeek();
     }
     booking.showModal();
+    reportBookingVisibility();
+    if (!sendButton.disabled) sendStatus.textContent = '';
   });
 }
 
@@ -109,38 +123,57 @@ for (const option of seminarTimes) {
 
 contactInput.addEventListener('input', () => contactInput.setCustomValidity(''));
 
-request.addEventListener('submit', (event) => {
+request.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (sendButton.disabled) return;
   const now = sofiaNow();
   if (availability && (!selectedSlot || selectedSlot.key <= `${now.date}T${now.time}`)) {
-    slotStatus.textContent = 'Choose a free hour before opening the email.';
+    slotStatus.textContent = bulgarian ? 'Изберете свободен час, преди да изпратите заявката.' : 'Choose a free hour before sending your request.';
     renderWeek();
     weekGrid.querySelector('button:not(:disabled)')?.focus();
     return;
   }
 
   const fields = new FormData(request);
-  const timeRequest = availability
-    ? `Preferred date and time: ${selectedSlot.date} at ${selectedSlot.time} (Sofia time).`
-    : `Seminar time: ${fields.get('seminar-time')} (Sofia time).`;
   const name = fields.get('name').trim();
   const contact = contactInput.value.trim();
   const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
   const isPhone = /^\+?[\d ().-]+$/.test(contact) && /^(\d{7,15})$/.test(contact.replace(/\D/g, ''));
   if (!isEmail && !isPhone) {
-    contactInput.setCustomValidity('Enter an email address or phone number.');
+    contactInput.setCustomValidity(bulgarian ? 'Въведете имейл адрес или телефонен номер.' : 'Enter an email address or phone number.');
     contactInput.reportValidity();
     return;
   }
-  const message = fields.get('message').trim();
-  const format = fields.get('format');
-  const body = [
-    `I would like to book a ${kind} ${availability ? 'in' : 'for'} ${lesson.textContent}.`,
-    timeRequest,
-    format && `Format: ${format}.`,
-    `Name: ${name}\nContact: ${contact}`,
-    message,
-  ].filter(Boolean).join('\n\n');
-  const subject = encodeURIComponent(`Booking request: ${lesson.textContent}`);
-  location.href = `${emailLink.href}?subject=${subject}&body=${encodeURIComponent(body)}`;
+  fields.set('name', name);
+  fields.set('contact', contact);
+  fields.set('lesson', lesson.textContent.trim());
+  fields.set('requested-time', availability
+    ? `${selectedSlot.date} at ${selectedSlot.time} (Sofia time)`
+    : `${fields.get('seminar-time')} (Sofia time)`);
+
+  sendButton.disabled = true;
+  sendStatus.textContent = bulgarian ? 'Изпращане на заявката…' : 'Sending your booking request…';
+  try {
+    const response = await fetch(request.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(fields).toString(),
+    });
+    if (!response.ok) throw new Error('Booking request failed');
+    request.reset();
+    if (availability) {
+      selectedSlot = undefined;
+      slotStatus.textContent = '';
+      renderWeek();
+    } else {
+      for (const option of seminarTimes) option.checked = option.dataset.program === lesson.textContent;
+    }
+    sendStatus.textContent = bulgarian ? 'Заявката е изпратена. Ще получите отговор за потвърждение.' : 'Request submitted. You’ll receive a reply to confirm your booking.';
+  } catch {
+    sendStatus.textContent = bulgarian
+      ? 'Заявката не беше изпратена. Опитайте отново или използвайте посочените данни за контакт.'
+      : 'Your request could not be sent. Please try again or use the contact details above.';
+  } finally {
+    sendButton.disabled = false;
+  }
 });
