@@ -1,6 +1,14 @@
 /* Editorial edition. Keep interaction styles in the base stylesheet. */
 :root:not(.embedded-edition) { filter: grayscale(50%); }
 
+/* Preserve the desktop layout when the browser shares the screen. */
+@media (44rem < width <= 75rem) and (hover: hover) and (pointer: fine) {
+  :root:not(.embedded-edition) { zoom: .9; }
+}
+@media (44rem < width <= 62rem) and (hover: hover) and (pointer: fine) {
+  :root:not(.embedded-edition) { zoom: .8; }
+}
+
 body.classical {
   --paper: #f3f5ef;
   --ink: #24352f;
@@ -17,7 +25,20 @@ body.classical {
   .lesson-format label
 ) {
   color: var(--editorial-accent);
-  background-color: ButtonFace;
+  background-color: color-mix(in srgb, var(--paper) 97%, var(--ink));
+}
+@media (width > 44rem) {
+  body.classical { color-scheme: light; }
+
+  .classical .lesson-booking .lesson-slot:disabled {
+    background-color: var(--paper);
+    color: var(--text-grey);
+    opacity: 1;
+  }
+  .classical .lesson-booking .lesson-slot[aria-pressed="true"],
+  .classical #lesson-request .lesson-format label:has(:checked) {
+    background-color: color-mix(in srgb, var(--paper) 88%, var(--accent));
+  }
 }
 
 .classical .sticky-masthead {
