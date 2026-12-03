@@ -137,14 +137,18 @@ const branches = [...sections.querySelectorAll(':scope > .section')].map((sectio
   }
   const row = document.createElement('div');
   row.className = 'mobile-branch-row';
-  const branch = { section, button, slot, preview, row };
+  const reveal = document.createElement('div');
+  reveal.className = 'mobile-branch-reveal';
+  reveal.hidden = true;
+  reveal.append(document.createElement('div'));
+  const branch = { section, button, slot, preview, row, reveal };
   button.addEventListener('click', () => {
     if (activeBranch === branch) {
       closeBranch();
       return;
     }
     openBranch(branch);
-    if (section.id !== 'teaching') scrollToBranches();
+    if (!phoneBranches.matches && section.id !== 'teaching') scrollToBranches();
   });
   return branch;
 });
@@ -161,6 +165,7 @@ function closeBranch() {
   if (!activeBranch) return;
   activeBranch.section.hidden = true;
   activeBranch.preview.hidden = true;
+  activeBranch.reveal.hidden = true;
   activeBranch.button.setAttribute('aria-expanded', 'false');
   teachingVisit.hidden = true;
   activeBranch = undefined;
@@ -174,6 +179,7 @@ function openBranch(branch) {
   activeBranch = branch;
   branch.section.hidden = false;
   branch.preview.hidden = false;
+  branch.reveal.hidden = false;
   teachingVisit.hidden = branch.section.id !== 'teaching';
   branch.button.setAttribute('aria-expanded', 'true');
   sections.setAttribute('data-branch-open', '');
@@ -191,9 +197,10 @@ sections.prepend(branchHeadings, teachingVisit, canopy);
 const teachingBranch = branches.find(({ section }) => section.id === 'teaching');
 
 function arrangeBranches() {
-  for (const { button, slot, preview, row } of branches) {
+  for (const { button, slot, preview, row, reveal } of branches) {
     if (phoneBranches.matches) {
-      row.append(button, slot, preview);
+      reveal.firstElementChild.append(preview);
+      row.append(button, slot, reveal);
       canopy.before(row);
     } else {
       branchHeadings.append(button);
@@ -202,7 +209,7 @@ function arrangeBranches() {
       row.remove();
     }
   }
-  if (phoneBranches.matches) teachingBranch.row.insertBefore(teachingVisit, teachingBranch.preview);
+  if (phoneBranches.matches) teachingBranch.reveal.firstElementChild.prepend(teachingVisit);
   else teachingBranch.slot.prepend(teachingVisit);
 }
 

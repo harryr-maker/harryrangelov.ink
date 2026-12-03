@@ -24,13 +24,13 @@
   });
 
   headings.addEventListener('click', (event) => {
-    const link = event.target.closest('.branch-heading:not([data-open-separately])');
+    const link = event.target.closest('.branch-heading');
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey) return;
 
+    if (phone.matches || link.hasAttribute('data-open-separately')) return;
     event.preventDefault();
     if (opening) return;
-    if (phone.matches) history.pushState({ editorialLesson: link.getAttribute('href') }, '');
     void openLesson(link, event.detail === 0);
   });
 
