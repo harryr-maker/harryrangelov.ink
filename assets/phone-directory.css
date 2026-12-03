@@ -1,0 +1,110 @@
+.phone-directory { display: none; }
+
+@media (max-width: 44rem) {
+  .classical .sticky-masthead {
+    inset-block-start: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding-block-start: max(.85rem, env(safe-area-inset-top));
+    box-shadow: none;
+  }
+  .classical .sticky-masthead > .mobile-menu-toggle,
+  .classical .sticky-masthead[data-mobile-menu] > .section-nav {
+    display: none;
+  }
+
+  .lesson-booking .lesson-request-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lesson-request-fields > label {
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .lesson-request-fields > label > input {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .classical #main > .phone-directory {
+    display: block;
+    width: calc(100% - 2rem);
+    max-width: 32rem;
+    margin: 0 auto 2rem;
+  }
+
+  .classical #main > .sections,
+  .classical .opening .hero-links,
+  .classical .teaching-index > .branch-headings {
+    display: none;
+  }
+
+  .phone-directory > :is(details, a) {
+    display: block;
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .phone-directory > :last-child { border-block-end: 1px solid var(--rule); }
+
+  .phone-directory :is(summary, .phone-directory-link) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3.25rem;
+    padding: .7rem .35rem;
+    color: var(--title-color);
+    font-size: 1.65rem;
+    line-height: 1.12;
+    text-align: start;
+  }
+
+  .phone-directory summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .phone-directory summary::-webkit-details-marker { display: none; }
+
+  .phone-directory summary::after {
+    content: "";
+    flex: none;
+    width: .4rem;
+    height: .4rem;
+    border-inline-end: 1px solid;
+    border-block-end: 1px solid;
+    rotate: 45deg;
+  }
+
+  .phone-directory details[open] > summary::after { rotate: 225deg; }
+
+  .phone-directory .phone-directory-link::after {
+    content: "→" / "";
+    flex: none;
+    font-size: 1.1rem;
+  }
+
+  .phone-directory ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 .35rem .65rem 1rem;
+    font-size: 1.22rem;
+    overflow-wrap: anywhere;
+  }
+
+  .phone-directory li > :is(a, span) {
+    display: block;
+    padding-block: .35rem;
+  }
+
+  .phone-directory li a { min-block-size: 44px; }
+
+  .teaching-index-heading::after { display: none; }
+
+  .classical .teaching-index > .phone-directory {
+    display: block;
+    text-align: start;
+  }
+
+  .teaching-index:has(.phone-directory) { padding-block-start: 0; }
+}
