@@ -144,7 +144,7 @@ const branches = [...sections.querySelectorAll(':scope > .section')].map((sectio
       return;
     }
     openBranch(branch);
-    scrollToBranches();
+    if (section.id !== 'teaching') scrollToBranches();
   });
   return branch;
 });
@@ -203,7 +203,7 @@ function arrangeBranches() {
     }
   }
   if (phoneBranches.matches) teachingBranch.row.insertBefore(teachingVisit, teachingBranch.preview);
-  else branchHeadings.after(teachingVisit);
+  else teachingBranch.slot.prepend(teachingVisit);
 }
 
 arrangeBranches();

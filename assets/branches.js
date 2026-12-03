@@ -47,11 +47,6 @@ function createDecorativeBranch(heading, index) {
   heading.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'touch' && isMobileRow()) shakeBranch();
   });
-  slot.addEventListener('click', () => {
-    if (!isMobileRow()) return;
-    shakeBranch();
-    heading.click();
-  });
   slot.addEventListener('animationend', (event) => {
     if (event.target.matches('.branch-leaf:last-of-type')) slot.removeAttribute('data-shaking');
   });
@@ -62,13 +57,4 @@ document.querySelectorAll(".teaching-index .branch-heading").forEach((heading, i
   const branch = createDecorativeBranch(heading, index);
   branch.setAttribute("aria-hidden", "true");
   heading.after(branch);
-});
-
-document.addEventListener('click', (event) => {
-  const row = event.target;
-  if (!matchMedia('(max-width: 44rem)').matches || !row.matches('.mobile-branch-row')) return;
-  const heading = row.querySelector(':scope > .branch-heading');
-  if (event.clientY <= heading.getBoundingClientRect().bottom) {
-    row.querySelector(':scope > .branch-slot')?.click();
-  }
 });

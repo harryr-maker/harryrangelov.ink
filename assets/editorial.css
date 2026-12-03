@@ -57,6 +57,14 @@ body.classical {
 }
 .classical .edition-languages a { text-decoration: none; }
 .edition-languages a[aria-current] { font-weight: 700; }
+.about-title-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: .75rem;
+}
+.about-title-row.about-mobile-title { display: none; }
+.about-title-row > .edition-languages { margin-inline-start: 0; }
 .classical .sticky-masthead .section-nav > a:not(.phone-navigation-link) {
   font-size: calc(1.62em + 4.86pt);
 }
@@ -120,9 +128,11 @@ body.classical {
   text-align: left;
 }
 html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
-html[lang="bg"] .classical #thinking-music:has(> a) {
-  font-size: min(5rem, 8.5cqi);
-  white-space: nowrap;
+@media (width > 44rem) {
+  html[lang="bg"] .classical:not(.teaching-landing) #thinking-music {
+    font-size: min(5rem, 8.5cqi);
+    white-space: nowrap;
+  }
 }
 .classical .hero-motto .motto-animated::after {
   position: static;
@@ -140,12 +150,41 @@ html[lang="bg"] .classical #thinking-music:has(> a) {
   font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt);
   line-height: 1.45;
 }
-.classical #thinking-music > a { text-decoration: none; }
 .classical .teaching-index {
   width: min(90%, 82rem);
   margin-inline: auto;
   padding-block: 1.2rem;
   text-align: center;
+}
+.teaching-index-heading { display: none; }
+@media (max-width: 44rem) {
+  .classical .hero-links > .teaching-desktop-booking { display: none; }
+}
+.booking-directory .book-title { text-align: center; }
+.booking-directory-list {
+  list-style: none;
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  font-size: clamp(1.45rem, 5vw, 1.9rem);
+  line-height: 1.15;
+}
+.booking-directory-list li {
+  display: grid;
+  grid-template-columns: .45em 1fr;
+  gap: .6em;
+  color: var(--title-color);
+}
+.booking-directory-list a { justify-self: start; }
+.booking-directory-list li::before {
+  content: "";
+  width: .4em;
+  height: .23em;
+  margin-block-start: .45em;
+  border-radius: 85% 0 85% 0;
+  background: currentColor;
+  transform: rotate(-25deg);
 }
 .teaching-index .branch-headings {
   --heading-size-adjustment: -1pt;
@@ -173,7 +212,6 @@ html[lang="bg"] .teaching-index .branch-headings { --heading-size-adjustment: -7
   padding-block-start: .85rem;
   text-align: start;
 }
-.teaching-index .teaching-panel-title { display: block; min-height: 0; padding: 0; }
 .teaching-panel .back-link { margin-block: .7rem .35rem; cursor: pointer; }
 .teaching-panel iframe {
   display: block;
@@ -181,13 +219,10 @@ html[lang="bg"] .teaching-index .branch-headings { --heading-size-adjustment: -7
   height: max(24rem, 72vh);
   border: 0;
 }
-.embedded-edition .lesson-page > .return-masthead,
-.embedded-edition .lesson-page .book-title { display: none; }
 :root.embedded-edition body.classical.lesson-page { width: 100%; }
 .embedded-edition .lesson-page .book-main { max-width: none; }
 .embedded-edition .lesson-page .teaching-contents { padding-block-start: .2rem; }
 @media (min-width: 54rem) {
-  .embedded-edition .lesson-page :is(.teaching-contents, .lesson-prose) { grid-row: 1; }
   .embedded-edition .lesson-page .teaching-contents { top: .2rem; }
 }
 body.classical.book.teaching-landing { width: auto; }
@@ -197,7 +232,6 @@ body.classical.book.teaching-landing { width: auto; }
 }
 .teaching-landing .masthead-name::after { content: none; }
 .teaching-masthead-title { font-size: calc(1em + 21pt); }
-.teaching-introduction .hero-links { display: none; }
 .teaching-byline {
   display: flex;
   flex-wrap: wrap;
@@ -208,15 +242,15 @@ body.classical.book.teaching-landing { width: auto; }
   font-size: .35em;
   -webkit-text-stroke: 0;
 }
-.teaching-byline .back-link {
-  display: inline-flex;
-  align-items: center;
-  align-self: center;
-  padding-block: .52rem;
-  font-weight: 700;
-  transform: translateY(.15rem);
-}
 @media (width > 44rem) {
+  .teaching-introduction .back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    padding-block: .52rem;
+    font-weight: 700;
+    transform: translateY(.15rem);
+  }
   .teaching-landing .masthead-name { grid-column: 2; }
 }
 .teaching-landing main #thinking-music {
@@ -263,6 +297,7 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
   cursor: pointer;
 }
 .branch-heading[aria-controls="music"] { --heading-size-adjustment: 4pt; }
+.sections .branch-headings .branch-heading { font-weight: 300; }
 .branch-canopy {
   min-height: clamp(24rem, 66vw, 48rem);
   display: grid;
@@ -276,6 +311,29 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
   font-size: 1.2rem;
 }
 .classical .teaching-visit[hidden] { display: none; }
+@media (width > 44rem) {
+  .branch-slot:has(> .teaching-visit:not([hidden])) {
+    --teaching-branch-offset: 3.75rem;
+  }
+  .classical .branch-slot > .teaching-visit:not([hidden]) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    margin: 0;
+    padding: .5rem .65rem;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+    z-index: 1;
+  }
+  .branch-slot:has(> .teaching-visit:not([hidden])) > :is(.branch-line, ul) {
+    inset-block-start: calc(.35rem + var(--teaching-branch-offset));
+  }
+  .branch-slot:has(> .teaching-visit:not([hidden])) > .branch-line {
+    height: calc(100% - .7rem - var(--teaching-branch-offset));
+  }
+}
 @media (min-width: 48.01rem) {
   .branch-headings,
   .branch-canopy { margin-inline: -2.5%; }
@@ -385,16 +443,30 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
     to { opacity: 1; translate: 0 0; }
   }
 }
-.branch-slot[data-section="music"] li[data-side] {
-  inset: 0 0 auto;
-  width: auto;
-  font-size: calc(1em - 2pt);
-  text-align: center;
-  transform: none;
-}
-.branch-slot[data-section="music"]:has(ul:not([hidden])) .branch-line {
-  top: 3rem;
-  height: calc(100% - 3.35rem);
+@media (width > 44rem) {
+  .branch-slot[data-section="music"]:has(ul:not([hidden])) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .75rem;
+  }
+  .branch-slot[data-section="music"] > ul:not([hidden]) {
+    position: static;
+    grid-row: 1;
+    text-align: center;
+  }
+  .branch-slot[data-section="music"] li[data-side] {
+    position: static;
+    width: auto;
+    font-size: calc(1em - 2pt);
+    text-align: center;
+    transform: none;
+  }
+  .branch-slot[data-section="music"]:has(ul:not([hidden])) .branch-line {
+    position: static;
+    grid-row: 2;
+    justify-self: center;
+    height: 100%;
+  }
 }
 .sections[data-branch-open] > :is(#music, #about) { padding: 0; }
 .sections[data-branch-open] #music > :is(h2, .music-construction) { display: none; }
@@ -426,6 +498,12 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
 .classical .section .about-links { flex-wrap: wrap; }
 .classical.book .book-title { border-block-end: 1px solid var(--rule); }
 .classical.book .book-title h1 { line-height: 1.05; }
+.classical:is(.publications, .lesson-page) .book-title h1 { text-align: center; }
+.lesson-booking[data-booking-kind="seminar"] .lesson-booking-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
 .classical.book .return-masthead { background: var(--paper); }
 
 .classical .lesson-prose .teaching-intro {

@@ -110,6 +110,12 @@ for (const button of document.querySelectorAll('[data-book-lesson]')) {
   });
 }
 
+if (location.hash.startsWith('#book-')) {
+  const target = document.getElementById(location.hash.slice('#book-'.length));
+  const trigger = target?.matches('[data-book-lesson]') ? target : target?.querySelector('[data-book-lesson]');
+  trigger?.click();
+}
+
 for (const button of availability?.querySelectorAll('[data-week-step]') ?? []) {
   button.addEventListener('click', () => {
     weekOffset += Number(button.dataset.weekStep);

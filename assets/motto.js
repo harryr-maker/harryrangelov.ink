@@ -4,10 +4,9 @@
   const ending = phrase.endsWith(' Music') ? 'ally' : '';
   const fullPhrase = phrase + ending;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const homepageLink = motto.closest('#thinking-music > a');
   const phone = matchMedia('(max-width: 44rem)');
   const staticText = motto.firstElementChild;
-  const displayText = (text) => homepageLink && phone.matches ? text.replace(' ', '\n') : text;
+  const displayText = (text) => phone.matches ? text.replace(' ', '\n') : text;
   const typed = document.createElement('span');
   typed.className = 'motto-animated';
   typed.setAttribute('aria-hidden', 'true');
@@ -30,12 +29,7 @@
     clearTimeout(typingTimer);
     typed.remove();
     mottoSpacer.remove();
-    if (homepageLink) {
-      homepageLink.hidden = phone.matches;
-      if (phone.matches) homepageLink.after(motto);
-      else homepageLink.append(motto);
-    }
-    staticText.textContent = displayText(phone.matches && homepageLink ? fullPhrase : phrase);
+    staticText.textContent = displayText(phone.matches ? fullPhrase : phrase);
     mottoSpacer.textContent = displayText(fullPhrase);
     if (motion.matches) return;
     motto.append(typed, mottoSpacer);
@@ -52,5 +46,5 @@
 
   setMottoMotion();
   motion.addEventListener('change', setMottoMotion);
-  if (homepageLink) phone.addEventListener('change', setMottoMotion);
+  phone.addEventListener('change', setMottoMotion);
 })();

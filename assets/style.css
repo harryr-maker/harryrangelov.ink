@@ -183,12 +183,19 @@ html:has(.sticky-masthead) { scroll-padding-top: calc(var(--masthead-height, 6re
 .recent-writings { list-style: none; margin: 0; padding: 0; }
 .recent-writings li + li { margin-top: 1em; }
 .recent-writing-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25em .65em; margin-top: .3em; font-size: .85em; }
-.publication-type-badge, .hero-links a, .back-link, .ongoing-more {
+.hero-links a, .back-link, .ongoing-more {
   display: inline-block;
   border: 1px solid var(--rule);
   border-radius: .3rem;
   padding: .08rem .45rem;
   font: 600 .875rem/1.2 'Cormorant Unicase', var(--body);
+}
+.publication-type-badge {
+  display: inline-block;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  padding: .08rem .45rem;
+  font: 700 .875rem/1.2 'Cormorant Unicase', var(--body);
 }
 .hero-links a, .back-link { padding-block: .25rem; }
 .ongoing-more { text-decoration: none; }
@@ -653,7 +660,7 @@ body.classical.article-reader { width: min(94%, 95rem); }
 
 .classical :is(
   .hero-links a, .publication-links a, .contact-button, .back-link, .ongoing-more,
-  .publication-type-badge, .browse-tags li, .browse-filters button,
+  .browse-tags li, .browse-filters button,
   .reader-contents-trigger, .reader-dialog-header button,
   .lesson-book-button, .lesson-booking button, .lesson-format label
 ) {

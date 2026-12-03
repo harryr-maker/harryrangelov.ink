@@ -20,9 +20,6 @@
     if (!frame || event.source !== frame.contentWindow || event.origin !== origin) return;
     if (event.data?.type === 'lesson-booking-visibility' && typeof event.data.open === 'boolean') {
       frame.toggleAttribute('data-booking-open', event.data.open);
-    } else if (event.data?.type === 'lesson-header-visibility' && typeof event.data.hidden === 'boolean') {
-      frame.closest('.teaching-panel').querySelector('.teaching-panel-bar')
-        .toggleAttribute('data-scroll-hidden', event.data.hidden);
     }
   });
 
@@ -52,25 +49,18 @@
     opening = true;
     activeLink = link;
 
-    const title = document.createElement('h2');
-    title.textContent = link.innerText.replace(/\s+/g, ' ').trim();
-    title.className = 'branch-heading teaching-panel-title';
-    title.tabIndex = -1;
     const panel = document.createElement('section');
     panel.className = 'teaching-panel';
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'back-link';
     back.textContent = document.documentElement.lang === 'bg' ? 'Към уроците' : 'Back to Lessons';
-    const bar = document.createElement('header');
-    bar.className = 'teaching-panel-bar';
-    bar.append(title, back);
     const frame = document.createElement('iframe');
-    frame.title = title.textContent;
+    frame.title = link.innerText.replace(/\s+/g, ' ').trim();
     const frameContainer = document.createElement('div');
     frameContainer.className = 'teaching-frame';
     frameContainer.append(frame);
-    panel.append(bar, frameContainer);
+    panel.append(back, frameContainer);
 
     back.addEventListener('click', () => {
       if (history.state?.editorialLesson) history.back();
@@ -93,7 +83,7 @@
       frame.src = link.href;
       index.append(panel);
       if (!phone.matches) back.focus({ preventScroll: true });
-      else if (focusTitle) title.focus({ preventScroll: true });
+      else if (focusTitle) frame.focus({ preventScroll: true });
       panel.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
     } finally {
       if (currentNavigation === navigation) opening = false;
