@@ -5,8 +5,25 @@
     inset-block-start: 0;
     margin: 0;
     border: 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--rule) 65%, var(--ink));
     border-radius: 0;
     padding-block-start: max(.85rem, env(safe-area-inset-top));
+    background: color-mix(in srgb, var(--paper) 96%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .classical .sticky-masthead > .edition-languages {
+    background: none;
+    border: 0;
+    padding: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    transition: none;
+  }
+  .classical .sticky-masthead > .edition-languages:active {
+    scale: none;
     box-shadow: none;
   }
   .classical .sticky-masthead > .mobile-menu-toggle,
