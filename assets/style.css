@@ -1,40 +1,40 @@
 @font-face {
   font-family: 'Cormorant Unicase';
-  src: url('fonts/cormorant-unicase-bold.ttf') format('truetype');
+  src: url('fonts/cormorant-unicase-bold.woff2') format('woff2');
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'Cormorant Unicase';
-  src: url('fonts/cormorant-unicase-semibold.ttf') format('truetype');
+  src: url('fonts/cormorant-unicase-semibold.woff2') format('woff2');
   font-weight: 600;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'Cormorant SC';
-  src: url('fonts/cormorant-sc-light.ttf') format('truetype');
+  src: url('fonts/cormorant-sc-light.woff2') format('woff2');
   font-weight: 300;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'Cormorant SC';
-  src: url('fonts/cormorant-sc-bold.ttf') format('truetype');
+  src: url('fonts/cormorant-sc-bold.woff2') format('woff2');
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'Cormorant';
-  src: url('fonts/cormorant.ttf') format('truetype');
+  src: url('fonts/cormorant.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: 'Cormorant';
-  src: url('fonts/cormorant-italic.ttf') format('truetype');
+  src: url('fonts/cormorant-italic.woff2') format('woff2');
   font-weight: 300 700;
   font-style: italic;
-  font-display: swap;
+  font-display: block;
 }
 
 * { box-sizing: border-box; }
