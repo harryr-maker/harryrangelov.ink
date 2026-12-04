@@ -47,6 +47,7 @@ body.classical {
   --ink: #24352f;
   --text-grey: #465850;
   --editorial-accent: #244c41;
+  --desktop-button-fill: color-mix(in srgb, var(--paper) 97%, var(--ink));
   --title-color: #77392d;
   --accent: var(--editorial-accent);
   --rule: #a9b8ac;
@@ -58,7 +59,24 @@ body.classical {
   .lesson-format label
 ) {
   color: var(--editorial-accent);
-  background-color: color-mix(in srgb, var(--paper) 97%, var(--ink));
+  background-color: var(--desktop-button-fill);
+
+  @media (width > 44rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    transition: translate .24s ease-out;
+
+    &:not(:disabled):hover {
+      top: 0;
+      translate: 0 -.22rem;
+    }
+  }
+
+  @media (width > 44rem) {
+    &:not(:disabled):is(:hover, :active) {
+      color: var(--desktop-button-fill);
+      background-color: var(--title-color);
+      border-color: var(--title-color);
+    }
+  }
 }
 @media (width > 44rem) {
   body.classical { color-scheme: light; }
@@ -70,7 +88,12 @@ body.classical {
   }
   .classical .lesson-booking .lesson-slot[aria-pressed="true"],
   .classical #lesson-request .lesson-format label:has(:checked) {
-    background-color: color-mix(in srgb, var(--paper) 88%, var(--accent));
+    color: var(--desktop-button-fill);
+    background-color: var(--title-color);
+    border-color: var(--title-color);
+  }
+  .classical .lesson-format label:has(:checked) input {
+    accent-color: var(--desktop-button-fill);
   }
 }
 
@@ -115,7 +138,13 @@ body.classical {
   display: flex;
   justify-content: flex-start;
   align-items: baseline;
-  gap: .75rem;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+}
+.about-return-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
 }
 .about-title-row.about-mobile-title { display: none; }
 .classical .sticky-masthead .section-nav > a:not(.phone-navigation-link) {
@@ -214,6 +243,7 @@ html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
     white-space: nowrap;
   }
 }
+.classical #thinking-music:target:focus { outline: none; }
 .classical .hero-motto .motto-animated::after {
   position: static;
   height: 1cap;
@@ -409,7 +439,7 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 50%;
-    translate: -50% 0;
+    transform: translateX(-50%);
     margin: 0;
     padding: .5rem .65rem;
     width: max-content;

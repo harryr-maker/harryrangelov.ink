@@ -1,7 +1,6 @@
 (() => {
   const index = document.querySelector('.teaching-index');
   const headings = index.querySelector('.branch-headings');
-  const masthead = document.querySelector('.sticky-masthead');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 44rem)');
   let opening = false;
@@ -10,7 +9,6 @@
 
   function closeLesson() {
     index.querySelector('.teaching-panel')?.remove();
-    masthead.querySelector('.teaching-panel-back')?.remove();
     headings.hidden = false;
     activeLink?.focus();
     activeLink = undefined;
@@ -22,6 +20,9 @@
     if (!frame || event.source !== frame.contentWindow || event.origin !== origin) return;
     if (event.data?.type === 'lesson-booking-visibility' && typeof event.data.open === 'boolean') {
       frame.toggleAttribute('data-booking-open', event.data.open);
+    } else if (event.data?.type === 'lesson-close') {
+      if (history.state?.editorialLesson) history.back();
+      else closeLesson();
     }
   });
 
@@ -53,21 +54,12 @@
 
     const panel = document.createElement('section');
     panel.className = 'teaching-panel';
-    const back = document.createElement('button');
-    back.type = 'button';
-    back.className = 'back-link teaching-panel-back';
-    back.textContent = document.documentElement.lang === 'bg' ? 'Към уроците' : 'Back to Lessons';
     const frame = document.createElement('iframe');
     frame.title = link.innerText.replace(/\s+/g, ' ').trim();
     const frameContainer = document.createElement('div');
     frameContainer.className = 'teaching-frame';
     frameContainer.append(frame);
     panel.append(frameContainer);
-
-    back.addEventListener('click', () => {
-      if (history.state?.editorialLesson) history.back();
-      else closeLesson();
-    });
 
     try {
       if (animate && !motion.matches && typeof link.animate === 'function') {
@@ -84,9 +76,7 @@
       headings.hidden = true;
       frame.src = link.href;
       index.append(panel);
-      masthead.append(back);
-      if (!phone.matches) back.focus({ preventScroll: true });
-      else if (focusTitle) frame.focus({ preventScroll: true });
+      if (focusTitle) frame.focus({ preventScroll: true });
       panel.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
     } finally {
       if (currentNavigation === navigation) opening = false;

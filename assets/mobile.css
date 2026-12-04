@@ -4,8 +4,14 @@
   .about-profile .about-story > .about-title-row { display: none; }
   .classical .about-profile { gap: 1.25rem; }
   .about-profile > .about-mobile-title {
-    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
     text-align: center;
+  }
+  .about-mobile-title .about-return-links {
+    justify-content: center;
   }
   .about-profile .about-portrait { margin-inline: auto; }
   .about-profile .about-story { grid-row: auto; }
@@ -71,7 +77,12 @@
   .classical a[x-apple-data-detectors] {
     text-decoration: none;
   }
-  .classical :is(.return-masthead .back-link, .row-return, .note-return, .teaching-panel-back) {
+  .embedded-edition .classical.lesson-page .teaching-contents { display: block; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .embedded-edition .classical .teaching-panel-back { transition: translate .24s ease-out; }
+    .embedded-edition .classical .teaching-panel-back:hover { translate: 0 -.22rem; }
+  }
+  .classical :is(.return-masthead .back-link, .row-return, .note-return) {
     display: none;
   }
   .classical :is(
@@ -91,16 +102,16 @@
 
     &:not(:disabled):active {
       color: var(--mobile-button-fill);
-      background: var(--mobile-button-text);
-      border-color: var(--mobile-button-text);
+      background: var(--title-color);
+      border-color: var(--title-color);
     }
   }
   .classical .mobile-menu-toggle[aria-expanded="true"],
   .classical .lesson-booking .lesson-slot[aria-pressed="true"],
   .classical #lesson-request .lesson-format label:has(:checked) {
     color: var(--mobile-button-fill);
-    background: var(--mobile-button-text);
-    border-color: var(--mobile-button-text);
+    background: var(--title-color);
+    border-color: var(--title-color);
   }
   .classical .lesson-format label:has(:checked) input {
     accent-color: var(--mobile-button-fill);
@@ -245,6 +256,13 @@
     border-radius: 0;
     overflow-y: auto;
   }
+  .classical .lesson-booking .lesson-booking-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .lesson-booking-header > form[method="dialog"] { justify-self: end; }
+  .lesson-booking-header #lesson-booking-title:focus { outline: none; }
   .lesson-booking .lesson-week-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-block-size: none;

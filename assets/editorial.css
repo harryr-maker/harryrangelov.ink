@@ -93,11 +93,20 @@ body.classical {
   color: var(--editorial-accent);
   background-color: var(--desktop-button-fill);
 
+  @media (width > 44rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    transition: translate .24s ease-out;
+
+    &:not(:disabled):hover {
+      top: 0;
+      translate: 0 -.22rem;
+    }
+  }
+
   @media (width > 44rem) {
     &:not(:disabled):is(:hover, :active) {
       color: var(--desktop-button-fill);
-      background-color: var(--editorial-accent);
-      border-color: var(--editorial-accent);
+      background-color: var(--title-color);
+      border-color: var(--title-color);
     }
   }
 }
@@ -112,8 +121,8 @@ body.classical {
   .classical .lesson-booking .lesson-slot[aria-pressed="true"],
   .classical #lesson-request .lesson-format label:has(:checked) {
     color: var(--desktop-button-fill);
-    background-color: var(--editorial-accent);
-    border-color: var(--editorial-accent);
+    background-color: var(--title-color);
+    border-color: var(--title-color);
   }
   .classical .lesson-format label:has(:checked) input {
     accent-color: var(--desktop-button-fill);
@@ -161,7 +170,13 @@ body.classical {
   display: flex;
   justify-content: flex-start;
   align-items: baseline;
-  gap: .75rem;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+}
+.about-return-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
 }
 .about-title-row.about-mobile-title { display: none; }
 .classical .sticky-masthead .section-nav > a:not(.phone-navigation-link) {
@@ -274,6 +289,7 @@ html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
     white-space: nowrap;
   }
 }
+.classical #thinking-music:target:focus { outline: none; }
 .classical .hero-motto .motto-animated::after {
   position: static;
   height: 1cap;
@@ -352,10 +368,15 @@ html[lang="bg"] .teaching-index .branch-headings { --heading-size-adjustment: -7
   padding-block-start: .85rem;
   text-align: start;
 }
-.teaching-panel-back {
-  grid-area: 2 / 3;
-  justify-self: end;
-  cursor: pointer;
+.classical .teaching-contents > .teaching-panel-back {
+  display: inline-block;
+  width: auto;
+  min-height: 0;
+  border: 1px solid var(--rule);
+  padding: .25rem .45rem;
+  font: 600 .875rem/1.2 'Cormorant Unicase', var(--body);
+  margin-block-end: .65rem;
+  margin-inline-start: .5rem;
 }
 .teaching-panel iframe {
   display: block;
@@ -494,7 +515,7 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 50%;
-    translate: -50% 0;
+    transform: translateX(-50%);
     margin: 0;
     padding: .5rem .65rem;
     width: max-content;

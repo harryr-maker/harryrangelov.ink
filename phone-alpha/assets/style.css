@@ -396,19 +396,19 @@ body.monochrome { padding-inline: clamp(1rem, 5vw, 6rem); }
     background-size: 100% 3px;
   }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .classical a:not(.skip, .browse-tags a),
+@media (width > 44rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .classical a:not(.skip, .browse-tags a):not(:where(.back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more)),
   .classical :is(.branch-heading, .lesson-subheading) .heading-with-tree {
     position: relative;
     top: 0;
     transition: top .2s ease;
   }
-  .classical a:not(.skip, .browse-tags a):is(:hover, :focus-visible),
+  .classical a:not(.skip, .browse-tags a):not(:where(.back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more)):is(:hover, :focus-visible),
   .lesson-subheading :is(h2, h3):hover .heading-with-tree,
   .classical .branch-heading:is(:hover, :focus-visible) .heading-with-tree {
     transition: top .2s ease, background-size .32s ease-out;
   }
-  .classical a:not(.skip, .wordmark, .browse-tags a):hover,
+  .classical a:not(.skip, .wordmark, .browse-tags a):not(:where(.back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more)):hover,
   .lesson-subheading :is(h2, h3):hover .heading-with-tree,
   .classical .branch-heading:hover .heading-with-tree { top: -.15rem; }
 }
@@ -671,12 +671,13 @@ body.classical.article-reader { width: min(94%, 95rem); }
     }
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    &:is(a):hover { top: 0; }
-    transition: translate .2s ease;
+  @media (width > 44rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:where(.browse-tags li) {
+      transition: translate .2s ease;
 
-    &:is(:hover, :focus-visible, :has(:focus-visible)) {
-      translate: 0 -.15rem;
+      &:is(:hover, :focus-visible, :has(:focus-visible)) {
+        translate: 0 -.15rem;
+      }
     }
   }
 }

@@ -1,6 +1,11 @@
 // The parent page already filters the pixels of an inline reading panel.
 if (window.self !== window.top && window.name !== 'editorial-phone-preview') {
   document.documentElement.classList.add('embedded-edition');
+  document.querySelector('.teaching-panel-back')?.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.parent.postMessage({ type: 'lesson-close' }, location.protocol === 'file:' ? '*' : location.origin);
+  });
 }
 
 document.addEventListener('pointerdown', () => {

@@ -105,6 +105,11 @@ for (const button of document.querySelectorAll('[data-book-lesson]')) {
       renderWeek();
     }
     booking.showModal();
+    if (matchMedia('(max-width: 44rem)').matches) {
+      const title = booking.querySelector('#lesson-booking-title');
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
     reportBookingVisibility();
     if (!sendButton.disabled) sendStatus.textContent = '';
   });
