@@ -62,7 +62,7 @@ export default async function handleBooking(request) {
   if (!calendarId) throw new Error('Booking Calendar ID is missing');
   const endHour = String(Number(date[2]) + 1).padStart(2, '0');
   const event = {
-    id: 'netlify' + createHash('sha256').update(String(payload.id)).digest('hex'),
+    id: createHash('sha256').update(String(payload.id)).digest('hex'),
     summary: title + ' — pending',
     description: 'Booking request. See the Netlify notification in ABV Mail for the details.',
     start: { dateTime: `${date[1]}T${date[2]}:00:00`, timeZone },
