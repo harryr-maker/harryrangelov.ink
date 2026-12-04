@@ -1,5 +1,5 @@
 /* Editorial edition. Keep interaction styles in the base stylesheet. */
-:root:not(.embedded-edition) { filter: grayscale(50%); }
+:root:not(.embedded-edition) { filter: grayscale(20%); }
 .mobile-page-footer { display: none; }
 
 @media (forced-colors: none) {

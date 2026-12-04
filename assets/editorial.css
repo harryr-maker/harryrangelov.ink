@@ -1,5 +1,5 @@
 /* Editorial edition. Keep interaction styles in the base stylesheet. */
-:root:not(.embedded-edition) { filter: grayscale(50%); }
+:root:not(.embedded-edition) { filter: grayscale(20%); }
 :root:not(.embedded-edition) body.classical:has(> footer.site-footer) {
   display: flex;
   flex-direction: column;
