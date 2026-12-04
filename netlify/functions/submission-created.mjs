@@ -35,8 +35,15 @@ export default async function handleBooking(request) {
     throw new Error('Could not reach the booking calendar endpoint');
   }
 
-  if (!response.ok || (await response.text()).trim() !== 'Recorded') {
-    throw new Error('The booking calendar did not confirm the event');
+  if (!response.ok) {
+    throw new Error(`Booking calendar request failed (HTTP ${response.status})`);
+  }
+
+  const result = (await response.text()).trim();
+  if (result !== 'Recorded') {
+    const reason = result === 'Ignored' ? 'authorization check' :
+      result === 'No dated lesson' ? 'booking validation' : 'unexpected response';
+    throw new Error(`Booking calendar did not record the event (${reason})`);
   }
 
   return new Response(null, { status: 204 });
