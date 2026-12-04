@@ -1,5 +1,30 @@
 /* Editorial edition. Keep interaction styles in the base stylesheet. */
 :root:not(.embedded-edition) { filter: grayscale(50%); }
+:root:not(.embedded-edition) body.classical:has(> footer.site-footer) {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+body.classical > footer.site-footer {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: .45em;
+  width: min(90%, 78rem);
+  margin-inline: auto;
+  margin-block-start: auto;
+  border-block-start: 1px solid var(--rule);
+  block-size: calc(3.5rem + env(safe-area-inset-bottom));
+  padding-block: 0 env(safe-area-inset-bottom);
+  color: var(--text-grey);
+  font-size: clamp(.85rem, 3.65vw, 1.05rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.site-footer a { color: inherit; }
 
 @media (forced-colors: none) {
   :root,
@@ -18,7 +43,7 @@
     }
 
     :is(:root, .classical, .classical *)::-webkit-scrollbar {
-      width: 3px;
+      width: 2px;
       height: 3px;
     }
 
@@ -29,6 +54,14 @@
 
     :is(:root, .classical, .classical *)::-webkit-scrollbar-track {
       background: transparent;
+    }
+
+    :is(:root, .classical, .classical *)::-webkit-scrollbar-track:vertical {
+      margin-block: 1rem;
+    }
+
+    :root::-webkit-scrollbar-track:vertical {
+      margin-block: min(10rem, 20dvh);
     }
   }
 }
@@ -46,6 +79,7 @@ body.classical {
   --ink: #24352f;
   --text-grey: #465850;
   --editorial-accent: #244c41;
+  --desktop-button-fill: color-mix(in srgb, var(--paper) 97%, var(--ink));
   --title-color: #77392d;
   --accent: var(--editorial-accent);
   --rule: #a9b8ac;
@@ -57,7 +91,15 @@ body.classical {
   .lesson-format label
 ) {
   color: var(--editorial-accent);
-  background-color: color-mix(in srgb, var(--paper) 97%, var(--ink));
+  background-color: var(--desktop-button-fill);
+
+  @media (width > 44rem) {
+    &:not(:disabled):is(:hover, :active) {
+      color: var(--desktop-button-fill);
+      background-color: var(--editorial-accent);
+      border-color: var(--editorial-accent);
+    }
+  }
 }
 @media (width > 44rem) {
   body.classical { color-scheme: light; }
@@ -69,7 +111,12 @@ body.classical {
   }
   .classical .lesson-booking .lesson-slot[aria-pressed="true"],
   .classical #lesson-request .lesson-format label:has(:checked) {
-    background-color: color-mix(in srgb, var(--paper) 88%, var(--accent));
+    color: var(--desktop-button-fill);
+    background-color: var(--editorial-accent);
+    border-color: var(--editorial-accent);
+  }
+  .classical .lesson-format label:has(:checked) input {
+    accent-color: var(--desktop-button-fill);
   }
 }
 
@@ -137,11 +184,11 @@ body.classical {
 :root:not(.embedded-edition) body.classical.book:has(> .subpage-masthead) {
   width: auto;
 }
-:root:not(.embedded-edition) body.classical.book:has(> .subpage-masthead) > :is(main, footer) {
+:root:not(.embedded-edition) body.classical.book:has(> .subpage-masthead) > main {
   width: min(90%, 78rem);
   margin-inline: auto;
 }
-.embedded-edition .classical > .masthead.subpage-masthead { display: none; }
+.embedded-edition body.classical > :is(.masthead.subpage-masthead, .site-footer) { display: none; }
 .classical .masthead-name::after {
   content: "";
   display: block;
@@ -156,6 +203,10 @@ body.classical {
     inset-block-start: var(--masthead-height, 6rem);
     max-block-size: calc(100dvh - var(--masthead-height, 6rem));
     overflow-y: auto;
+  }
+  :root:not(.embedded-edition) body:has(> .subpage-masthead) .about-sidebar {
+    inset-block-start: calc(var(--masthead-height, 6rem) + .75rem);
+    max-block-size: calc(100dvh - var(--masthead-height, 6rem) - 1.5rem);
   }
   .classical > .masthead.sticky-masthead {
     display: grid;
@@ -174,13 +225,18 @@ body.classical {
   }
   .sticky-masthead > .edition-languages { grid-column: 3; }
   html[lang="bg"] .classical .sticky-masthead .section-nav {
-    container-type: inline-size;
-    column-gap: .6rem;
+    column-gap: clamp(.75rem, 1.6vw, 1.5rem);
   }
   html[lang="bg"] .classical .sticky-masthead .section-nav > a:not(.phone-navigation-link) {
-    font-size: min(.825rem, 1.5cqi);
     white-space: nowrap;
   }
+}
+@media (44rem < width <= 56rem) {
+  html[lang="bg"] .classical > .sticky-masthead:has(> .section-nav) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html[lang="bg"] .sticky-masthead:has(> .section-nav) > .edition-languages { grid-area: 1 / 2; }
+  html[lang="bg"] .classical .sticky-masthead .section-nav { grid-column: 1 / -1; }
 }
 .embedded-edition .lesson-page .edition-languages { display: none; }
 
@@ -208,6 +264,11 @@ body.classical {
 }
 html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
 @media (width > 44rem) {
+  .classical .hero > #thinking-music,
+  .classical .hero > #thinking-music .motto-typing {
+    text-align: center;
+  }
+
   html[lang="bg"] .classical:not(.teaching-landing) #thinking-music {
     font-size: min(5rem, 8.5cqi);
     white-space: nowrap;
@@ -291,12 +352,37 @@ html[lang="bg"] .teaching-index .branch-headings { --heading-size-adjustment: -7
   padding-block-start: .85rem;
   text-align: start;
 }
-.teaching-panel .back-link { margin-block: .7rem .35rem; cursor: pointer; }
+.teaching-panel-back {
+  grid-area: 2 / 3;
+  justify-self: end;
+  cursor: pointer;
+}
 .teaching-panel iframe {
   display: block;
   width: 100%;
   height: max(24rem, 72vh);
   border: 0;
+}
+@media (width > 44rem) {
+  .teaching-landing > main:has(.teaching-panel),
+  .classical .teaching-index:has(> .teaching-panel),
+  .teaching-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .classical .teaching-index:has(> .teaching-panel),
+  .teaching-panel { padding-block: 0; }
+  .teaching-panel > .teaching-frame {
+    position: relative;
+    flex: 1;
+    min-block-size: 12rem;
+  }
+  .teaching-panel iframe {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
 }
 :root.embedded-edition body.classical.lesson-page { width: 100%; }
 .embedded-edition .lesson-page .book-main { max-width: none; }

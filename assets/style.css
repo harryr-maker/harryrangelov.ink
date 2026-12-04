@@ -660,7 +660,7 @@ body.classical.article-reader { width: min(94%, 95rem); }
 
 .classical :is(
   .hero-links a, .publication-links a, .contact-button, .back-link, .ongoing-more,
-  .browse-tags li, .browse-filters button,
+  .browse-tags:where(:not(.about-research-fields)) li, .browse-filters button,
   .reader-contents-trigger, .reader-dialog-header button,
   .lesson-book-button, .lesson-booking button, .lesson-format label
 ) {

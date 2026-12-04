@@ -1,11 +1,12 @@
 .phone-directory { display: none; }
 
 @media (max-width: 44rem) {
-  .classical .sticky-masthead {
+  .classical > .masthead.sticky-masthead {
+    position: sticky;
     inset-block-start: 0;
     margin: 0;
     border: 0;
-    border-block-end: 1px solid color-mix(in srgb, var(--rule) 65%, var(--ink));
+    border-bottom: 1px solid color-mix(in srgb, var(--rule) 45%, var(--ink));
     border-radius: 0;
     padding-block-start: max(.85rem, env(safe-area-inset-top));
     background: color-mix(in srgb, var(--paper) 96%, transparent);

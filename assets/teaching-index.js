@@ -1,6 +1,7 @@
 (() => {
   const index = document.querySelector('.teaching-index');
   const headings = index.querySelector('.branch-headings');
+  const masthead = document.querySelector('.sticky-masthead');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 44rem)');
   let opening = false;
@@ -9,6 +10,7 @@
 
   function closeLesson() {
     index.querySelector('.teaching-panel')?.remove();
+    masthead.querySelector('.teaching-panel-back')?.remove();
     headings.hidden = false;
     activeLink?.focus();
     activeLink = undefined;
@@ -53,14 +55,14 @@
     panel.className = 'teaching-panel';
     const back = document.createElement('button');
     back.type = 'button';
-    back.className = 'back-link';
+    back.className = 'back-link teaching-panel-back';
     back.textContent = document.documentElement.lang === 'bg' ? 'Към уроците' : 'Back to Lessons';
     const frame = document.createElement('iframe');
     frame.title = link.innerText.replace(/\s+/g, ' ').trim();
     const frameContainer = document.createElement('div');
     frameContainer.className = 'teaching-frame';
     frameContainer.append(frame);
-    panel.append(back, frameContainer);
+    panel.append(frameContainer);
 
     back.addEventListener('click', () => {
       if (history.state?.editorialLesson) history.back();
@@ -82,6 +84,7 @@
       headings.hidden = true;
       frame.src = link.href;
       index.append(panel);
+      masthead.append(back);
       if (!phone.matches) back.focus({ preventScroll: true });
       else if (focusTitle) frame.focus({ preventScroll: true });
       panel.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });

@@ -28,7 +28,7 @@
     margin-inline: .5rem -.4rem;
     padding: .25em .35em;
     font: 700 .8rem/1.05 "Cormorant Unicase", var(--body);
-    color: var(--text-grey);
+    --mobile-button-text: var(--text-grey);
     position: relative;
     inset-block-start: .2rem;
   }
@@ -60,11 +60,9 @@
     --handwritten-line: none;
     --mobile-panel-color: color-mix(in srgb, var(--paper) 95%, black);
     --mobile-panel-border: color-mix(in srgb, var(--paper) 72%, black);
-    --mobile-glass-border: rgb(110 122 114 / 28%);
-    --mobile-glass-depth: inset 0 1px 1px rgb(255 255 255 / 95%),
-      inset 0 -1px 2px rgb(32 40 36 / 16%), 0 2px 5px rgb(32 40 36 / 10%);
-    --mobile-glass-pressed-depth: inset 0 1px 2px rgb(255 255 255 / 85%),
-      inset 0 -1px 3px rgb(32 40 36 / 18%), 0 4px 8px rgb(32 40 36 / 14%);
+    --mobile-button-border: rgb(110 122 114 / 28%);
+    --mobile-button-fill: var(--paper);
+    --mobile-button-text: var(--editorial-accent);
   }
   .classical :is(a, button, .mobile-branch-row > .branch-slot) {
     -webkit-tap-highlight-color: transparent;
@@ -73,40 +71,39 @@
   .classical a[x-apple-data-detectors] {
     text-decoration: none;
   }
-  .classical :is(.return-masthead .back-link, .row-return, .note-return, .teaching-panel > .back-link) {
+  .classical :is(.return-masthead .back-link, .row-return, .note-return, .teaching-panel-back) {
     display: none;
   }
   .classical :is(
     button:not(.branch-heading, .lesson-heading-button), .back-link,
     .hero-links a, .publication-links a, .contact-button, .ongoing-more,
-    .lesson-format label, .edition-languages
+    .lesson-format label
   ) {
-    background:
-      radial-gradient(ellipse at 18% 0%, rgb(255 255 255 / 65%), transparent 65%),
-      rgb(255 255 255 / 24%);
-    border: 1px solid var(--mobile-glass-border);
-    border-radius: 999px;
-    box-shadow: var(--mobile-glass-depth);
-    -webkit-backdrop-filter: blur(5px) saturate(135%);
-    backdrop-filter: blur(5px) saturate(135%);
-    @media (prefers-reduced-transparency: reduce) {
-      background: var(--paper);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
+    color: var(--mobile-button-text);
+    background: var(--mobile-button-fill);
+    border: 1px solid var(--rule);
+    border-radius: .35rem;
+    box-shadow: none;
+
+    &:is(:hover, :focus-visible, :active, :has(:focus-visible)) {
+      translate: none;
     }
-    @media (prefers-reduced-motion: no-preference) {
-      transition: scale .2s ease-out, translate .2s ease, box-shadow .2s ease-out;
-      &:not(:disabled):active {
-        scale: 1.15;
-        box-shadow: var(--mobile-glass-pressed-depth);
-      }
+
+    &:not(:disabled):active {
+      color: var(--mobile-button-fill);
+      background: var(--mobile-button-text);
+      border-color: var(--mobile-button-text);
     }
   }
   .classical .mobile-menu-toggle[aria-expanded="true"],
   .classical .lesson-booking .lesson-slot[aria-pressed="true"],
   .classical #lesson-request .lesson-format label:has(:checked) {
-    background-color: color-mix(in srgb, var(--paper) 88%, var(--accent));
-    border-color: currentColor;
+    color: var(--mobile-button-fill);
+    background: var(--mobile-button-text);
+    border-color: var(--mobile-button-text);
+  }
+  .classical .lesson-format label:has(:checked) input {
+    accent-color: var(--mobile-button-fill);
   }
   .classical .edition-languages {
     align-self: center;

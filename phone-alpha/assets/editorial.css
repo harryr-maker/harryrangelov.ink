@@ -1,5 +1,6 @@
 /* Editorial edition. Keep interaction styles in the base stylesheet. */
 :root:not(.embedded-edition) { filter: grayscale(50%); }
+.mobile-page-footer { display: none; }
 
 @media (forced-colors: none) {
   :root,
@@ -141,7 +142,7 @@ body.classical {
   width: min(90%, 78rem);
   margin-inline: auto;
 }
-.embedded-edition .classical > .masthead.subpage-masthead { display: none; }
+.embedded-edition .classical > :is(.masthead.subpage-masthead, .mobile-page-footer) { display: none; }
 .classical .masthead-name::after {
   content: "";
   display: block;
