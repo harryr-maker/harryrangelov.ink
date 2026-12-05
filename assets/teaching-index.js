@@ -2,7 +2,7 @@
   const index = document.querySelector('.teaching-index');
   const headings = index.querySelector('.branch-headings');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const phone = matchMedia('(max-width: 44rem)');
+  const phone = window.lessonsCompactMedia ?? matchMedia('(max-width: 62rem)');
   let opening = false;
   let activeLink;
   let navigation = 0;

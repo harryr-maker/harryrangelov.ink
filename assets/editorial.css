@@ -698,7 +698,6 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
 .classical .lesson-booking {
   border: 2px solid var(--ink);
 }
-.classical .lesson-booking::backdrop { background: transparent; }
 .lesson-booking[data-booking-kind="seminar"] .lesson-booking-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -714,4 +713,111 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
 .branch-heading .heading-with-tree {
   display: inline-block;
   padding-bottom: .15em;
+}
+
+/* Enlarge subpage content without scaling the masthead or the page footer. */
+body.classical.book:not(.teaching-landing) > main {
+  --subpage-scale: 1.155;
+  zoom: var(--subpage-scale);
+}
+
+@media (max-width: 48rem) {
+  body.classical.book:not(.teaching-landing) > main {
+    --subpage-scale: 1.07415;
+  }
+
+  body.classical.lesson-page > main > .lesson-booking {
+    zoom: calc(1 / var(--subpage-scale));
+  }
+}
+
+
+@media (min-width: 65rem) and (hover: hover) and (pointer: fine) {
+  html:not([data-desktop-split], .embedded-edition) body.classical.book.article-reader > .reader-layout {
+    zoom: calc(var(--subpage-scale) * 1.1);
+  }
+}
+
+html[data-desktop-split] body.classical.book:not(.teaching-landing) > main {
+  zoom: calc(var(--subpage-scale) * 1.07);
+}
+
+@media (44rem < width <= 48rem) {
+  html[data-desktop-split] body.classical.lesson-page > main > .lesson-booking {
+    zoom: 1;
+  }
+}
+
+:root:not(.embedded-edition) body.classical.book:not(.teaching-landing) {
+  width: min(94%, 100rem);
+}
+
+:root:not(.embedded-edition) body.classical.book:not(.teaching-landing):has(> .subpage-masthead) {
+  width: auto;
+}
+
+:root:not(.embedded-edition) body.classical.book:not(.teaching-landing):has(> .subpage-masthead) > main {
+  width: min(94%, 100rem);
+}
+
+body.classical.book:not(.teaching-landing) > .book-main {
+  max-width: 56rem;
+}
+
+body.classical.book:not(.teaching-landing) > .teaching-calendar {
+  max-width: 72rem;
+}
+
+body.classical.book:not(.teaching-landing) > .about-profile {
+  max-width: 78rem;
+}
+
+body.classical.book:not(.teaching-landing) > .reader-layout {
+  max-width: 100rem;
+}
+
+@media (min-width: 54rem) {
+  body.classical.book:not(.teaching-landing) > .mirror-layout {
+    max-width: 85rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(64%, 54rem)) minmax(0, 1fr);
+  }
+
+  body.classical.book.lesson-page:not(.teaching-landing) > .book-main {
+    max-width: 90rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(68%, 54rem)) minmax(0, 1fr);
+  }
+
+  .embedded-edition body.classical.book.lesson-page:not(.teaching-landing) > .book-main {
+    max-width: none;
+  }
+}
+
+/* Give the lesson text column 10% more room on each side on wide desktops. */
+@media (min-width: 65rem) and (hover: hover) and (pointer: fine) {
+  html:not([data-desktop-split]) body.classical.book.lesson-page > .book-main {
+    --lesson-sidebar-width: clamp(11.5rem, 18%, 15rem);
+    grid-template-columns: var(--lesson-sidebar-width) minmax(0, 64.8rem) var(--lesson-sidebar-width);
+    justify-content: center;
+  }
+
+  html:not([data-desktop-split]) .lesson-page .teaching-contents {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  html:not([data-desktop-split]) .lesson-page .teaching-contents > .teaching-panel-back {
+    font-size: calc(.875rem + 3pt);
+  }
+
+  html:not([data-desktop-split]) .lesson-page .teaching-contents > .reader-rail-label {
+    font-size: calc(1.25rem + 4pt);
+  }
+
+  html:not([data-desktop-split]) .lesson-page .teaching-contents ol {
+    font-size: calc((1rem + 1pt) * .75 + 3pt);
+  }
+
+  html.embedded-edition:not([data-desktop-split]) .lesson-page .teaching-contents {
+    padding-inline-start: .75rem;
+  }
 }

@@ -4,7 +4,7 @@
   const ending = phrase.endsWith(' Music') ? 'ally' : '';
   const fullPhrase = phrase + ending;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const phone = matchMedia('(max-width: 44rem)');
+  const phone = window.lessonsCompactMedia ?? matchMedia('(max-width: 62rem)');
   const staticText = motto.firstElementChild;
   const displayText = (text) => phone.matches ? text.replace(' ', '\n') : text;
   const typed = document.createElement('span');
