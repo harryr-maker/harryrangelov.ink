@@ -1,6 +1,6 @@
 const masthead = document.querySelector('.sticky-masthead');
 const primaryNavigation = masthead.querySelector('#primary-navigation');
-const phoneBranches = matchMedia('(max-width: 44rem)');
+const phoneBranches = matchMedia('(max-width: 62rem)');
 const bulgarian = document.documentElement.lang === 'bg';
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -220,20 +220,45 @@ for (const link of [
   primaryNavigation.querySelector('a[href="#teaching"]'),
 ]) {
   link?.addEventListener('click', (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (phoneBranches.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     openBranch(teachingBranch);
     teachingBranch.button.focus({ preventScroll: true });
     scrollToBranches();
   });
 }
+const compactSectionLinks = new Map([
+  ['#research', '#phone-research'],
+  ['#music', '#phone-music'],
+  ['#teaching', teachingVisit.getAttribute('href')],
+  ['#literature', '#phone-poetry'],
+  ['#about', '#phone-about'],
+]);
+const sectionLinks = [...primaryNavigation.querySelectorAll('a[href^="#"]')].map(link => [link, link.getAttribute('href')]);
+
+function updateSectionDestinations() {
+  for (const [link, original] of sectionLinks) {
+    link.setAttribute('href', phoneBranches.matches ? compactSectionLinks.get(original) ?? original : original);
+  }
+}
+
+updateSectionDestinations();
+phoneBranches.addEventListener('change', updateSectionDestinations);
+
 primaryNavigation.addEventListener('click', (event) => {
   if (event.defaultPrevented) return;
   const link = event.target.closest('a[href^="#"]');
   if (link) revealBranchForHash(link.hash);
 });
-window.addEventListener('hashchange', () => revealBranchForHash(window.location.hash)?.scrollIntoView());
-const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-if (navigationType !== 'reload') {
-  revealBranchForHash(window.location.hash)?.scrollIntoView();
+function scrollToSectionHash() {
+  const hash = window.location.hash;
+  if (phoneBranches.matches && compactSectionLinks.has(hash)) {
+    const target = hash === '#teaching' ? '#phone-teaching' : compactSectionLinks.get(hash);
+    document.getElementById(target.slice(1))?.scrollIntoView();
+    return;
+  }
+  revealBranchForHash(hash)?.scrollIntoView();
 }
+
+window.addEventListener('hashchange', scrollToSectionHash);
+if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') scrollToSectionHash();

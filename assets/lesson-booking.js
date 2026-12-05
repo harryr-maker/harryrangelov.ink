@@ -33,6 +33,8 @@ const dateLabel = new Intl.DateTimeFormat(bookingLanguage, {
 const hourSlots = Array.from({ length: 6 }, (_, index) => index + 8);
 let weekOffset = 0;
 let selectedSlot;
+let datedSeminar;
+const bookingParams = new URLSearchParams(location.search);
 
 function sofiaNow() {
   const parts = Object.fromEntries(sofiaClock.formatToParts().map(({ type, value }) => [type, value]));
@@ -70,6 +72,7 @@ function renderWeek() {
       button.type = 'button';
       button.className = 'lesson-slot';
       button.dataset.state = state.toLowerCase();
+      button.dataset.slotKey = key;
       button.disabled = state !== 'Free';
       button.setAttribute('aria-pressed', String(selectedSlot?.key === key));
       const stateLabel = bulgarian ? { Free: 'Свободен', Booked: 'Зает', Past: 'Изтекъл' }[state] ?? state : state;
@@ -91,6 +94,9 @@ function renderWeek() {
 
 for (const button of document.querySelectorAll('[data-book-lesson]')) {
   button.addEventListener('click', () => {
+    datedSeminar = undefined;
+    booking.querySelector('.lesson-seminar-date')?.remove();
+    seminarTimes.forEach(input => { input.disabled = false; });
     const heading = button.closest('.lesson-subheading');
     const title = button.dataset.lessonSubject ?? heading?.dataset.lessonSubject
       ?? heading.querySelector('.lesson-heading-button').textContent.trim();
@@ -104,12 +110,11 @@ for (const button of document.querySelectorAll('[data-book-lesson]')) {
       slotStatus.textContent = '';
       renderWeek();
     }
+    const dialogTitle = booking.querySelector('#lesson-booking-title');
+    dialogTitle.tabIndex = -1;
+    dialogTitle.autofocus = true;
     booking.showModal();
-    if (matchMedia('(max-width: 44rem)').matches) {
-      const title = booking.querySelector('#lesson-booking-title');
-      title.tabIndex = -1;
-      title.focus({ preventScroll: true });
-    }
+    dialogTitle.focus({ preventScroll: true });
     reportBookingVisibility();
     if (!sendButton.disabled) sendStatus.textContent = '';
   });
@@ -119,6 +124,38 @@ if (location.hash.startsWith('#book-')) {
   const target = document.getElementById(location.hash.slice('#book-'.length));
   const trigger = target?.matches('[data-book-lesson]') ? target : target?.querySelector('[data-book-lesson]');
   trigger?.click();
+  if (booking.open && availability) {
+    const key = bookingParams.get('slot') ?? '';
+    if (/^\d{4}-\d{2}-\d{2}T(?:0[89]|1[0-3]):00$/.test(key)) {
+      const now = sofiaNow();
+      const today = new Date(now.date + 'T00:00:00Z');
+      const monday = shiftDays(today, -((today.getUTCDay() + 6) % 7));
+      const date = new Date(key.slice(0, 10) + 'T00:00:00Z');
+      const offset = Math.floor((date - monday) / (7 * 86400000));
+      if (Number.isFinite(offset) && offset >= 0) {
+        weekOffset = offset;
+        renderWeek();
+        [...weekGrid.querySelectorAll('button:not(:disabled)')].find(button => button.dataset.slotKey === key)?.click();
+      }
+    }
+  } else if (booking.open && seminarTimes.length) {
+    const key = bookingParams.get('seminar-date') ?? '';
+    const option = seminarTimes.find(input => input.checked);
+    const date = new Date(key + 'T00:00:00Z');
+    if (option && /^\d{4}-\d{2}-\d{2}$/.test(key) && !Number.isNaN(date.getTime()) &&
+        date.toISOString().slice(0, 10) === key &&
+        date.getUTCDay() === (option.value.startsWith('Thursday') ? 4 : 5)) {
+      const now = sofiaNow();
+      if (key + 'T17:00' > now.date + 'T' + now.time) {
+        datedSeminar = key;
+        seminarTimes.forEach(input => { input.disabled = input !== option; });
+        const dateLine = document.createElement('p');
+        dateLine.textContent = dateLabel.format(date) + ' · 17:00–19:00';
+        dateLine.className = 'lesson-seminar-date';
+        option.closest('fieldset').after(dateLine);
+      }
+    }
+  }
 }
 
 for (const button of availability?.querySelectorAll('[data-week-step]') ?? []) {
@@ -145,6 +182,11 @@ request.addEventListener('submit', async (event) => {
     return;
   }
 
+  if (datedSeminar && datedSeminar + 'T17:00' <= now.date + 'T' + now.time) {
+    sendStatus.textContent = bulgarian ? 'Изберете предстояща дата за семинара.' : 'Choose a future seminar date.';
+    return;
+  }
+
   const fields = new FormData(request);
   const name = fields.get('name').trim();
   const contact = contactInput.value.trim();
@@ -160,6 +202,7 @@ request.addEventListener('submit', async (event) => {
   fields.set('lesson', lesson.textContent.trim());
   fields.set('requested-time', availability
     ? `${selectedSlot.date} at ${selectedSlot.time} (Sofia time)`
+    : datedSeminar ? `${datedSeminar} at 17:00–19:00 (Sofia time)`
     : `${fields.get('seminar-time')} (Sofia time)`);
 
   sendButton.disabled = true;

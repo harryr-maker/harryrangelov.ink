@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar · Harry Rangelov</title>
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-sc-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editorial.css?v=desktop-bar-1">
+<link rel="stylesheet" href="assets/mobile.css?v=desktop-bar-1" media="(max-width: 44rem)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="assets/tree-favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="assets/phone-alpha.css?v=desktop-bar-1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/teaching-calendar.css?v=desktop-bar-1">
+<script src="assets/responsive-layout.js"></script>
+</head>
+<body class="classical book booking-directory">
+
+<header class="masthead sticky-masthead subpage-masthead lesson-site-masthead">
+  <h1><a class="mark wordmark" href="teaching.html" aria-label="Musically teaching"><svg class="wordmark-tree" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path class="tree-branches" d="M11 30 Q13 22 12 16 L5 9 L12 16 L11 3 L12 16 L19 8 L12 16 L13 21 L22 15"/><ellipse class="tree-leaf" cx="5" cy="9" rx="1.5" ry=".85"/><ellipse class="tree-leaf" cx="19" cy="8" rx="1.5" ry=".85"/></svg><span>Musically <span class="wordmark-thoughts" aria-hidden="true"><span>t</span><span>e</span><span>a</span><span>c</span><span>h</span><span>i</span><span>n</span><span>g</span></span></span></a></h1>
+  <div class="masthead-name">
+    <span class="teaching-masthead-title">Lessons</span>
+    <span class="teaching-byline">
+      <span>by Harry Rangelov</span>
+    </span>
+  </div>
+
+  <div class="edition-languages" role="group" aria-label="Language"><a href="calendar.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">|</span><a href="calendar.bg.html" lang="bg" hreflang="bg" aria-label="Български">BG</a></div>
+</header>
+<main class="book-main teaching-calendar" id="main">
+  <header class="book-title"><h1>Calendar</h1></header>
+  <p>Choose a lesson type, then select a time. Seminar sessions are listed separately. All times are in Sofia time. Requests are subject to confirmation.</p>
+  <label for="calendar-lesson">Lesson type</label>
+  <select id="calendar-lesson"><option value="0">Academic Reading</option><option value="1">Academic Writing</option><option value="2">Poetic Writing</option><option value="3">Piano</option><option value="4">Music Theory</option></select>
+  <div class="calendar-week-controls">
+    <button class="back-link" type="button" data-calendar-step="-1">Previous week</button>
+    <strong id="calendar-week" aria-live="polite"></strong>
+    <button class="back-link" type="button" data-calendar-step="1">Next week</button>
+  </div>
+  <div id="calendar-slots" class="calendar-slots"></div>
+  <noscript><a href="book-an-hour.html">View the list of lessons and seminars</a></noscript>
+  <a class="back-link" href="teaching.html">Back to Lessons</a>
+</main>
+<footer class="mobile-page-footer">
+  <span>Copyright © 2026 Harry Rangelov</span>
+  <span aria-hidden="true">·</span>
+  <a href="mailto:harry_r@abv.bg">Email</a>
+  <span aria-hidden="true">·</span>
+  <a href="tel:+359877121006">Phone</a>
+</footer>
+<script src="assets/masthead.js" defer></script>
+<script src="assets/phone-alpha.js" defer></script>
+<script src="assets/teaching-calendar.js" defer></script>
+</body>
+</html>

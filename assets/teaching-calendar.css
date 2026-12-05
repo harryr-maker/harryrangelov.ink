@@ -1,0 +1,106 @@
+.teaching-calendar-link, .teaching-introduction .hero-links > .back-link { zoom: 1.25; }
+.teaching-calendar { padding-block: 2rem; }
+.teaching-calendar select {
+  display: block;
+  max-width: 100%;
+  margin-block: .4rem 1.5rem;
+  padding: .4rem .7rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  font: inherit;
+}
+.calendar-week-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-block: 1.25rem;
+}
+.calendar-week-controls button { font: inherit; }
+.calendar-week-controls button:disabled { opacity: .5; cursor: default; }
+.calendar-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.calendar-slots section {
+  border-block: 1px solid currentColor;
+  padding-block: .75rem;
+}
+.calendar-slots h2 { margin: 0 0 .75rem; }
+.calendar-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+}
+.calendar-times a { justify-content: center; text-align: center; }
+.calendar-seminar { margin-top: .75rem; }
+@media (max-width: 48rem) {
+  .calendar-slots { grid-template-columns: 1fr; }
+  .calendar-week-controls strong { order: -1; flex-basis: 100%; text-align: center; }
+}
+
+.classical.teaching-landing > .masthead.sticky-masthead > .edition-languages {
+  justify-self: end;
+  margin-inline-start: auto;
+}
+
+html[data-lessons-compact] {
+  .classical.teaching-landing .hero-links > .teaching-desktop-booking {
+    display: none;
+  }
+
+  .teaching-landing .teaching-index > .phone-directory {
+    display: block;
+  }
+
+  .teaching-landing .teaching-index > .branch-headings:not([hidden]) {
+    display: none;
+  }
+
+  .teaching-introduction .hero-links > .back-link:not(.teaching-calendar-link) { zoom: 1; }
+}
+
+@media (max-width: 44rem) {
+  html[data-lessons-compact] {
+    .classical.teaching-landing > .masthead.sticky-masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      inset-block-start: 0;
+      margin: 0;
+      border-radius: 0;
+      background: var(--paper);
+    }
+
+    .classical.teaching-landing > .masthead.sticky-masthead > .edition-languages {
+      grid-area: 1 / 2;
+    }
+  }
+}
+
+@media (width > 44rem) {
+  html[data-lessons-compact] {
+    .classical .teaching-index > .phone-directory {
+      width: calc(100% - 2rem);
+      max-width: 32rem;
+      margin-inline: auto;
+    }
+
+    .teaching-index:has(.branch-headings:not([hidden])) > .teaching-index-heading {
+      grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+      column-gap: .95rem;
+    }
+
+    .classical .teaching-index-heading > .teaching-calendar-link {
+      justify-self: start;
+      margin-inline: 0;
+      padding: .4em .65em;
+      font-size: 1rem;
+      inset-block-start: auto;
+    }
+  }
+}

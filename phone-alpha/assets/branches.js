@@ -42,7 +42,7 @@ function createDecorativeBranch(heading, index) {
   heading.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') shakeBranch();
   });
-  const phone = matchMedia('(max-width: 44rem)');
+  const phone = window.lessonsCompactMedia ?? matchMedia('(max-width: 62rem)');
   const isMobileRow = () => phone.matches && slot.closest('.mobile-branch-row');
   heading.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'touch' && isMobileRow()) shakeBranch();
