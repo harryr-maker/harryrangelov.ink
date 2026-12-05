@@ -17,17 +17,6 @@
     });
   }
 
-  function openLinkedDirectoryRow() {
-    if (!phone.matches) return;
-    const row = document.getElementById(location.hash.slice(1));
-    if (row?.matches('.phone-directory details')) row.open = true;
-  }
-
   configureNavigation();
-  openLinkedDirectoryRow();
-  phone.addEventListener('change', () => {
-    configureNavigation();
-    openLinkedDirectoryRow();
-  });
-  window.addEventListener('hashchange', openLinkedDirectoryRow);
+  phone.addEventListener('change', configureNavigation);
 })();

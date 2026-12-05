@@ -1,116 +1,119 @@
-/* Phone layouts for the Editorial Edition. Keep shared and desktop styles in editorial.css. */
+/* Compact styles. Each page opts in through the stylesheet link’s media query. */
 
-@media (max-width: 44rem) {
-  .about-profile .about-story > .about-title-row { display: none; }
-  .classical .about-profile { gap: 1.25rem; }
-  .about-profile > .about-mobile-title {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    text-align: center;
-  }
-  .about-mobile-title .about-return-links {
-    justify-content: center;
-  }
-  .about-profile .about-portrait { margin-inline: auto; }
-  .about-profile .about-story { grid-row: auto; }
-  .teaching-index:has(.branch-headings:not([hidden])) > .teaching-index-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    margin-block-end: 1.25rem;
-  }
-  .classical .teaching-index-title {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0;
-    font: 400 calc(clamp(4.5rem, 10vw, 8rem) - 5pt)/1.05 "Cormorant SC", var(--body);
-  }
-  .classical .teaching-index-heading > .teaching-booking-link {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-    margin-inline: .5rem -.4rem;
-    padding: .25em .35em;
-    font: 700 .8rem/1.05 "Cormorant Unicase", var(--body);
-    --mobile-button-text: var(--text-grey);
-    position: relative;
-    inset-block-start: .2rem;
-  }
-  .teaching-index-heading::after {
-    content: "";
-    grid-column: 1 / -1;
-    width: calc(100vw - 2rem);
-    height: 1px;
-    margin-block-start: .65rem;
-    margin-inline: calc((100% - (100vw - 2rem)) / 2);
-    background: var(--title-color);
-  }
-  .reader-contents .reader-rail-label,
-  .lesson-page .teaching-contents,
-  .mirror-layout > .book-contents { display: none; }
-  #reader-contents-dialog {
-    position: fixed;
-    inset: max(.8rem, env(safe-area-inset-top)) 0 auto;
-    width: calc(100% - 1.6rem);
-    max-height: calc(100dvh - max(.8rem, env(safe-area-inset-top)) - .8rem);
-    margin: 0 auto;
-    border-radius: .8rem;
-  }
-  .article-reader .reader-article h1 {
-    font-size: calc(clamp(2rem, 4vw, 3.5rem) - 5pt);
-    font-weight: 700;
-  }
-  body.classical {
-    --handwritten-line: none;
-    --mobile-panel-color: color-mix(in srgb, var(--paper) 95%, black);
-    --mobile-panel-border: color-mix(in srgb, var(--paper) 72%, black);
-    --mobile-button-border: rgb(110 122 114 / 28%);
-    --mobile-button-fill: var(--paper);
-    --mobile-button-text: var(--editorial-accent);
-  }
-  .classical :is(a, button, .mobile-branch-row > .branch-slot) {
-    -webkit-tap-highlight-color: transparent;
-  }
-  .classical a:any-link,
-  .classical a[x-apple-data-detectors] {
-    text-decoration: none;
-  }
-  .classical :is(.return-masthead .back-link, .row-return, .note-return, .teaching-panel > .back-link) {
-    display: none;
-  }
-  .classical :is(
-    button:not(.branch-heading, .lesson-heading-button), .back-link,
-    .hero-links a, .publication-links a, .contact-button, .ongoing-more,
-    .lesson-format label
-  ) {
-    color: var(--mobile-button-text);
-    background: var(--mobile-button-fill);
-    border: 1px solid var(--rule);
-    border-radius: .35rem;
-    box-shadow: none;
+.about-profile .about-story > .about-title-row { display: none; }
+.classical .about-profile { gap: 1.25rem; }
+.about-profile > .about-mobile-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.about-mobile-title .about-return-links {
+  justify-content: center;
+}
+.about-profile .about-portrait { margin-inline: auto; }
+.about-profile .about-story { grid-row: auto; }
+.teaching-index:has(.branch-headings:not([hidden])) > .teaching-index-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  margin-block-end: 1.25rem;
+}
+.classical .teaching-index-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font: 400 calc(clamp(4.5rem, 10vw, 8rem) - 5pt)/1.05 "Cormorant SC", var(--body);
+}
+.classical .teaching-index-heading > .teaching-booking-link {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  margin-inline: .5rem -.4rem;
+  padding: .25em .35em;
+  font: 700 .8rem/1.05 "Cormorant Unicase", var(--body);
+  --mobile-button-text: var(--text-grey);
+  position: relative;
+  inset-block-start: .2rem;
+}
+.teaching-index-heading::after {
+  content: "";
+  grid-column: 1 / -1;
+  width: calc(100vw - 2rem);
+  height: 1px;
+  margin-block-start: .65rem;
+  margin-inline: calc((100% - (100vw - 2rem)) / 2);
+  background: var(--title-color);
+}
+.reader-contents .reader-rail-label,
+.lesson-page .teaching-contents,
+.mirror-layout > .book-contents { display: none; }
+#reader-contents-dialog {
+  max-height: calc(100dvh - 2 * max(.8rem, env(safe-area-inset-top), env(safe-area-inset-bottom)));
+}
+.classical.article-reader .reader-notes > ol {
+  font-size: var(--reader-prose-size);
+}
+.classical.article-reader .reader-notes .note-return {
+  min-height: 36px;
+  padding: .18rem .55rem;
+  font-size: .8rem;
+}
+.article-reader .reader-article h1 {
+  font-size: calc(clamp(2rem, 4vw, 3.5rem) - 5pt);
+  font-weight: 700;
+}
+body.classical {
+  --handwritten-line: none;
+  --mobile-panel-color: color-mix(in srgb, var(--paper) 95%, black);
+  --mobile-panel-border: color-mix(in srgb, var(--paper) 72%, black);
+  --mobile-button-border: rgb(110 122 114 / 28%);
+  --mobile-button-fill: var(--paper);
+  --mobile-button-text: var(--editorial-accent);
+}
+.classical :is(a, button, .mobile-branch-row > .branch-slot) {
+  -webkit-tap-highlight-color: transparent;
+}
+.classical a:any-link,
+.classical a[x-apple-data-detectors] {
+  text-decoration: none;
+}
+.classical :is(.return-masthead .back-link, .row-return, .teaching-panel > .back-link) {
+  display: none;
+}
+.classical :is(
+  button:not(.branch-heading, .lesson-heading-button), .back-link,
+  .hero-links a, .publication-links a, .contact-button, .ongoing-more,
+  .lesson-format label
+) {
+  color: var(--mobile-button-text);
+  background: var(--mobile-button-fill);
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  box-shadow: none;
 
-    &:is(:hover, :focus-visible, :active, :has(:focus-visible)) {
-      translate: none;
-    }
-
-    &:not(:disabled):active {
-      color: var(--mobile-button-fill);
-      background: var(--title-color);
-      border-color: var(--title-color);
-    }
+  &:is(:hover, :focus-visible, :active, :has(:focus-visible)) {
+    translate: none;
   }
-  .classical .mobile-menu-toggle[aria-expanded="true"],
-  .classical .lesson-booking .lesson-slot[aria-pressed="true"],
-  .classical #lesson-request .lesson-format label:has(:checked) {
+
+  &:not(:disabled):active {
     color: var(--mobile-button-fill);
     background: var(--title-color);
     border-color: var(--title-color);
   }
-  .classical .lesson-format label:has(:checked) input {
-    accent-color: var(--mobile-button-fill);
-  }
+}
+.classical .mobile-menu-toggle[aria-expanded="true"],
+.classical .lesson-booking .lesson-slot[aria-pressed="true"],
+.classical #lesson-request .lesson-format label:has(:checked) {
+  color: var(--mobile-button-fill);
+  background: var(--title-color);
+  border-color: var(--title-color);
+}
+.classical .lesson-format label:has(:checked) input {
+  accent-color: var(--mobile-button-fill);
+}
+@media (max-width: 44rem) {
   .classical .edition-languages {
     align-self: center;
     padding: .2rem .4rem;
@@ -146,32 +149,34 @@
       backdrop-filter: none;
     }
   }
-  body.classical:not(.book) #main > .research-highlights {
-    width: calc(100% - 2rem);
-    margin-inline: auto;
-    background: var(--mobile-panel-color);
-    border-block: 1px solid var(--mobile-panel-border);
-    border-inline: 0;
-    border-radius: 0;
-  }
-  .classical .research-highlights > section > h2 {
-    font-size: calc(clamp(1.7rem, 3vw, 2.8rem) + 4pt);
-    font-weight: 700;
-  }
-  .classical .hero-introduction p {
-    font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 2pt);
-    text-align: center;
-  }
-  html[lang] .classical .hero > #thinking-music {
-    --mobile-motto-size: calc(clamp(2.2rem, 11vw, 4rem) + 5pt);
-    font: 300 var(--mobile-motto-size)/1 "Cormorant SC", var(--body);
-    text-align: center;
-    white-space: pre-line;
-  }
-  .classical .hero > #thinking-music .motto-typing { text-align: center; }
-  html[lang="bg"] .classical .hero > #thinking-music {
-    --mobile-motto-size: calc(clamp(2rem, 9.5vw, 3.75rem) + 5pt);
-  }
+}
+body.classical:not(.book) #main > .research-highlights {
+  width: calc(100% - 2rem);
+  margin-inline: auto;
+  background: var(--mobile-panel-color);
+  border-block: 1px solid var(--mobile-panel-border);
+  border-inline: 0;
+  border-radius: 0;
+}
+.classical .research-highlights > section > h2 {
+  font-size: calc(clamp(1.7rem, 3vw, 2.8rem) + 4pt);
+  font-weight: 700;
+}
+.classical .hero-introduction p {
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 2pt);
+  text-align: center;
+}
+html[lang] .classical .hero > #thinking-music {
+  --mobile-motto-size: calc(clamp(2.2rem, 11vw, 4rem) + 5pt);
+  font: 300 var(--mobile-motto-size)/1 "Cormorant SC", var(--body);
+  text-align: center;
+  white-space: pre-line;
+}
+.classical .hero > #thinking-music .motto-typing { text-align: center; }
+html[lang="bg"] .classical .hero > #thinking-music {
+  --mobile-motto-size: calc(clamp(2rem, 9.5vw, 3.75rem) + 5pt);
+}
+@media (max-width: 44rem) {
   .classical .sticky-masthead > .mobile-menu-toggle {
     order: 2;
     width: 44px;
@@ -215,197 +220,266 @@
   :is(.teaching-landing .sticky-masthead, .classical .lesson-site-masthead) > .masthead-name {
     display: none;
   }
-  .teaching-landing .teaching-index:has(.teaching-panel) { padding-block: 0; }
-  .teaching-index .teaching-panel {
-    display: flex;
-    flex-direction: column;
-    height: calc(100dvh - var(--masthead-height, 0px));
-    padding-block-start: 0;
-  }
-  .classical.lesson-page .book-title h1 { font-weight: 700; }
-  .teaching-panel > .teaching-frame { flex: 1; min-height: 0; }
-  .teaching-panel .teaching-frame > iframe:not([data-booking-open]) { height: 100%; }
-  .classical .teaching-introduction .hero-links {
-    display: flex;
-    justify-content: center;
-  }
-  .teaching-landing .teaching-introduction .back-link {
-    min-height: 44px;
-    font-size: 1rem;
-    padding: .4rem .8rem;
-    transform: none;
-  }
-  html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
-    overflow: hidden;
-  }
-  .classical .lesson-booking[open] {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100dvh;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
-      max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-    border-radius: 0;
-    overflow-y: auto;
-  }
-  .classical .lesson-booking .lesson-booking-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-  }
-  .lesson-booking-header > form[method="dialog"] { justify-self: end; }
-  .lesson-booking-header #lesson-booking-title:focus { outline: none; }
-  .lesson-booking .lesson-week-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-block-size: none;
-    overflow: visible;
-  }
-  .teaching-frame:has(> iframe[data-booking-open]) { min-height: max(24rem, 72vh); }
-  .teaching-panel iframe[data-booking-open] {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    width: 100%;
-    height: 100dvh;
-  }
-  .teaching-index .branch-headings:not([hidden]) { display: block; }
-  .teaching-index .branch-headings > .mobile-branch-row {
-    --mobile-branch-height: 4.25rem;
-    grid-template-rows: var(--mobile-branch-height) auto;
-    align-items: center;
-  }
-  .teaching-index .mobile-branch-row > .branch-heading {
-    --heading-size-adjustment: 4pt;
-    font-weight: 300;
-  }
+}
+.teaching-landing .teaching-index:has(.teaching-panel) { padding-block: 0; }
+.teaching-index .teaching-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--masthead-height, 0px));
+  padding-block-start: 0;
+}
+.classical.lesson-page .book-title h1 { font-weight: 700; }
+.teaching-panel > .teaching-frame { flex: 1; min-height: 0; }
+.teaching-panel .teaching-frame > iframe:not([data-booking-open]) { height: 100%; }
+.classical .teaching-introduction .hero-links {
+  display: flex;
+  justify-content: center;
+}
+.teaching-landing .teaching-introduction .back-link {
+  min-height: 44px;
+  font-size: 1rem;
+  padding: .4rem .8rem;
+  transform: none;
+}
+html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
+  overflow: hidden;
+}
+.classical .lesson-booking[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  border-radius: 0;
+  overflow-y: auto;
+}
+.classical .lesson-booking .lesson-booking-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.lesson-booking-header > form[method="dialog"] { justify-self: end; }
+.lesson-booking .lesson-week-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-block-size: none;
+  overflow: visible;
+}
+.teaching-frame:has(> iframe[data-booking-open]) { min-height: max(24rem, 72vh); }
+.teaching-panel iframe[data-booking-open] {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100dvh;
+}
+.teaching-index .branch-headings:not([hidden]) { display: block; }
+.teaching-index .branch-headings > .mobile-branch-row {
+  --mobile-branch-height: 4.25rem;
+  grid-template-rows: var(--mobile-branch-height) auto;
+  align-items: center;
+}
+.teaching-index .mobile-branch-row > .branch-heading {
+  --heading-size-adjustment: 4pt;
+  font-weight: 300;
+}
 
-  .sections > :is(.branch-headings, .branch-canopy):empty { display: none; }
-  .mobile-branch-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "branch" "heading";
-    grid-template-rows: 3.5rem auto;
-    align-items: center;
-    gap: .35rem .7rem;
-    margin-block: 1.1625rem;
-    border-block: 1px solid var(--mobile-panel-border);
-  }
-  .mobile-branch-row + .mobile-branch-row { margin-block-start: 2rem; }
-  .mobile-branch-row > :is(.branch-heading, .branch-slot) {
-    position: relative;
-    z-index: 1;
-  }
-  .mobile-branch-row > .branch-heading {
-    grid-area: 1 / 1 / 3 / -1;
-    display: block;
-    align-self: stretch;
-    justify-self: stretch;
-    z-index: 2;
-    max-width: 100%;
-    padding: calc(var(--mobile-branch-height, 3.5rem) + .8rem) .65rem .45rem;
-    overflow-wrap: anywhere;
-    font-size: calc(clamp(.93rem, 2.4vw, 2.25rem) + var(--heading-size-adjustment, 7pt) + var(--mobile-heading-increase, 5pt));
-    text-align: center;
-  }
-  .classical .mobile-branch-row > .branch-heading:hover { top: 0; }
-  .sections .mobile-branch-row > .branch-heading {
-    --mobile-heading-increase: 8pt;
-    font-weight: 300;
-  }
-  .mobile-branch-row > .branch-slot {
-    grid-area: branch;
-    justify-self: center;
-    width: min(100%, 16rem);
-    container-type: inline-size;
-    height: 3.5rem;
-    padding: 0;
-    pointer-events: none;
-  }
-  .mobile-branch-row .branch-slot > .branch-line {
-    inset: 50% auto auto 50%;
-    height: calc(100cqi - 1rem);
-    transform: translate(-50%, -50%) rotate(-90deg);
-    transform-origin: center;
-  }
-  .mobile-branch-row:nth-child(even of .mobile-branch-row) .branch-slot > .branch-line {
-    transform: translate(-50%, -50%) rotate(90deg) scaleX(-1);
-  }
-  .mobile-branch-row .branch-leaf {
-    top: 40%;
-    left: 18%;
-    --leaf-drift: 16px;
-    --leaf-fall: 44px;
-  }
-  .mobile-branch-row .branch-leaf:nth-of-type(2) { left: 38%; --leaf-drift: -16px; }
-  .mobile-branch-row .branch-leaf:nth-of-type(3) { left: 58%; }
-  .mobile-branch-row .branch-leaf:nth-of-type(4) { left: 78%; --leaf-drift: -16px; }
-  .mobile-branch-reveal:not([hidden]) {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-rows: 1fr;
-  }
-  .mobile-branch-reveal > div {
-    min-block-size: 0;
-    overflow: hidden;
-  }
-  .mobile-branch-reveal ul {
-    display: grid;
-    row-gap: .75rem;
-    margin: 0;
-    padding: .5rem .65rem .85rem;
-    list-style: none;
-    font-size: calc(1.2rem + 6pt);
-    overflow-wrap: anywhere;
-  }
-  .mobile-branch-reveal li {
-    position: relative;
-    padding-inline-start: .95em;
-    text-align: left;
-  }
-  .mobile-branch-reveal li::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: .1em;
-    inset-block-start: .55em;
-    width: .4em;
-    height: .23em;
-    border-radius: 85% 0 85% 0;
-    background: currentColor;
-    transform: rotate(-25deg);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .mobile-branch-reveal:not([hidden]) { animation: mobile-branch-drop .28s ease-out; }
-    @keyframes mobile-branch-drop {
-      from { grid-template-rows: 0fr; }
-      to { grid-template-rows: 1fr; }
-    }
+.sections > :is(.branch-headings, .branch-canopy):empty { display: none; }
+.mobile-branch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "branch" "heading";
+  grid-template-rows: 3.5rem auto;
+  align-items: center;
+  gap: .35rem .7rem;
+  margin-block: 1.1625rem;
+  border-block: 1px solid var(--mobile-panel-border);
+}
+.mobile-branch-row + .mobile-branch-row { margin-block-start: 2rem; }
+.mobile-branch-row > :is(.branch-heading, .branch-slot) {
+  position: relative;
+  z-index: 1;
+}
+.mobile-branch-row > .branch-heading {
+  grid-area: 1 / 1 / 3 / -1;
+  display: block;
+  align-self: stretch;
+  justify-self: stretch;
+  z-index: 2;
+  max-width: 100%;
+  padding: calc(var(--mobile-branch-height, 3.5rem) + .8rem) .65rem .45rem;
+  overflow-wrap: anywhere;
+  font-size: calc(clamp(.93rem, 2.4vw, 2.25rem) + var(--heading-size-adjustment, 7pt) + var(--mobile-heading-increase, 5pt));
+  text-align: center;
+}
+.classical .mobile-branch-row > .branch-heading:hover { top: 0; }
+.sections .mobile-branch-row > .branch-heading {
+  --mobile-heading-increase: 8pt;
+  font-weight: 300;
+}
+.mobile-branch-row > .branch-slot {
+  grid-area: branch;
+  justify-self: center;
+  width: min(100%, 16rem);
+  container-type: inline-size;
+  height: 3.5rem;
+  padding: 0;
+  pointer-events: none;
+}
+.mobile-branch-row .branch-slot > .branch-line {
+  inset: 50% auto auto 50%;
+  height: calc(100cqi - 1rem);
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: center;
+}
+.mobile-branch-row:nth-child(even of .mobile-branch-row) .branch-slot > .branch-line {
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(-1);
+}
+.mobile-branch-row .branch-leaf {
+  top: 40%;
+  left: 18%;
+  --leaf-drift: 16px;
+  --leaf-fall: 44px;
+}
+.mobile-branch-row .branch-leaf:nth-of-type(2) { left: 38%; --leaf-drift: -16px; }
+.mobile-branch-row .branch-leaf:nth-of-type(3) { left: 58%; }
+.mobile-branch-row .branch-leaf:nth-of-type(4) { left: 78%; --leaf-drift: -16px; }
+.mobile-branch-reveal:not([hidden]) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.mobile-branch-reveal > div {
+  min-block-size: 0;
+  overflow: hidden;
+}
+.mobile-branch-reveal ul {
+  display: grid;
+  row-gap: .75rem;
+  margin: 0;
+  padding: .5rem .65rem .85rem;
+  list-style: none;
+  font-size: calc(1.2rem + 6pt);
+  overflow-wrap: anywhere;
+}
+.mobile-branch-reveal li {
+  position: relative;
+  padding-inline-start: .95em;
+  text-align: left;
+}
+.mobile-branch-reveal li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .1em;
+  inset-block-start: .55em;
+  width: .4em;
+  height: .23em;
+  border-radius: 85% 0 85% 0;
+  background: currentColor;
+  transform: rotate(-25deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-branch-reveal:not([hidden]) { animation: mobile-branch-drop .28s ease-out; }
+  @keyframes mobile-branch-drop {
+    from { grid-template-rows: 0fr; }
+    to { grid-template-rows: 1fr; }
   }
 }
 
-@media (44rem < width <= 48rem) {
-  .branch-canopy:has(ul:not([hidden])) .branch-slot:not(:has(ul:not([hidden]))) { display: none; }
-  .branch-slot:has(ul:not([hidden])) { grid-column: 1 / -1; }
-  .branch-slot[data-section="music"]:has(ul:not([hidden])) { grid-column: 2; }
-  .branch-slot li { width: min(38vw, 11rem); }
+
+
+.classical > .mobile-page-footer {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: .45em;
+  width: calc(100% - 2rem);
+  margin-inline: auto;
+  border-block-start: 1px solid var(--rule);
+  padding-block: .85rem calc(.95rem + env(safe-area-inset-bottom));
+  color: var(--text-grey);
+  font-size: clamp(.85rem, 3.65vw, 1.05rem);
+  white-space: nowrap;
 }
 
-@media (max-width: 44rem) {
-  .classical > .mobile-page-footer {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: .45em;
-    width: calc(100% - 2rem);
-    margin-inline: auto;
-    border-block-start: 1px solid var(--rule);
-    padding-block: .85rem calc(.95rem + env(safe-area-inset-bottom));
-    color: var(--text-grey);
-    font-size: clamp(.85rem, 3.65vw, 1.05rem);
-    white-space: nowrap;
-  }
+.mobile-page-footer a { color: inherit; }
 
-  .mobile-page-footer a { color: inherit; }
+.classical #main > .phone-directory {
+  display: block;
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  margin: 0 auto 2rem;
 }
+
+.classical #main > .sections,
+.classical .opening .hero-links,
+.classical .teaching-index > .branch-headings,
+.classical .section-nav > [data-alpha-mobile-hidden] {
+  display: none;
+}
+
+.phone-directory > :is(details, a) {
+  display: block;
+  border-block-start: 1px solid var(--rule);
+}
+
+.phone-directory > :last-child { border-block-end: 1px solid var(--rule); }
+
+.phone-directory :is(summary, .phone-directory-link) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 3.25rem;
+  padding: .7rem .35rem;
+  color: var(--title-color);
+  font-size: 1.65rem;
+  line-height: 1.12;
+  text-align: start;
+}
+
+.phone-directory summary { cursor: pointer; list-style: none; }
+.phone-directory summary::-webkit-details-marker { display: none; }
+.phone-directory summary::after {
+  content: "";
+  flex: none;
+  width: .4rem;
+  height: .4rem;
+  border-inline-end: 1px solid;
+  border-block-end: 1px solid;
+  rotate: 45deg;
+}
+.phone-directory details[open] > summary::after { rotate: 225deg; }
+
+.phone-directory .phone-directory-link::after {
+  content: "→" / "";
+  flex: none;
+  font-size: 1.1rem;
+}
+
+.phone-directory ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 .35rem .65rem 1rem;
+  font-size: 1.22rem;
+  overflow-wrap: anywhere;
+}
+
+.phone-directory li > :is(a, span) {
+  display: block;
+  padding-block: .35rem;
+}
+
+.phone-directory li a { min-block-size: 44px; }
+
+.teaching-index-heading::after { display: none; }
+
+.classical .teaching-index > .phone-directory {
+  display: block;
+  text-align: start;
+}
+
+.teaching-index:has(.phone-directory) { padding-block-start: 0; }
