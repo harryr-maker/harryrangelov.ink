@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Календар · Хари Рангелов</title>
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-sc-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/editorial.css?v=desktop-bar-1">
+<link rel="stylesheet" href="assets/mobile.css?v=desktop-bar-1" media="(max-width: 44rem)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="assets/tree-favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="assets/phone-alpha.css?v=desktop-bar-1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/teaching-calendar.css?v=desktop-bar-1">
+<script src="assets/responsive-layout.js"></script>
+</head>
+<body class="classical book booking-directory">
+
+<header class="masthead sticky-masthead subpage-masthead lesson-site-masthead">
+  <h1><a class="mark wordmark" href="teaching.bg.html" aria-label="Музикално преподаване"><svg class="wordmark-tree" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path class="tree-branches" d="M11 30 Q13 22 12 16 L5 9 L12 16 L11 3 L12 16 L19 8 L12 16 L13 21 L22 15"/><ellipse class="tree-leaf" cx="5" cy="9" rx="1.5" ry=".85"/><ellipse class="tree-leaf" cx="19" cy="8" rx="1.5" ry=".85"/></svg><span>Музикално <span class="wordmark-thoughts" aria-hidden="true"><span>п</span><span>р</span><span>е</span><span>п</span><span>о</span><span>д</span><span>а</span><span>в</span><span>а</span><span>н</span><span>е</span></span></span></a></h1>
+  <div class="masthead-name">
+    <span class="teaching-masthead-title">Уроци</span>
+    <span class="teaching-byline">
+      <span>от Хари Рангелов</span>
+    </span>
+  </div>
+
+  <div class="edition-languages" role="group" aria-label="Език"><a href="calendar.html" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">|</span><a href="calendar.bg.html" lang="bg" hreflang="bg" aria-label="Български" aria-current="true">BG</a></div>
+</header>
+<main class="book-main teaching-calendar" id="main">
+  <header class="book-title"><h1>Календар</h1></header>
+  <p>Изберете вид урок, след това час. Семинарите са отбелязани отделно. Часовете са по софийско време. Заявките подлежат на потвърждение.</p>
+  <label for="calendar-lesson">Вид урок</label>
+  <select id="calendar-lesson"><option value="0">Четене на академични текстове</option><option value="1">Академично писане</option><option value="2">Поетическо писане</option><option value="3">Пиано</option><option value="4">Теория на музиката</option></select>
+  <div class="calendar-week-controls">
+    <button class="back-link" type="button" data-calendar-step="-1">Предишна седмица</button>
+    <strong id="calendar-week" aria-live="polite"></strong>
+    <button class="back-link" type="button" data-calendar-step="1">Следваща седмица</button>
+  </div>
+  <div id="calendar-slots" class="calendar-slots"></div>
+  <noscript><a href="book-an-hour.bg.html">Вижте списъка с уроци и семинари</a></noscript>
+  <a class="back-link" href="teaching.bg.html">Към уроците</a>
+</main>
+<footer class="mobile-page-footer">
+  <span>Copyright © 2026 Хари Рангелов</span>
+  <span aria-hidden="true">·</span>
+  <a href="mailto:harry_r@abv.bg">Имейл</a>
+  <span aria-hidden="true">·</span>
+  <a href="tel:+359877121006">Телефон</a>
+</footer>
+<script src="assets/masthead.js" defer></script>
+<script src="assets/phone-alpha.js" defer></script>
+<script src="assets/teaching-calendar.js" defer></script>
+</body>
+</html>
