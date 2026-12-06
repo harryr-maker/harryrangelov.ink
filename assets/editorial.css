@@ -718,7 +718,7 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
 /* Enlarge subpage content without scaling the masthead or the page footer. */
 body.classical.book:not(.teaching-landing) > main {
   --subpage-scale: 1.155;
-  zoom: var(--subpage-scale);
+  zoom: calc(var(--subpage-scale) * var(--subpage-zoom-factor, 1));
 }
 
 @media (max-width: 48rem) {
@@ -739,7 +739,7 @@ body.classical.book:not(.teaching-landing) > main {
 }
 
 html[data-desktop-split] body.classical.book:not(.teaching-landing) > main {
-  zoom: calc(var(--subpage-scale) * 1.07);
+  zoom: calc(var(--subpage-scale) * 1.07 * var(--subpage-zoom-factor, 1));
 }
 
 @media (44rem < width <= 48rem) {
@@ -839,4 +839,9 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
     text-decoration: underline;
     text-underline-offset: .15em;
   }
+}
+
+/* The contents rail can scroll independently of a fitted poem. */
+:root:not(.embedded-edition) body.classical > .mirror-layout > .book-contents {
+  max-block-size: min(calc(100dvh - var(--masthead-height, 6rem)), var(--poem-rail-height, 100dvh));
 }
