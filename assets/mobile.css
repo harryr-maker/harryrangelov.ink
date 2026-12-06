@@ -47,8 +47,7 @@
   background: var(--title-color);
 }
 .reader-contents .reader-rail-label,
-.lesson-page .teaching-contents,
-.mirror-layout > .book-contents { display: none; }
+.lesson-page .teaching-contents { display: none; }
 #reader-contents-dialog {
   max-height: calc(100dvh - 2 * max(.8rem, env(safe-area-inset-top), env(safe-area-inset-bottom)));
 }
@@ -168,7 +167,7 @@ body.classical:not(.book) #main > .research-highlights {
   font-weight: 700;
 }
 .classical .hero-introduction p {
-  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 2pt);
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 2pt - var(--intro-font-reduction, 0pt));
   text-align: center;
 }
 html[lang] .classical .hero > #thinking-music {

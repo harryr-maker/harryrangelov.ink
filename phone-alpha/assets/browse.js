@@ -4,7 +4,8 @@ const entries = [...document.querySelectorAll('.browse-entry')].map((entry) => (
   entry,
   topics: JSON.parse(entry.dataset.topics),
   keywords: JSON.parse(entry.dataset.keywords),
-  text: entry.textContent.toLocaleLowerCase().replace(/\s+/g, ' '),
+  text: [...entry.querySelectorAll(':scope > :not(.publication-links)')]
+    .map(element => element.textContent).join(' ').toLocaleLowerCase().replace(/\s+/g, ' '),
 }));
 
 function filterPublications() {

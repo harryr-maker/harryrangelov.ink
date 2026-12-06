@@ -1,0 +1,159 @@
+/* Shared action styles for both editions and languages. */
+body.classical {
+  --action-ink: #59382d;
+  --action-border: #8d705d;
+  --action-fill: #eee6d9;
+  --action-primary-fill: #e2d3bf;
+}
+
+.classical :is(
+  .back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more,
+  .reader-contents-trigger, .reader-dialog-header button, .lesson-book-button,
+  .lesson-booking form[method="dialog"] button, .lesson-week-controls button,
+  .lesson-booking-footer button, .browse-filters button, .calendar-week-controls button,
+  .note-return
+) {
+  color: var(--action-ink);
+  background: var(--action-fill);
+  border: 1px solid var(--action-border);
+  border-radius: .4rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.classical :is(
+  .back-link, .hero-links a, .reader-contents-trigger,
+  .lesson-book-button, .lesson-booking-footer button
+) {
+  min-block-size: 2.5rem;
+  padding: .38rem .72rem;
+}
+
+.classical :is(.back-link, .hero-links a) {
+  align-items: center;
+}
+
+.classical :is(
+  .teaching-calendar-link, .lesson-book-button, .lesson-booking-footer button,
+  .hero-links a[href^="index."]
+) {
+  background: var(--action-primary-fill);
+}
+
+.classical :is(.teaching-panel-back, .note-return)::before {
+  content: "←" / "";
+  margin-inline-end: .38em;
+}
+
+.classical .about-return-links .back-link::after {
+  content: "→" / "";
+  margin-inline-start: .38em;
+}
+
+.classical .teaching-introduction .hero-links a[href^="index."]::after {
+  content: "→" / "";
+  margin-inline-start: .4em;
+}
+
+.classical :is(
+  .back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more,
+  .reader-contents-trigger, .reader-dialog-header button, .lesson-book-button,
+  .lesson-booking form[method="dialog"] button, .lesson-week-controls button,
+  .lesson-booking-footer button, .browse-filters button, .calendar-week-controls button,
+  .note-return, .phone-directory :is(summary, a)
+):focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 3px;
+}
+
+.classical :is(
+  .back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more,
+  .reader-contents-trigger, .reader-dialog-header button, .lesson-book-button,
+  .lesson-booking form[method="dialog"] button, .lesson-week-controls button,
+  .lesson-booking-footer button, .browse-filters button, .calendar-week-controls button,
+  .note-return
+):not(:disabled):active {
+  color: var(--paper);
+  background: var(--title-color);
+  border-color: var(--title-color);
+}
+
+.classical :is(.lesson-week-controls button, .calendar-week-controls button):disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .classical :is(
+    .back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more,
+    .reader-contents-trigger, .reader-dialog-header button, .lesson-book-button,
+    .lesson-booking form[method="dialog"] button, .lesson-week-controls button,
+    .lesson-booking-footer button, .browse-filters button, .calendar-week-controls button,
+    .note-return
+  ):not(:disabled):hover {
+    color: var(--paper);
+    background: var(--title-color);
+    border-color: var(--title-color);
+  }
+}
+
+@media (pointer: coarse) {
+  .classical :is(.back-link, .hero-links a, .reader-contents-trigger, .lesson-book-button,
+    .lesson-booking-footer button) {
+    min-block-size: 44px;
+  }
+}
+
+@media (width > 44rem) and (hover: hover) and (pointer: fine) {
+  .classical .opening .hero-links a:is([href="about.html"], [href="about.bg.html"]) {
+    display: inline-grid;
+    place-items: center;
+    text-align: center;
+  }
+}
+
+.classical .publication-title > a:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .14em;
+}
+
+@media (hover: hover) {
+  .classical .publication-title > a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .14em;
+  }
+}
+
+.classical .publication-links > a[download] {
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
+}
+
+.classical .publication-links .publication-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-block-size: 2.5rem;
+  background-color: var(--action-primary-fill);
+}
+
+.classical .publication-links .publication-read-link:is(:hover, :active) {
+  background-color: var(--title-color);
+  color: var(--paper);
+}
+
+@media (pointer: coarse) {
+  .classical .publication-links .publication-read-link { min-block-size: 44px; }
+}
+
+.classical .teaching-calendar-link {
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+}

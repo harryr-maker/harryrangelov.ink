@@ -257,7 +257,7 @@ html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
 }
 .classical .hero-introduction p {
   max-width: none;
-  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt);
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt - var(--intro-font-reduction, 0pt));
   line-height: 1.45;
 }
 .classical .teaching-index {
@@ -715,3 +715,5 @@ body.classical.book:not(.teaching-landing) > .reader-layout {
     max-width: none;
   }
 }
+
+html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reduction: 2pt; }

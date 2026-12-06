@@ -7,7 +7,7 @@
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-sc-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=booking-backdrop-1">
-<link rel="stylesheet" href="assets/editorial.css?v=lesson-sidebar-4">
+<link rel="stylesheet" href="assets/editorial.css?v=masthead-lessons-1">
 <link rel="stylesheet" href="assets/mobile.css?v=desktop-bar-1" media="(max-width: 44rem)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="assets/phone-directory.css?v=desktop-bar-1">
 <script src="assets/responsive-layout.js"></script>
+<link rel="stylesheet" href="assets/buttons.css?v=3">
 </head>
 <body class="classical book lesson-page seminar-page" id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -25,6 +26,7 @@
     <span class="teaching-masthead-title">Lessons</span>
     <span class="teaching-byline">
       <span>by Harry Rangelov</span>
+      <a class="masthead-lessons-link" href="teaching.html">Teaching and Lessons</a>
     </span>
   </div>
 
@@ -84,6 +86,7 @@
       <p hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <input type="hidden" name="lesson">
       <input type="hidden" name="requested-time">
+      <input type="hidden" name="calendar-reservation">
       <fieldset class="lesson-format">
         <legend>Seminar time (Sofia time)</legend>
         <label><input type="radio" name="seminar-time" value="Thursday, 17:00–19:00" data-program="Bachelor Students" required> Thursday 17:00–19:00 · Bachelor</label>
@@ -118,7 +121,8 @@
   <span aria-hidden="true">·</span>
   <a href="tel:+359877121006">Phone</a>
 </footer>
-<script src="assets/lesson-booking.js" defer></script>
+<script src="assets/booking-availability.js?v=preview-1" defer></script>
+<script src="assets/lesson-booking.js?v=shared-availability-preview-1" defer></script>
 
 
 <script src="assets/focus.js" defer></script>

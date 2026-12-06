@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/phone-alpha.css?v=desktop-bar-1">
 <meta name="robots" content="noindex">
 <script src="assets/responsive-layout.js"></script>
+<link rel="stylesheet" href="assets/buttons.css?v=3">
 </head>
 <body class="classical book lesson-page" id="top">
 <a href="#main" class="skip">Към основното съдържание</a>
@@ -77,7 +78,8 @@
       <p hidden><label>Оставете това празно. <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <input type="hidden" name="lesson">
       <input type="hidden" name="requested-time">
-      <div class="lesson-availability" data-booked-slots="[]">
+      <input type="hidden" name="calendar-reservation">
+      <div class="lesson-availability">
         <p>Часове за записване (софийско време)</p>
         <div class="lesson-week-controls">
           <button type="button" data-week-step="-1">Предишна седмица</button>
@@ -116,7 +118,8 @@
   <span aria-hidden="true">·</span>
   <a href="tel:+359877121006">Телефон</a>
 </footer>
-<script src="assets/lesson-booking.js" defer></script>
+<script src="assets/booking-availability.js?v=preview-1" defer></script>
+<script src="assets/lesson-booking.js?v=shared-availability-preview-1" defer></script>
 
 
 <script src="assets/focus.js" defer></script>

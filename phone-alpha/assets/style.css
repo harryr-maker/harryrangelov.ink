@@ -433,7 +433,7 @@ a:is(:hover, :focus-visible) > .heading-with-tree > .wordmark-tree { opacity: 1;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .publication-title { transition: translate .2s ease; }
-  .publication-text:hover .publication-title { translate: .25rem 0; }
+  .publication-text:hover .publication-title:has(> a) { translate: .25rem 0; }
   .publication-title:hover .publication-word > span { animation: publication-shiver .26s ease-out; }
   .publication-title:hover .publication-word > span:nth-child(even) { animation-delay: .035s; }
 }
@@ -579,6 +579,12 @@ body.classical.article-reader { width: min(94%, 95rem); }
 .browse-results { padding-bottom: 3rem; }
 .browse-entry { padding-block: 1.35rem; border-bottom: 1px solid var(--rule); }
 .browse-entry h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; margin: .3rem 0 .5rem; }
+.browse-keywords-label {
+  margin-block: .8rem 0;
+  font-family: 'Cormorant Unicase', var(--body);
+  font-weight: 700;
+}
+.browse-entry .browse-keywords-label + .browse-tags { margin-block-start: .25rem; }
 .browse-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .8rem 0 0; list-style: none; }
 .browse-tags li { border: 1px solid var(--rule); border-radius: .45rem; padding: .1rem .55rem; font-size: .9rem; }
 .about-research-fields { margin: .4rem 0 0; }
@@ -596,7 +602,7 @@ body.classical.article-reader { width: min(94%, 95rem); }
   .mirror-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, min(58%, 44rem)) minmax(0, 1fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
+    column-gap: clamp(1rem, 2.5vw, 2.5rem);
     max-width: 70rem;
   }
   .mirror-layout .book-title { grid-column: 1 / -1; }
@@ -605,10 +611,10 @@ body.classical.article-reader { width: min(94%, 95rem); }
     position: sticky;
     top: 1rem;
     align-self: start;
-    inline-size: 158.76%;
-    max-height: calc(100vh - 2rem);
-    overflow: auto;
-    translate: calc(-1 * max(2.3vw, (100vw - 70rem) * .23)) 0;
+    min-inline-size: 0;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
   }
   .mirror-layout .book-contents ol { columns: 1; }
 }
@@ -696,7 +702,7 @@ body.classical.article-reader { width: min(94%, 95rem); }
 
 .classical :is(
   .hero-links a, .publication-links a, .contact-button, .back-link, .ongoing-more,
-  .browse-tags:where(:not(.about-research-fields)) li, .browse-filters button,
+  .browse-tags:where(:not(.about-research-fields, .browse-entry .browse-tags)) li, .browse-filters button,
   .reader-contents-trigger, .reader-dialog-header button,
   .lesson-book-button, .lesson-booking button, .lesson-format label
 ) {
@@ -881,4 +887,50 @@ body.classical.article-reader { width: min(94%, 95rem); }
   }
   .lesson-week-grid .lesson-slot { padding-inline: .15rem; overflow-wrap: anywhere; }
   #lesson-request :is(input:not([type="radio"]), textarea) { min-height: 44px; font-size: 1rem; }
+}
+
+/* The wide contents rail needs the room of a full desktop window. */
+@media (width < 65rem) {
+  .mirror-layout {
+    display: block;
+  }
+}
+
+html[data-desktop-split] .mirror-layout {
+  display: block;
+}
+
+.mirror-layout .mirror-poems {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.mirror-layout #reader-contents-dialog {
+  box-sizing: border-box;
+  max-inline-size: calc(100% - 1.6rem);
+  max-block-size: min(75dvh, calc(100% - 1.6rem));
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+@media (width < 65rem) {
+  .mirror-layout.mirror-contents-ready > .book-contents { display: none; }
+  .mirror-layout.mirror-contents-ready > .reader-contents-trigger:not([hidden]) {
+    display: inline-grid;
+    place-items: center;
+    inset-block-start: auto;
+  }
+}
+
+html[data-desktop-split] .mirror-layout.mirror-contents-ready > .book-contents {
+  display: none;
+}
+
+html[data-desktop-split] .mirror-layout.mirror-contents-ready > .reader-contents-trigger:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  position: fixed;
+  z-index: 2;
+  inset: auto 1rem 1rem auto;
+  block-size: fit-content;
 }

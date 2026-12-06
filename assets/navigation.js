@@ -77,7 +77,7 @@ canopy.className = 'branch-canopy';
 const teachingVisit = document.createElement('a');
 teachingVisit.className = 'back-link teaching-visit';
 teachingVisit.href = bulgarian ? 'teaching.bg.html' : 'teaching.html';
-teachingVisit.textContent = bulgarian ? 'Към страницата с уроците' : 'Visit Teaching Page';
+teachingVisit.textContent = bulgarian ? 'Към страницата с уроците' : 'Visit Lessons Page';
 teachingVisit.hidden = true;
 let activeBranch;
 
@@ -87,7 +87,16 @@ const branches = [...sections.querySelectorAll(':scope > .section')].map((sectio
   button.className = 'branch-heading';
   const label = document.createElement('span');
   label.className = 'heading-with-tree';
-  label.textContent = section.querySelector('h2').textContent.trim();
+  const heading = section.querySelector('h2').textContent.trim();
+  if (section.id === 'teaching') {
+    button.setAttribute('aria-label', heading);
+    for (const [index, word] of heading.split(/\s+/).entries()) {
+      if (index > 0) label.append(document.createElement('br'));
+      label.append(word);
+    }
+  } else {
+    label.textContent = heading;
+  }
   button.append(label);
   button.setAttribute('aria-controls', section.id);
   button.setAttribute('aria-expanded', 'false');

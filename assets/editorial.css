@@ -303,7 +303,7 @@ html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
 }
 .classical .hero-introduction p {
   max-width: none;
-  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt);
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt - var(--intro-font-reduction, 0pt));
   line-height: 1.45;
 }
 .classical .teaching-index {
@@ -819,5 +819,24 @@ body.classical.book:not(.teaching-landing) > .reader-layout {
 
   html.embedded-edition:not([data-desktop-split]) .lesson-page .teaching-contents {
     padding-inline-start: .75rem;
+  }
+}
+
+html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reduction: 2pt; }
+
+.masthead-lessons-link { display: none; }
+
+@media (width > 44rem) {
+  .masthead-lessons-link {
+    display: inline-block;
+    color: inherit;
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: .75rem;
+    text-decoration: none;
+  }
+
+  .masthead-lessons-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .15em;
   }
 }

@@ -7,15 +7,16 @@
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-sc-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/editorial.css?v=desktop-bar-1">
+<link rel="stylesheet" href="assets/editorial.css?v=masthead-lessons-1">
 <link rel="stylesheet" href="assets/mobile.css?v=desktop-bar-1" media="(max-width: 44rem)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" href="assets/tree-favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="assets/phone-directory.css?v=desktop-bar-1">
-<link rel="stylesheet" href="assets/teaching-calendar.css?v=desktop-bar-1">
+<link rel="stylesheet" href="assets/teaching-calendar.css?v=shared-availability-1">
 <script src="assets/responsive-layout.js"></script>
+<link rel="stylesheet" href="assets/buttons.css?v=3">
 </head>
 <body class="classical book booking-directory">
 
@@ -25,6 +26,7 @@
     <span class="teaching-masthead-title">Lessons</span>
     <span class="teaching-byline">
       <span>by Harry Rangelov</span>
+      <a class="masthead-lessons-link" href="teaching.html">Teaching and Lessons</a>
     </span>
   </div>
 
@@ -42,6 +44,10 @@
   </div>
   <div id="calendar-slots" class="calendar-slots"></div>
   <noscript><a href="book-an-hour.html">View the list of lessons and seminars</a></noscript>
+  <section class="calendar-personal-hour" aria-labelledby="personal-hour-heading">
+    <h2 id="personal-hour-heading">Personal hour</h2>
+    <p>None of these hours work for you? Contact me for a personalised hour: <a href="mailto:harry_r@abv.bg">harry_r@abv.bg</a> · <a href="tel:+359877121006">+359 877 121 006</a> (or just write to me in Viber or Telegram)</p>
+  </section>
   <a class="back-link" href="teaching.html">Back to Lessons</a>
 </main>
 <footer class="site-footer">
@@ -52,6 +58,7 @@
   <a href="tel:+359877121006">Phone</a>
 </footer>
 <script src="assets/masthead.js" defer></script>
-<script src="assets/teaching-calendar.js" defer></script>
+<script src="assets/booking-availability.js?v=preview-1" defer></script>
+<script src="assets/teaching-calendar.js?v=shared-availability-preview-1" defer></script>
 </body>
 </html>
