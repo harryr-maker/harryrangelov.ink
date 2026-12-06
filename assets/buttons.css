@@ -34,6 +34,13 @@ body.classical {
   align-items: center;
 }
 
+.classical .opening .hero-links > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
 .classical :is(
   .teaching-calendar-link, .lesson-book-button, .lesson-booking-footer button,
   .hero-links a[href^="index."]
@@ -41,19 +48,34 @@ body.classical {
   background: var(--action-primary-fill);
 }
 
+.classical :is(.teaching-panel-back, .note-return)::before,
+.classical .about-return-links .back-link::after,
+.classical .teaching-introduction .hero-links a[href^="index."]::after,
+.classical .phone-directory .phone-directory-link::after {
+  --action-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11m-4-4 4 4-4 4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  content: "";
+  display: inline-block;
+  flex: none;
+  inline-size: .85em;
+  block-size: .85em;
+  vertical-align: -.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--action-arrow) center / contain no-repeat;
+  mask: var(--action-arrow) center / contain no-repeat;
+}
+
 .classical :is(.teaching-panel-back, .note-return)::before {
-  content: "←" / "";
   margin-inline-end: .38em;
+  transform: scaleX(-1);
 }
 
-.classical .about-return-links .back-link::after {
-  content: "→" / "";
-  margin-inline-start: .38em;
-}
-
+.classical .about-return-links .back-link::after,
 .classical .teaching-introduction .hero-links a[href^="index."]::after {
-  content: "→" / "";
   margin-inline-start: .4em;
+}
+
+.classical :is(.publication-read-link, .poem-pagination a) > span[aria-hidden="true"] {
+  font-family: system-ui, sans-serif;
 }
 
 .classical :is(
@@ -102,14 +124,6 @@ body.classical {
   .classical :is(.back-link, .hero-links a, .reader-contents-trigger, .lesson-book-button,
     .lesson-booking-footer button) {
     min-block-size: 44px;
-  }
-}
-
-@media (width > 44rem) and (hover: hover) and (pointer: fine) {
-  .classical .opening .hero-links a:is([href="about.html"], [href="about.bg.html"]) {
-    display: inline-grid;
-    place-items: center;
-    text-align: center;
   }
 }
 
