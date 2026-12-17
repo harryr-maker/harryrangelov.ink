@@ -2,7 +2,9 @@
   const masthead = document.querySelector('.sticky-masthead');
 
   function setScrollOffset() {
-    document.documentElement.style.setProperty('--masthead-height', `${masthead.offsetHeight}px`);
+    const scale = Number.parseFloat(getComputedStyle(masthead).zoom) || 1;
+    const height = Math.ceil(masthead.offsetHeight * scale);
+    document.documentElement.style.setProperty('--masthead-height', `${height}px`);
   }
 
   setScrollOffset();

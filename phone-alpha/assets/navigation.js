@@ -74,11 +74,6 @@ branchHeadings.setAttribute('role', 'group');
 branchHeadings.setAttribute('aria-label', bulgarian ? 'Разгледайте сайта' : 'Explore the website');
 const canopy = document.createElement('div');
 canopy.className = 'branch-canopy';
-const teachingVisit = document.createElement('a');
-teachingVisit.className = 'back-link teaching-visit';
-teachingVisit.href = bulgarian ? 'teaching.bg.html' : 'teaching.html';
-teachingVisit.textContent = bulgarian ? 'Към страницата с уроците' : 'Visit Lessons Page';
-teachingVisit.hidden = true;
 let activeBranch;
 
 const branches = [...sections.querySelectorAll(':scope > .section')].map((section, index) => {
@@ -88,15 +83,7 @@ const branches = [...sections.querySelectorAll(':scope > .section')].map((sectio
   const label = document.createElement('span');
   label.className = 'heading-with-tree';
   const heading = section.querySelector('h2').textContent.trim();
-  if (section.id === 'teaching') {
-    button.setAttribute('aria-label', heading);
-    for (const [index, word] of heading.split(/\s+/).entries()) {
-      if (index > 0) label.append(document.createElement('br'));
-      label.append(word);
-    }
-  } else {
-    label.textContent = heading;
-  }
+  label.textContent = heading;
   button.append(label);
   button.setAttribute('aria-controls', section.id);
   button.setAttribute('aria-expanded', 'false');
@@ -157,7 +144,7 @@ const branches = [...sections.querySelectorAll(':scope > .section')].map((sectio
       return;
     }
     openBranch(branch);
-    if (!phoneBranches.matches && section.id !== 'teaching') scrollToBranches();
+    if (!phoneBranches.matches) scrollToBranches();
   });
   return branch;
 });
@@ -176,7 +163,6 @@ function closeBranch() {
   activeBranch.preview.hidden = true;
   activeBranch.reveal.hidden = true;
   activeBranch.button.setAttribute('aria-expanded', 'false');
-  teachingVisit.hidden = true;
   activeBranch = undefined;
   sections.removeAttribute('data-branch-open');
 }
@@ -189,7 +175,6 @@ function openBranch(branch) {
   branch.section.hidden = false;
   branch.preview.hidden = false;
   branch.reveal.hidden = false;
-  teachingVisit.hidden = branch.section.id !== 'teaching';
   branch.button.setAttribute('aria-expanded', 'true');
   sections.setAttribute('data-branch-open', '');
 }
@@ -202,8 +187,8 @@ function revealBranchForHash(hash) {
   return branch ? target : null;
 }
 
-sections.prepend(branchHeadings, teachingVisit, canopy);
-const teachingBranch = branches.find(({ section }) => section.id === 'teaching');
+sections.style.setProperty('--heading-columns', branches.length);
+sections.prepend(branchHeadings, canopy);
 
 function arrangeBranches() {
   for (const { button, slot, preview, row, reveal } of branches) {
@@ -218,28 +203,13 @@ function arrangeBranches() {
       row.remove();
     }
   }
-  if (phoneBranches.matches) teachingBranch.reveal.firstElementChild.prepend(teachingVisit);
-  else teachingBranch.slot.prepend(teachingVisit);
 }
 
 arrangeBranches();
 phoneBranches.addEventListener('change', arrangeBranches);
-for (const link of [
-  document.querySelector('#thinking-music > a'),
-  primaryNavigation.querySelector('a[href="#teaching"]'),
-]) {
-  link?.addEventListener('click', (event) => {
-    if (phoneBranches.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openBranch(teachingBranch);
-    teachingBranch.button.focus({ preventScroll: true });
-    scrollToBranches();
-  });
-}
 const compactSectionLinks = new Map([
   ['#research', '#phone-research'],
   ['#music', '#phone-music'],
-  ['#teaching', teachingVisit.getAttribute('href')],
   ['#literature', '#phone-poetry'],
   ['#about', '#phone-about'],
 ]);
@@ -262,7 +232,7 @@ primaryNavigation.addEventListener('click', (event) => {
 function scrollToSectionHash() {
   const hash = window.location.hash;
   if (phoneBranches.matches && compactSectionLinks.has(hash)) {
-    const target = hash === '#teaching' ? '#phone-teaching' : compactSectionLinks.get(hash);
+    const target = compactSectionLinks.get(hash);
     document.getElementById(target.slice(1))?.scrollIntoView();
     return;
   }

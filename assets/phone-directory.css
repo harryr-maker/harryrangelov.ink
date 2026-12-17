@@ -8,7 +8,7 @@
     border: 0;
     border-bottom: 1px solid color-mix(in srgb, var(--rule) 45%, var(--ink));
     border-radius: 0;
-    padding-block-start: max(.85rem, env(safe-area-inset-top));
+    padding-block-start: max(.85rem, calc(env(safe-area-inset-top) / var(--masthead-scale, 1)));
     background: color-mix(in srgb, var(--paper) 96%, transparent);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

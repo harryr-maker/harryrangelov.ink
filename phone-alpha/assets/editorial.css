@@ -99,6 +99,8 @@ body.classical {
 
 .classical .sticky-masthead {
   --accent: var(--title-color);
+  --masthead-scale: .85;
+  zoom: var(--masthead-scale);
   margin-block-end: 0;
   background: rgba(243, 245, 239, .96);
   border: 0;
@@ -421,7 +423,7 @@ body.classical:not(.book) #main > :is(.sections, .research-highlights) {
 .branch-canopy {
   min-height: clamp(24rem, 66vw, 48rem);
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--heading-columns, 5), minmax(0, 1fr));
   gap: .35rem;
 }
 .classical .teaching-visit:not([hidden]) {
