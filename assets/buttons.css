@@ -4,13 +4,6 @@ body.classical {
   --action-border: #816b54;
   --action-fill: var(--desktop-button-fill);
   --action-primary-fill: color-mix(in srgb, var(--paper) 87%, var(--title-color));
-  --action-grain:
-    radial-gradient(ellipse at 30% 35%, rgb(84 59 43 / 5%) 0 .4px, transparent .9px),
-    radial-gradient(ellipse at 68% 65%, rgb(255 255 255 / 27%) 0 .45px, transparent .95px);
-}
-
-@media (max-width: 44rem), (pointer: coarse) {
-  body.classical { --action-grain: none; }
 }
 
 .classical :is(
@@ -22,8 +15,6 @@ body.classical {
 ) {
   color: var(--action-ink);
   background-color: var(--action-fill);
-  background-image: var(--action-grain);
-  background-size: 4px 5px, 7px 6px;
   border: 1px solid var(--action-border);
   border-radius: .4rem;
   font-weight: 600;

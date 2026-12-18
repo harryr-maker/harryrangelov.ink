@@ -486,9 +486,6 @@ body.classical.article-reader { width: min(94%, 95rem); }
   background: var(--title-color);
   border-color: var(--title-color);
 }
-.reader-article .article-translation-credit {
-  font-size: .9em;
-}
 
 :is(.reader-layout, .about-profile) { --reader-prose-size: 1.18rem; }
 .reader-prose { font-size: var(--reader-prose-size); }
