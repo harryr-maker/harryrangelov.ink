@@ -469,6 +469,27 @@ body.classical.article-reader { width: min(94%, 95rem); }
 .reader-article header p { margin-top: .75rem; }
 .reader-article header .reader-article-type { margin: 0 0 .55rem; font-style: italic; }
 .reader-doi { font-size: calc(1rem + 2pt); }
+.reader-article .article-language-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin-block-end: 1rem;
+}
+.reader-article .article-language-switch .back-link {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.8rem;
+}
+.reader-article .article-language-switch a[aria-current="page"] {
+  color: var(--paper);
+  background: var(--title-color);
+  border-color: var(--title-color);
+}
+.reader-article .article-translation-credit {
+  font-size: .9em;
+}
+
 :is(.reader-layout, .about-profile) { --reader-prose-size: 1.18rem; }
 .reader-prose { font-size: var(--reader-prose-size); }
 :is(.reader-prose p, .about-story > p) { margin-bottom: .85rem; overflow-wrap: anywhere; }
@@ -543,11 +564,14 @@ body.classical.article-reader { width: min(94%, 95rem); }
   }
 }
 
+@media (width > 44rem) and (hover: hover) and (pointer: fine) {
+  html:not([data-desktop-split]) .article-reader .reader-notes .note-return { display: none; }
+}
+
 @media (min-width: 65rem) {
   .reader-layout { grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr) minmax(11rem, 1.35fr); gap: clamp(1.25rem, 3vw, 3rem); }
   .reader-rail { align-self: start; padding: .35rem .8rem; }
   .reader-contents { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow: auto; }
-  html:not([data-desktop-split]) .reader-notes .note-return { display: none; }
   .reader-notes-aligned > ol { position: relative; }
   .reader-notes-aligned > ol > li { position: absolute; inset-inline: 0; }
   .reader-contents-trigger { display: none; }
@@ -1005,3 +1029,10 @@ html[data-desktop-split] .mirror-layout.mirror-contents-ready > .reader-contents
   line-height: 1.35;
 }
 .recent-writings > li > .publication-meta { margin-block-end: 0; }
+.recent-writings > li > .translation-availability {
+  margin: .15em 0 0;
+  color: var(--text-grey);
+  font-size: .88em;
+  line-height: 1.35;
+  text-align: center;
+}

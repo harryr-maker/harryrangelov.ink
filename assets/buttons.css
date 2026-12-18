@@ -9,6 +9,10 @@ body.classical {
     radial-gradient(ellipse at 68% 65%, rgb(255 255 255 / 27%) 0 .45px, transparent .95px);
 }
 
+@media (max-width: 44rem), (pointer: coarse) {
+  body.classical { --action-grain: none; }
+}
+
 .classical :is(
   .back-link, .hero-links a, .publication-links a, .contact-button, .ongoing-more,
   .reader-contents-trigger, .reader-dialog-header button, .lesson-book-button,

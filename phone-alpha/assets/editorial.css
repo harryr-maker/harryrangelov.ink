@@ -206,11 +206,11 @@ body.classical {
     font-size: calc(.81em + 2.43pt);
   }
   .sticky-masthead > .edition-languages { grid-column: 3; }
-  html[lang="bg"] .classical .sticky-masthead .section-nav {
+  html[lang="bg"] .classical .sticky-masthead:not(.site-masthead) .section-nav {
     container-type: inline-size;
     column-gap: .6rem;
   }
-  html[lang="bg"] .classical .sticky-masthead .section-nav > a:not(.phone-navigation-link) {
+  html[lang="bg"] .classical .sticky-masthead:not(.site-masthead) .section-nav > a:not(.phone-navigation-link) {
     font-size: min(.825rem, 1.5cqi);
     white-space: nowrap;
   }
@@ -256,6 +256,15 @@ html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
   height: 1cap;
   margin: 0 0 0 .1em;
   vertical-align: baseline;
+}
+.classical .hero:has(.hero-byline) {
+  row-gap: clamp(1rem, 2.3vw, 2rem);
+}
+.classical .hero-introduction > .hero-byline {
+  margin-block-end: clamp(.85rem, 2vw, 1.5rem);
+  color: var(--title-color);
+  font: 600 clamp(1.05rem, 2vw, 1.35rem)/1.2 "Cormorant SC", var(--body);
+  text-align: center;
 }
 .classical .hero-introduction {
   width: min(100%, 72rem);
@@ -769,4 +778,39 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
 .teaching-experience .teaching-meta {
   margin-block: .3rem .6rem;
   font-style: italic;
+}
+
+.classical > .masthead.sticky-masthead.site-masthead {
+  inset-block-start: 0;
+  padding-block: .4rem;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+.classical .site-masthead > .wordmark {
+  color: var(--accent);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+@media (width > 44rem) {
+  .classical > .masthead.sticky-masthead.site-masthead {
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 58.32rem) minmax(9rem, 1fr);
+    gap: .45rem 1.5rem;
+    padding-inline: max(3%, calc((100% - 78rem) / 2));
+  }
+
+  .classical .site-masthead > .section-nav {
+    gap: .25rem clamp(.65rem, 1.45vw, 1.35rem);
+  }
+
+  .classical .site-masthead > .section-nav > a:not(.phone-navigation-link) {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    white-space: nowrap;
+  }
+}
+
+@media (width <= 44rem) {
+  .classical > .masthead.sticky-masthead.site-masthead {
+    padding-block-start: max(.4rem, calc(env(safe-area-inset-top) / var(--masthead-scale, 1)));
+  }
 }
