@@ -65,10 +65,8 @@
 }
 body.classical {
   --handwritten-line: none;
-  --mobile-panel-color: color-mix(in srgb, var(--paper) 95%, black);
-  --mobile-panel-border: color-mix(in srgb, var(--paper) 72%, black);
   --mobile-button-border: rgb(110 122 114 / 28%);
-  --mobile-button-fill: var(--paper);
+  --mobile-button-fill: var(--desktop-button-fill);
   --mobile-button-text: var(--editorial-accent);
 }
 .classical :is(a, button, .mobile-branch-row > .branch-slot) {
@@ -152,10 +150,6 @@ body.classical {
 body.classical:not(.book) #main > .research-highlights {
   width: calc(100% - 2rem);
   margin-inline: auto;
-  background: var(--mobile-panel-color);
-  border-block: 1px solid var(--mobile-panel-border);
-  border-inline: 0;
-  border-radius: 0;
 }
 .classical .research-highlights > section > h2 {
   font-size: calc(clamp(1.7rem, 3vw, 2.8rem) + 4pt);
@@ -295,7 +289,7 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
   align-items: center;
   gap: .35rem .7rem;
   margin-block: 1.1625rem;
-  border-block: 1px solid var(--mobile-panel-border);
+  border-block: 1px solid var(--panel-border);
 }
 .mobile-branch-row + .mobile-branch-row { margin-block-start: 2rem; }
 .mobile-branch-row > :is(.branch-heading, .branch-slot) {

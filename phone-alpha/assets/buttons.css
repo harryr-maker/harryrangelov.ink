@@ -1,9 +1,12 @@
 /* Shared action styles for both editions and languages. */
 body.classical {
-  --action-ink: #59382d;
-  --action-border: #8d705d;
-  --action-fill: #eee6d9;
-  --action-primary-fill: #e2d3bf;
+  --action-ink: #4b372a;
+  --action-border: #816b54;
+  --action-fill: var(--desktop-button-fill);
+  --action-primary-fill: color-mix(in srgb, var(--paper) 87%, var(--title-color));
+  --action-grain:
+    radial-gradient(ellipse at 30% 35%, rgb(84 59 43 / 5%) 0 .4px, transparent .9px),
+    radial-gradient(ellipse at 68% 65%, rgb(255 255 255 / 27%) 0 .45px, transparent .95px);
 }
 
 .classical :is(
@@ -14,7 +17,9 @@ body.classical {
   .note-return
 ) {
   color: var(--action-ink);
-  background: var(--action-fill);
+  background-color: var(--action-fill);
+  background-image: var(--action-grain);
+  background-size: 4px 5px, 7px 6px;
   border: 1px solid var(--action-border);
   border-radius: .4rem;
   font-weight: 600;
@@ -34,7 +39,8 @@ body.classical {
   align-items: center;
 }
 
-.classical .opening .hero-links > a {
+.classical .opening .hero-links > a,
+.classical .dissertation-panel > .row-return {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -45,7 +51,7 @@ body.classical {
   .teaching-calendar-link, .lesson-book-button, .lesson-booking-footer button,
   .hero-links a[href^="index."]
 ) {
-  background: var(--action-primary-fill);
+  background-color: var(--action-primary-fill);
 }
 
 .classical :is(.teaching-panel-back, .note-return)::before,

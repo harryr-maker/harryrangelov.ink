@@ -47,8 +47,8 @@ body.classical {
   --ink: #24352f;
   --text-grey: #465850;
   --editorial-accent: #244c41;
-  --desktop-button-fill: color-mix(in srgb, var(--paper) 97%, var(--ink));
-  --title-color: #77392d;
+  --desktop-button-fill: color-mix(in srgb, var(--paper) 92%, var(--title-color));
+  --title-color: #543b2b;
   --accent: var(--editorial-accent);
   --rule: #a9b8ac;
   --heading-font: "Cormorant", Georgia, serif;
@@ -102,7 +102,7 @@ body.classical {
   --masthead-scale: .85;
   zoom: var(--masthead-scale);
   margin-block-end: 0;
-  background: rgba(243, 245, 239, .96);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   border: 0;
   border-bottom: 1px solid var(--rule);
   border-radius: 0;
@@ -177,7 +177,8 @@ body.classical {
 .classical .masthead-name::after {
   content: "";
   display: block;
-  width: 100%;
+  width: 60%;
+  margin-inline: auto;
   margin-block-start: 1rem;
   border-block-end: 1px solid var(--rule);
 }
@@ -244,6 +245,10 @@ html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
     font-size: min(5rem, 8.5cqi);
     white-space: nowrap;
   }
+}
+html[lang="fr"] #thinking-music .motto-typing,
+html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
+  white-space: pre-line;
 }
 .classical #thinking-music:target:focus { outline: none; }
 .classical .hero-motto .motto-animated::after {
@@ -391,8 +396,14 @@ html[lang="bg"] .teaching-landing #thinking-music {
 body.classical:not(.book) #main > :is(.sections, .research-highlights) {
   width: min(90%, 82rem);
 }
+body.classical {
+  --panel-fill: color-mix(in srgb, var(--paper) 95%, black);
+  --panel-border: color-mix(in srgb, var(--paper) 72%, black);
+}
+
 .classical .research-highlights {
-  background: var(--paper);
+  background: var(--panel-fill);
+  border-block: 1px solid var(--panel-border);
   padding: clamp(1.15rem, 3.6vw, 3.2rem);
   text-align: center;
 }
@@ -695,7 +706,7 @@ body.classical.book:not(.teaching-landing) > .teaching-calendar {
 }
 
 body.classical.book:not(.teaching-landing) > .about-profile {
-  max-width: 78rem;
+  max-width: 66rem;
 }
 
 body.classical.book:not(.teaching-landing) > .reader-layout {
@@ -723,4 +734,39 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
 /* The contents rail can scroll independently of a fitted poem. */
 :root:not(.embedded-edition) body.classical > .mirror-layout > .book-contents {
   max-block-size: min(calc(100dvh - var(--masthead-height, 6rem)), var(--poem-rail-height, 100dvh));
+}
+
+.classical a.branch-heading {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.classical.book:not(.teaching-landing) > .teaching-experience {
+  max-inline-size: 46rem;
+  padding-block-end: 2rem;
+}
+
+.teaching-experience .book-title {
+  padding-block: clamp(1.5rem, 4vw, 2.75rem);
+  text-align: center;
+}
+
+.teaching-experience .book-title h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.teaching-experience > section {
+  margin-block-start: 1.65rem;
+}
+
+.teaching-experience h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.teaching-experience .teaching-meta {
+  margin-block: .3rem .6rem;
+  font-style: italic;
 }

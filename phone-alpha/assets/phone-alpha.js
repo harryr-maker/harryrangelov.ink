@@ -1,6 +1,6 @@
 (() => {
   const phone = matchMedia('(max-width: 44rem)');
-  const home = document.documentElement.lang === 'bg' ? 'index.bg.html' : 'index.html';
+  const home = document.querySelector('.sticky-masthead .wordmark')?.getAttribute('href') ?? 'index.html';
   const lessons = document.documentElement.lang === 'bg' ? 'teaching.bg.html' : 'teaching.html';
   const sectionLinks = [...document.querySelectorAll('.section-nav > a[href*="#"]')];
   const desktopLinks = sectionLinks.map(link => link.getAttribute('href'));

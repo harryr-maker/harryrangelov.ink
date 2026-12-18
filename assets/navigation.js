@@ -1,7 +1,7 @@
 const masthead = document.querySelector('.sticky-masthead');
 const primaryNavigation = masthead.querySelector('#primary-navigation');
 const phoneBranches = matchMedia('(max-width: 62rem)');
-const bulgarian = document.documentElement.lang === 'bg';
+const locale = document.documentElement.lang;
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -71,22 +71,27 @@ const sections = document.querySelector('.sections');
 const branchHeadings = document.createElement('div');
 branchHeadings.className = 'branch-headings';
 branchHeadings.setAttribute('role', 'group');
-branchHeadings.setAttribute('aria-label', bulgarian ? 'Разгледайте сайта' : 'Explore the website');
+branchHeadings.setAttribute('aria-label', ({ bg: 'Разгледайте сайта', fr: 'Explorer le site' })[locale] ?? 'Explore the website');
 const canopy = document.createElement('div');
 canopy.className = 'branch-canopy';
 let activeBranch;
 
 const branches = [...sections.querySelectorAll(':scope > .section')].map((section, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
+  const destination = section.querySelector('[data-branch-link]');
+  const button = document.createElement(destination ? 'a' : 'button');
+  if (destination) {
+    button.href = destination.href;
+  } else {
+    button.type = 'button';
+    button.setAttribute('aria-controls', section.id);
+    button.setAttribute('aria-expanded', 'false');
+  }
   button.className = 'branch-heading';
   const label = document.createElement('span');
   label.className = 'heading-with-tree';
   const heading = section.querySelector('h2').textContent.trim();
   label.textContent = heading;
   button.append(label);
-  button.setAttribute('aria-controls', section.id);
-  button.setAttribute('aria-expanded', 'false');
   section.hidden = true;
   branchHeadings.append(button);
   const slot = createDecorativeBranch(button, index);
@@ -139,6 +144,7 @@ const branches = [...sections.querySelectorAll(':scope > .section')].map((sectio
   reveal.append(document.createElement('div'));
   const branch = { section, button, slot, preview, row, reveal };
   button.addEventListener('click', () => {
+    if (destination) return;
     if (activeBranch === branch) {
       closeBranch();
       return;
@@ -183,7 +189,7 @@ function revealBranchForHash(hash) {
   const id = hash.slice(1);
   const target = document.getElementById(id);
   const branch = branches.find(({ section }) => section.contains(target));
-  if (branch) openBranch(branch);
+  if (branch?.button.matches('button')) openBranch(branch);
   return branch ? target : null;
 }
 
