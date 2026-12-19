@@ -156,17 +156,17 @@ body.classical:not(.book) #main > .research-highlights {
   font-weight: 700;
 }
 .classical .hero-introduction p {
-  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 2pt - var(--intro-font-reduction, 0pt));
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 2pt + var(--intro-font-increase, 0pt) - var(--intro-font-reduction, 0pt));
   text-align: center;
 }
-html[lang] .classical .hero > #thinking-music {
+html[lang] .classical .hero > #thinking-music.hero-motto {
   --mobile-motto-size: calc(clamp(2.2rem, 11vw, 4rem) + 5pt);
   font: 300 var(--mobile-motto-size)/1 "Cormorant SC", var(--body);
   text-align: center;
   white-space: pre-line;
 }
-.classical .hero > #thinking-music .motto-typing { text-align: center; }
-html[lang="bg"] .classical .hero > #thinking-music {
+.classical .hero > #thinking-music.hero-motto .motto-typing { text-align: center; }
+html[lang="bg"] .classical .hero > #thinking-music.hero-motto {
   --mobile-motto-size: calc(clamp(2rem, 9.5vw, 3.75rem) + 5pt);
 }
 @media (max-width: 44rem) {

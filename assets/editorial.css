@@ -97,8 +97,9 @@ body.classical {
     transition: translate .24s ease-out;
 
     &:not(:disabled):hover {
-      top: 0;
       translate: 0 -.22rem;
+
+      &:not(summary) { top: 0; }
     }
   }
 
@@ -270,7 +271,7 @@ body.classical {
 @media (width > 44rem) {
   .classical .hero { margin-block-start: calc(var(--motto-spacing) + .65rem); }
 }
-.classical #thinking-music {
+.classical #thinking-music.hero-motto {
   width: min(100%, 72rem);
   margin: 0;
   font-family: 'Cormorant SC', var(--body);
@@ -280,37 +281,59 @@ body.classical {
   line-height: 1;
   text-align: left;
 }
-html[lang="bg"] .hero:has(#thinking-music) { container-type: inline-size; }
+html[lang="bg"] .hero:has(#thinking-music.hero-motto) { container-type: inline-size; }
 @media (width > 44rem) {
-  .classical .hero > #thinking-music,
-  .classical .hero > #thinking-music .motto-typing {
+  .classical .hero > #thinking-music.hero-motto,
+  .classical .hero > #thinking-music.hero-motto .motto-typing {
     text-align: center;
   }
 
-  html[lang="bg"] .classical:not(.teaching-landing) #thinking-music {
+  html[lang="bg"] .classical:not(.teaching-landing) #thinking-music.hero-motto {
     font-size: min(5rem, 8.5cqi);
     white-space: nowrap;
   }
 }
-html[lang="fr"] #thinking-music .motto-typing,
+html[lang="fr"] #thinking-music.hero-motto .motto-typing,
 html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
   white-space: pre-line;
 }
-.classical #thinking-music:target:focus { outline: none; }
+.classical #thinking-music.hero-motto:target:focus { outline: none; }
 .classical .hero-motto .motto-animated::after {
   position: static;
   height: 1cap;
   margin: 0 0 0 .1em;
   vertical-align: baseline;
 }
-.classical .hero:has(.hero-byline) {
-  row-gap: clamp(1rem, 2.3vw, 2rem);
+.classical .home-artwork {
+  position: relative;
+  width: min(100%, 46rem);
+  margin: 0;
 }
-.classical .hero-introduction > .hero-byline {
-  margin-block-end: clamp(.85rem, 2vw, 1.5rem);
-  color: var(--title-color);
-  font: 600 clamp(1.05rem, 2vw, 1.35rem)/1.2 "Cormorant SC", var(--body);
-  text-align: center;
+.classical .home-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.classical .home-artwork figcaption {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  max-inline-size: 100%;
+  margin-block-start: .35rem;
+  color: var(--text-grey);
+  font-size: .85rem;
+  line-height: 1.2;
+  text-align: end;
+}
+
+.classical .hero:has(.home-artwork) {
+  --artwork-gap: var(--motto-spacing);
+  margin-block-start: var(--artwork-gap);
+  row-gap: var(--artwork-gap);
+
+  @media (width > 44rem) {
+    --artwork-gap: calc(var(--motto-spacing) + .65rem);
+  }
 }
 .classical .hero-introduction {
   width: min(100%, 72rem);
@@ -319,8 +342,17 @@ html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
 }
 .classical .hero-introduction p {
   max-width: none;
-  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt - var(--intro-font-reduction, 0pt));
+  font-size: calc(clamp(1.2rem, 1.8vw, 1.65rem) + 5pt + var(--intro-font-increase, 0pt) - var(--intro-font-reduction, 0pt));
   line-height: 1.45;
+}
+.classical .home-artwork + .hero-introduction {
+  --intro-font-increase: 9pt;
+}
+.classical .home-artwork + .hero-introduction > p {
+  max-inline-size: 68ch;
+  margin-inline: auto;
+  line-height: 1.38;
+  text-wrap: pretty;
 }
 .classical .teaching-index {
   width: min(90%, 82rem);
@@ -465,10 +497,10 @@ body.classical.book.teaching-landing { width: auto; }
     border-block-start: 1px solid var(--rule);
   }
 }
-.teaching-landing main #thinking-music {
+.teaching-landing main #thinking-music.hero-motto {
   font-size: calc(clamp(2.45rem, 5vw, 4.65rem) + 37pt);
 }
-html[lang="bg"] .teaching-landing #thinking-music {
+html[lang="bg"] .teaching-landing #thinking-music.hero-motto {
   font-size: min(4.65rem, 7cqi);
   text-align: center;
   white-space: nowrap;
@@ -897,6 +929,36 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
   font-size: clamp(1.35rem, 3vw, 1.8rem);
   line-height: 1.15;
 }
+
+.teaching-experience h2 > strong { font-weight: 700; }
+
+.teaching-detail {
+  position: relative;
+  margin-block-start: .7rem;
+}
+.teaching-detail > summary {
+  display: inline-block;
+  list-style: none;
+}
+.teaching-detail > summary::-webkit-details-marker { display: none; }
+.teaching-detail[open] { padding-block-end: 1.8rem; }
+.teaching-detail[open] > summary {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+}
+.teaching-detail :is(.teaching-detail-open, .teaching-detail-close) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.teaching-detail[open] .teaching-detail-open,
+.teaching-detail:not([open]) .teaching-detail-close { display: none; }
+.teaching-detail-copy { margin-block-start: .9rem; }
+.teaching-detail-copy p + p { margin-block-start: .65rem; }
 
 .teaching-experience .teaching-meta {
   margin-block: .3rem .6rem;
