@@ -71,7 +71,10 @@ body.classical > footer.site-footer {
   :root:not(.embedded-edition) { zoom: .9; }
 }
 @media (44rem < width <= 62rem) and (hover: hover) and (pointer: fine) {
-  :root:not(.embedded-edition) { zoom: .8; }
+  :root:not(.embedded-edition) {
+    --editorial-page-zoom: .8;
+    zoom: var(--editorial-page-zoom);
+  }
 }
 
 body.classical {
@@ -987,8 +990,15 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
   }
 
   .classical .site-masthead > .section-nav > a:not(.phone-navigation-link) {
-    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-size: calc(clamp(1rem, 1.4vw, 1.25rem) / var(--masthead-page-scale, 1));
     white-space: nowrap;
+  }
+}
+
+@media (44rem < width <= 62rem) and (hover: hover) and (pointer: fine) {
+  /* The homepage resets the page zoom at this width. Match its navigation on subpages. */
+  :root:not(.embedded-edition) body.classical.book:not(.teaching-landing) > .site-masthead {
+    --masthead-page-scale: var(--editorial-page-zoom);
   }
 }
 
@@ -1014,4 +1024,18 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
   outline: 1px solid currentColor;
   outline-offset: 4px;
   border-radius: 3px;
+}
+
+.site-design-credit {
+  font-family: var(--body);
+  font-weight: 300;
+  white-space: normal;
+}
+
+@media (max-width: 44rem) {
+  body.classical > footer:is(.site-footer, .mobile-page-footer) {
+    align-items: baseline;
+    block-size: auto;
+    padding-block: .85rem calc(.95rem + env(safe-area-inset-bottom));
+  }
 }

@@ -10,6 +10,14 @@
   setScrollOffset();
   new ResizeObserver(setScrollOffset).observe(masthead);
 
+  if (location.protocol === 'https:') {
+    masthead.querySelector('.edition-languages')?.addEventListener('click', (event) => {
+      const language = event.target.closest('a[hreflang]')?.hreflang;
+      if (!['en', 'bg', 'fr'].includes(language)) return;
+      document.cookie = `site_language=${language}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
+    });
+  }
+
   const menuToggle = masthead.querySelector('.mobile-menu-toggle');
   if (menuToggle) {
     const primaryNavigation = masthead.querySelector('#primary-navigation');
