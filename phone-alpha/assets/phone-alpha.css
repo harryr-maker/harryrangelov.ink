@@ -28,7 +28,8 @@
     box-shadow: none;
   }
   .classical .sticky-masthead > .mobile-menu-toggle,
-  .classical .sticky-masthead[data-mobile-menu] > .section-nav {
+  .classical .sticky-masthead[data-mobile-menu] > .section-nav,
+  .classical .site-masthead > .section-nav {
     display: none;
   }
 

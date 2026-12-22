@@ -64,7 +64,6 @@
   font-weight: 700;
 }
 body.classical {
-  --handwritten-line: none;
   --mobile-button-border: rgb(110 122 114 / 28%);
   --mobile-button-fill: var(--desktop-button-fill);
   --mobile-button-text: var(--editorial-accent);
@@ -72,32 +71,37 @@ body.classical {
 .classical :is(a, button, .mobile-branch-row > .branch-slot) {
   -webkit-tap-highlight-color: transparent;
 }
-.classical a:any-link,
-.classical a[x-apple-data-detectors] {
-  text-decoration: none;
+@media (max-width: 44rem), (hover: none), (pointer: coarse) {
+  body.classical { --handwritten-line: none; }
+  .classical a:any-link,
+  .classical a[x-apple-data-detectors] {
+    text-decoration: none;
+  }
 }
 .classical :is(.return-masthead .back-link, .row-return, .teaching-panel > .back-link) {
   display: none;
 }
-.classical :is(
-  button:not(.branch-heading, .lesson-heading-button), .back-link,
-  .hero-links a, .publication-links a, .contact-button, .ongoing-more,
-  .lesson-format label
-) {
-  color: var(--mobile-button-text);
-  background: var(--mobile-button-fill);
-  border: 1px solid var(--rule);
-  border-radius: .35rem;
-  box-shadow: none;
+@media (max-width: 44rem), (hover: none), (pointer: coarse) {
+  .classical :is(
+    button:not(.branch-heading, .lesson-heading-button), .back-link,
+    .hero-links a, .publication-links a, .contact-button, .ongoing-more,
+    .lesson-format label
+  ) {
+    color: var(--mobile-button-text);
+    background: var(--mobile-button-fill);
+    border: 1px solid var(--rule);
+    border-radius: .35rem;
+    box-shadow: none;
 
-  &:is(:hover, :focus-visible, :active, :has(:focus-visible)) {
-    translate: none;
-  }
+    &:is(:hover, :focus-visible, :active, :has(:focus-visible)) {
+      translate: none;
+    }
 
-  &:not(:disabled):active {
-    color: var(--mobile-button-fill);
-    background: var(--title-color);
-    border-color: var(--title-color);
+    &:not(:disabled):active {
+      color: var(--mobile-button-fill);
+      background: var(--title-color);
+      border-color: var(--title-color);
+    }
   }
 }
 .classical .mobile-menu-toggle[aria-expanded="true"],
@@ -476,3 +480,25 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
 }
 
 .teaching-index:has(.phone-directory) { padding-block-start: 0; }
+
+@media (width > 44rem) and (hover: hover) and (pointer: fine) {
+  .classical .phone-directory .phone-directory-link:has(> .compact-heading-label) {
+    background-image: none;
+  }
+  .phone-directory .compact-heading-label {
+    position: relative;
+    top: 0;
+    background: var(--handwritten-line) left bottom / 0 3px no-repeat;
+  }
+  .phone-directory :is(summary, .phone-directory-link):is(:hover, :focus-visible) > .compact-heading-label {
+    background-size: 100% 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-directory .compact-heading-label {
+      transition: top .2s ease, background-size .32s ease-out;
+    }
+    .phone-directory :is(summary, .phone-directory-link):hover > .compact-heading-label {
+      top: -.15rem;
+    }
+  }
+}

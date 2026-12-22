@@ -5,68 +5,6 @@ const locale = document.documentElement.lang;
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const slideDuration = 240;
-const slideOut = (panel, direction) => panel.animate(
-  [{ transform: 'translateX(0)' }, { transform: `translateX(${direction * 105}%)` }],
-  { duration: slideDuration, easing: 'ease-in' }
-).finished;
-
-document.addEventListener('click', async (event) => {
-  const link = event.target.closest('[data-show-panel]');
-  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-  const section = link.closest('.sliding-section');
-  const panels = [...section.querySelectorAll('.row-panel')];
-  const current = panels.find((panel) => !panel.hidden);
-  const next = panels.find((panel) => panel.dataset.panel === link.dataset.showPanel);
-  if (!next || current === next) return;
-
-  event.preventDefault();
-  if (section.hasAttribute('data-animating')) return;
-  const returning = next.dataset.panel === 'overview';
-  if (phoneBranches.matches && section.classList.contains('ongoing-work') && event.isTrusted && !returning) {
-    history.pushState({ editorialDissertation: true }, '');
-  }
-  const direction = (section.dataset.slide === 'right' ? 1 : -1) * (returning ? -1 : 1);
-  const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  section.setAttribute('data-animating', '');
-  try {
-    if (animate) {
-      await slideOut(current, direction);
-    }
-    current.hidden = true;
-    next.hidden = false;
-
-    const inColumn = section.classList.contains('ongoing-work');
-    if (inColumn) next.scrollTop = 0;
-    const heading = returning
-      ? [...next.querySelectorAll('[data-show-panel]')].find((trigger) => trigger.dataset.showPanel === current.dataset.panel)
-      : inColumn ? next : next.querySelector('h2');
-    heading?.focus({ preventScroll: true });
-    if (!inColumn && section.getBoundingClientRect().top < masthead.getBoundingClientRect().bottom) {
-      section.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-    if (animate) {
-      await next.animate(
-        [{ transform: `translateX(${-direction * 105}%)` }, { transform: 'translateX(0)' }],
-        { duration: slideDuration, easing: 'ease-out' }
-      ).finished;
-    }
-  } finally {
-    section.removeAttribute('data-animating');
-  }
-});
-
-window.addEventListener('popstate', (event) => {
-  if (!phoneBranches.matches) return;
-  const ongoing = document.querySelector('.ongoing-work');
-  const panel = ongoing?.querySelector('[data-panel="dissertation"]');
-  if (!panel) return;
-  if (event.state?.editorialDissertation && panel.hidden) ongoing.querySelector('[data-show-panel="dissertation"]')?.click();
-  else if (!event.state?.editorialDissertation && !panel.hidden) panel.querySelector('.row-return')?.click();
-});
-
 const sections = document.querySelector('.sections');
 const branchHeadings = document.createElement('div');
 branchHeadings.className = 'branch-headings';
@@ -76,7 +14,7 @@ const canopy = document.createElement('div');
 canopy.className = 'branch-canopy';
 let activeBranch;
 
-const branches = [...sections.querySelectorAll(':scope > .section')].map((section, index) => {
+const branches = [...sections.querySelectorAll(':scope > .section:not([hidden])')].map((section, index) => {
   const destination = section.querySelector('[data-branch-link]');
   const button = document.createElement(destination ? 'a' : 'button');
   if (destination) {
@@ -235,8 +173,30 @@ primaryNavigation.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (link) revealBranchForHash(link.hash);
 });
+const doctoralOutline = document.getElementById('ongoing-dissertation');
+const outlineControl = doctoralOutline.querySelector('summary');
+const outlineText = doctoralOutline.querySelector('.doctoral-outline-text');
+
+outlineControl.addEventListener('click', () => {
+  requestAnimationFrame(() => {
+    if (!doctoralOutline.open) return;
+    outlineText.scrollTop = 0;
+    outlineText.focus({ preventScroll: true });
+  });
+});
+
+doctoralOutline.querySelector('.doctoral-outline-close').addEventListener('click', () => {
+  doctoralOutline.open = false;
+  outlineControl.focus({ preventScroll: true });
+});
+
 function scrollToSectionHash() {
   const hash = window.location.hash;
+  if (hash === '#ongoing-dissertation') {
+    doctoralOutline.open = true;
+    doctoralOutline.scrollIntoView();
+    return;
+  }
   if (phoneBranches.matches && compactSectionLinks.has(hash)) {
     const target = compactSectionLinks.get(hash);
     document.getElementById(target.slice(1))?.scrollIntoView();
@@ -246,4 +206,6 @@ function scrollToSectionHash() {
 }
 
 window.addEventListener('hashchange', scrollToSectionHash);
-if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') scrollToSectionHash();
+if (location.hash === '#ongoing-dissertation' || performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
+  scrollToSectionHash();
+}

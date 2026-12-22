@@ -292,6 +292,31 @@ html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
   @media (width > 44rem) {
     --artwork-gap: calc(var(--motto-spacing) + .65rem);
   }
+
+  @media (width > 62rem) {
+    row-gap: 4rem;
+  }
+}
+@media (width <= 62rem) {
+  .classical .hero:has(.home-artwork) {
+    --artwork-gap: clamp(.7rem, 3vw, 1.25rem);
+    padding-block-end: 1.15rem;
+  }
+  .classical .home-artwork figcaption { position: static; }
+  .classical #main > .research-highlights + .phone-directory {
+    margin-block-start: 1.15rem;
+  }
+}
+@media (44rem < width <= 62rem) {
+  .classical .research-highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .classical .research-highlights > section:first-child { padding-inline-end: 0; }
+  .classical .research-highlights > section + section {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
 }
 .classical .hero-introduction {
   width: min(100%, 72rem);
@@ -311,6 +336,13 @@ html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
   margin-inline: auto;
   line-height: 1.38;
   text-wrap: pretty;
+}
+@media (width <= 44rem) {
+  .classical .home-artwork + .hero-introduction > p {
+    font-size: clamp(1.375rem, 5.75vw, 1.5rem);
+    line-height: 1.45;
+    text-align: start;
+  }
 }
 .classical .teaching-index {
   width: min(90%, 82rem);
@@ -453,7 +485,12 @@ body.classical {
   text-align: center;
 }
 .classical .recent-writing-meta { justify-content: center; }
-.classical .dissertation-panel { text-align: start; }
+.classical .research-highlights :is(.recent-writings .title-with-tree, .doctoral-project-title) {
+  font-weight: 600;
+}
+.classical .research-highlights :is(.recent-writings, .doctoral-project-title, .doctoral-summary) {
+  text-align: start;
+}
 .classical .sections { margin-block-start: 2rem; }
 .classical .sections > .section { padding: clamp(1rem, 3vw, 2rem) 0; }
 .classical .sections > .section[hidden] { display: none; }
@@ -919,4 +956,88 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
     block-size: auto;
     padding-block: .85rem calc(.95rem + env(safe-area-inset-bottom));
   }
+}
+
+.publication-doi {
+  margin-block-start: .65rem;
+  font-size: .95em;
+  overflow-wrap: anywhere;
+}
+.classical .publication-links .citation-copy { cursor: pointer; }
+.classical .publication-links .citation-copy[hidden] { display: none; }
+.citation-status:empty { position: absolute; }
+.citation-status:not(:empty), .citation-fallback { flex-basis: 100%; }
+.citation-fallback {
+  min-inline-size: 0;
+  padding: .5rem;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  font: inherit;
+}
+@media (max-width: 44rem) {
+  .classical .publication-links .citation-copy { min-block-size: 44px; }
+}
+
+.recent-publication-arrow {
+  margin-inline-start: .35em;
+  font: .8em/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.recent-publications-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem .65rem;
+  margin-block-start: .9rem;
+}
+.classical .recent-publications-links > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 44rem) {
+  .classical .recent-publications-links > a { min-block-size: 44px; }
+}
+
+.classical .doctoral-project-title { margin-block: 0 .45rem; }
+.ongoing-work {
+  display: flex;
+  flex-direction: column;
+}
+.doctoral-reading {
+  --outline-control-gap: .9rem;
+  --outline-control-size: 2.75rem;
+  flex: 1;
+  position: relative;
+}
+.doctoral-outline { margin-block-start: var(--outline-control-gap); }
+.doctoral-outline > summary {
+  display: inline-flex;
+  block-size: var(--outline-control-size);
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.doctoral-outline > summary::-webkit-details-marker { display: none; }
+.doctoral-reading:has(.doctoral-outline[open]) > .doctoral-summary,
+.doctoral-outline[open] > summary {
+  visibility: hidden;
+}
+.doctoral-outline-text {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding-inline-end: .75rem;
+  text-align: start;
+}
+.doctoral-outline-text:focus-visible { outline-offset: -2px; }
+.doctoral-outline-text :is(h4, h5) { margin-block: 1rem .35rem; }
+.doctoral-outline-text h4 { font-size: 1.15em; }
+.doctoral-outline-text h5 { font-size: 1em; }
+.classical .doctoral-outline-close {
+  min-block-size: var(--outline-control-size);
+  margin-block-start: .9rem;
+  cursor: pointer;
 }
