@@ -173,30 +173,8 @@ primaryNavigation.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (link) revealBranchForHash(link.hash);
 });
-const doctoralOutline = document.getElementById('ongoing-dissertation');
-const outlineControl = doctoralOutline.querySelector('summary');
-const outlineText = doctoralOutline.querySelector('.doctoral-outline-text');
-
-outlineControl.addEventListener('click', () => {
-  requestAnimationFrame(() => {
-    if (!doctoralOutline.open) return;
-    outlineText.scrollTop = 0;
-    outlineText.focus({ preventScroll: true });
-  });
-});
-
-doctoralOutline.querySelector('.doctoral-outline-close').addEventListener('click', () => {
-  doctoralOutline.open = false;
-  outlineControl.focus({ preventScroll: true });
-});
-
 function scrollToSectionHash() {
   const hash = window.location.hash;
-  if (hash === '#ongoing-dissertation') {
-    doctoralOutline.open = true;
-    doctoralOutline.scrollIntoView();
-    return;
-  }
   if (phoneBranches.matches && compactSectionLinks.has(hash)) {
     const target = compactSectionLinks.get(hash);
     document.getElementById(target.slice(1))?.scrollIntoView();
@@ -206,6 +184,6 @@ function scrollToSectionHash() {
 }
 
 window.addEventListener('hashchange', scrollToSectionHash);
-if (location.hash === '#ongoing-dissertation' || performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
+if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
   scrollToSectionHash();
 }

@@ -398,6 +398,12 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
   margin: 0 auto 2rem;
 }
 
+@media (44rem < width <= 62rem) {
+  .classical #main > .research-highlights + .phone-directory {
+    max-width: none;
+  }
+}
+
 .classical #main > .sections,
 .classical .opening .hero-links,
 .classical .teaching-index > .branch-headings {
@@ -468,7 +474,8 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
 .teaching-index:has(.phone-directory) { padding-block-start: 0; }
 
 @media (width > 44rem) and (hover: hover) and (pointer: fine) {
-  .classical .phone-directory .phone-directory-link:has(> .compact-heading-label) {
+  .classical .phone-directory :is(.phone-directory-link, li > a):has(> .compact-heading-label) {
+    top: 0;
     background-image: none;
   }
   .phone-directory .compact-heading-label {
@@ -476,14 +483,14 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
     top: 0;
     background: var(--handwritten-line) left bottom / 0 3px no-repeat;
   }
-  .phone-directory :is(summary, .phone-directory-link):is(:hover, :focus-visible) > .compact-heading-label {
+  .phone-directory :is(summary, .phone-directory-link, li > a):is(:hover, :focus-visible) > .compact-heading-label {
     background-size: 100% 3px;
   }
   @media (prefers-reduced-motion: no-preference) {
     .phone-directory .compact-heading-label {
       transition: top .2s ease, background-size .32s ease-out;
     }
-    .phone-directory :is(summary, .phone-directory-link):hover > .compact-heading-label {
+    .phone-directory :is(summary, .phone-directory-link, li > a):hover > .compact-heading-label {
       top: -.15rem;
     }
   }

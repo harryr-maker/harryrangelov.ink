@@ -303,6 +303,7 @@ html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
     padding-block-end: 1.15rem;
   }
   .classical .home-artwork figcaption { position: static; }
+  .classical #main > .research-highlights { grid-auto-rows: 1fr; }
   .classical #main > .research-highlights + .phone-directory {
     margin-block-start: 1.15rem;
   }
@@ -904,16 +905,23 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
   }
 
   .classical .site-masthead > .section-nav {
+    --site-nav-desktop-size: 1.25rem;
+    --site-nav-size: clamp(1rem, 1.4vw, var(--site-nav-desktop-size));
     gap: .25rem clamp(.65rem, 1.45vw, 1.35rem);
   }
 
   .classical .site-masthead > .section-nav > a:not(.phone-navigation-link) {
-    font-size: calc(clamp(1rem, 1.4vw, 1.25rem) / var(--masthead-page-scale, 1));
+    font-size: calc(var(--site-nav-size) / var(--masthead-page-scale, 1));
     white-space: nowrap;
   }
 }
 
 @media (44rem < width <= 62rem) and (hover: hover) and (pointer: fine) {
+  .classical .site-masthead > .section-nav {
+    --site-nav-size: var(--site-nav-desktop-size);
+    gap: .45rem clamp(.8rem, 1.5vw, 1.2rem);
+  }
+
   /* The homepage resets the page zoom at this width. Match its navigation on subpages. */
   :root:not(.embedded-edition) body.classical.book:not(.teaching-landing) > .site-masthead {
     --masthead-page-scale: var(--editorial-page-zoom);
@@ -952,9 +960,15 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
 
 @media (max-width: 44rem) {
   body.classical > footer:is(.site-footer, .mobile-page-footer) {
-    align-items: baseline;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25em;
     block-size: auto;
     padding-block: .85rem calc(.95rem + env(safe-area-inset-bottom));
+    text-align: start;
+  }
+  footer:is(.site-footer, .mobile-page-footer) > [aria-hidden="true"]:has(+ .site-design-credit) {
+    display: none;
   }
 }
 
@@ -1006,38 +1020,53 @@ html[lang="bg"] .teaching-landing .teaching-introduction { --intro-font-reductio
   display: flex;
   flex-direction: column;
 }
-.doctoral-reading {
-  --outline-control-gap: .9rem;
-  --outline-control-size: 2.75rem;
-  flex: 1;
-  position: relative;
-}
-.doctoral-outline { margin-block-start: var(--outline-control-gap); }
-.doctoral-outline > summary {
+.classical .doctoral-research-link {
+  align-self: center;
   display: inline-flex;
-  block-size: var(--outline-control-size);
-  align-items: center;
-  cursor: pointer;
-  list-style: none;
-}
-.doctoral-outline > summary::-webkit-details-marker { display: none; }
-.doctoral-reading:has(.doctoral-outline[open]) > .doctoral-summary,
-.doctoral-outline[open] > summary {
-  visibility: hidden;
-}
-.doctoral-outline-text {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  padding-inline-end: .75rem;
-  text-align: start;
-}
-.doctoral-outline-text:focus-visible { outline-offset: -2px; }
-.doctoral-outline-text :is(h4, h5) { margin-block: 1rem .35rem; }
-.doctoral-outline-text h4 { font-size: 1.15em; }
-.doctoral-outline-text h5 { font-size: 1em; }
-.classical .doctoral-outline-close {
-  min-block-size: var(--outline-control-size);
   margin-block-start: .9rem;
-  cursor: pointer;
 }
+
+.classical.doctoral-research-page {
+  --doctoral-divider-gap: clamp(1rem, 2.4vw, 1.65rem);
+}
+.classical.doctoral-research-page .book-title {
+  padding-block-end: 0;
+  border-block-end: 0;
+  text-align: center;
+}
+.classical.doctoral-research-page .book-title h1 {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  font-size: clamp(1.15rem, 4.65vw, 2.25rem);
+}
+@media (width <= 44rem) {
+  .classical.doctoral-research-page .book-title h1 {
+    font-size: clamp(1.4rem, 6.35vw, 1.95rem);
+  }
+}
+.doctoral-research-page .book-title h1 > span { display: block; }
+.doctoral-research-page .book-title h1::after {
+  content: "";
+  display: block;
+  inline-size: 75%;
+  margin: var(--doctoral-divider-gap) auto 0;
+  border-block-end: 1px solid var(--rule);
+}
+.doctoral-page-label {
+  margin-block-end: .45rem;
+  color: var(--title-color);
+  font-size: 1.05rem;
+}
+.doctoral-research-prose {
+  max-inline-size: 68ch;
+  margin: var(--doctoral-divider-gap) auto 0;
+  font-size: var(--reader-prose-size, 1.18rem);
+  line-height: 1.55;
+}
+.doctoral-research-prose :is(h2, h3) {
+  margin-block: 1.2em .35em;
+  line-height: 1.2;
+}
+.doctoral-research-prose h2 { font-size: 1.4em; }
+.doctoral-research-prose h3 { font-size: 1.15em; font-weight: 600; }
