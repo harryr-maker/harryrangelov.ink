@@ -75,7 +75,8 @@ body.classical {
   margin-inline-start: .4em;
 }
 
-.classical :is(.publication-read-link, .poem-pagination a) > span[aria-hidden="true"] {
+.classical .publication-read-link > span[aria-hidden="true"]:not(.publication-label-compact),
+.classical .poem-pagination a > span[aria-hidden="true"] {
   font-family: system-ui, sans-serif;
 }
 
