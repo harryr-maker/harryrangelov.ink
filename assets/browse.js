@@ -26,7 +26,8 @@ function filterPublications() {
 
 filters.addEventListener('input', filterPublications);
 filters.addEventListener('submit', (event) => event.preventDefault());
-filters.addEventListener('reset', () => queueMicrotask(filterPublications));
+// The reset event fires before the browser restores the form values.
+filters.addEventListener('reset', () => requestAnimationFrame(filterPublications));
 const requestedFilters = new URLSearchParams(location.search);
 for (const name of ['topic', 'keyword']) {
   const field = filters.elements.namedItem(name);

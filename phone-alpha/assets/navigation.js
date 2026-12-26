@@ -169,21 +169,44 @@ updateSectionDestinations();
 phoneBranches.addEventListener('change', updateSectionDestinations);
 
 primaryNavigation.addEventListener('click', (event) => {
-  if (event.defaultPrevented) return;
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+      event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="#"]');
-  if (link) revealBranchForHash(link.hash);
-});
-function scrollToSectionHash() {
-  const hash = window.location.hash;
-  if (phoneBranches.matches && compactSectionLinks.has(hash)) {
-    const target = compactSectionLinks.get(hash);
-    document.getElementById(target.slice(1))?.scrollIntoView();
-    return;
+  if (link?.hash === location.hash) {
+    event.preventDefault();
+    scrollToSectionHash();
   }
-  revealBranchForHash(hash)?.scrollIntoView();
+});
+
+function scrollToSectionHash() {
+  let hash = location.hash;
+  const sectionEntry = [...compactSectionLinks].find(([desktop, compact]) =>
+    hash === desktop || hash === compact
+  );
+  if (sectionEntry) {
+    const [desktop, compact] = sectionEntry;
+    if (phoneBranches.matches) {
+      const details = document.getElementById(compact.slice(1));
+      if (details) {
+        details.open = true;
+        const summary = details.querySelector('summary');
+        summary.focus({ preventScroll: true });
+        summary.scrollIntoView({ block: 'start' });
+        return;
+      }
+    }
+    hash = desktop;
+  }
+  const target = revealBranchForHash(hash);
+  if (!target) return;
+  if (activeBranch?.section === target) {
+    activeBranch.button.focus({ preventScroll: true });
+    activeBranch.button.scrollIntoView({ block: 'start' });
+  } else {
+    target.scrollIntoView({ block: 'start' });
+  }
 }
 
 window.addEventListener('hashchange', scrollToSectionHash);
-if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
-  scrollToSectionHash();
-}
+// Let the browser finish its initial fragment scroll before focusing the visible heading.
+window.addEventListener('load', () => requestAnimationFrame(scrollToSectionHash), { once: true });

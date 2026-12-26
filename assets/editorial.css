@@ -345,7 +345,6 @@ html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
     padding-block-end: 1.15rem;
   }
   .classical .home-artwork figcaption { position: static; }
-  .classical #main > .research-highlights { grid-auto-rows: 1fr; }
   .classical #main > .research-highlights + .phone-directory {
     margin-block-start: 1.15rem;
   }
@@ -353,6 +352,7 @@ html[lang="fr"] .classical:not(.book) #main a[href="topics.fr.html"] {
 @media (44rem < width <= 62rem) {
   .classical .research-highlights {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
     gap: 2rem;
   }
   .classical .research-highlights > section:first-child { padding-inline-end: 0; }

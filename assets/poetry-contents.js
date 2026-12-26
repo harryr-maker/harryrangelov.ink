@@ -10,6 +10,8 @@
   const previous = pager.querySelector('.poem-previous');
   const next = pager.querySelector('.poem-next');
   const poemIndex = new Map(poems.map((poem, index) => ['#' + poem.id, index]));
+  const languageLinks = [...document.querySelectorAll('.edition-languages a[hreflang]')]
+    .map(link => [link, link.getAttribute('href')]);
   let activeIndex = -1;
 
   if (typeof dialog.showModal === 'function') {
@@ -56,6 +58,9 @@
     activeIndex = index;
     const poem = poems[index];
     for (const entry of poems) entry.hidden = entry !== poem;
+    for (const [link, href] of languageLinks) {
+      link.setAttribute('href', href + '#' + poem.id);
+    }
     for (const link of contentsLinks) {
       if (link.hash === '#' + poem.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
