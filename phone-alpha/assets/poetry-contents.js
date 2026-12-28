@@ -12,22 +12,36 @@
   const poemIndex = new Map(poems.map((poem, index) => ['#' + poem.id, index]));
   const languageLinks = [...document.querySelectorAll('.edition-languages a[hreflang]')]
     .map(link => [link, link.getAttribute('href')]);
+  const progressDescription = ({
+    bg: (current, total) => `Стихотворение ${current} от ${total}`,
+    fr: (current, total) => `Poème ${current} sur ${total}`,
+  })[document.documentElement.lang] ?? ((current, total) => `Poem ${current} of ${total}`);
+  const triggerLabel = document.createElement('span');
+  triggerLabel.className = 'poem-contents-label';
+  triggerLabel.append(...trigger.childNodes);
+  trigger.append(triggerLabel);
+  const triggerProgress = createProgressIndicator();
+  const railProgress = createProgressIndicator();
+  triggerLabel.append(triggerProgress.element);
+  contents.querySelector('#contents-title').after(railProgress.element);
   let activeIndex = -1;
+
+  function createProgressIndicator() {
+    const element = document.createElement('span');
+    element.className = 'poem-progress';
+    const count = document.createElement('span');
+    count.setAttribute('aria-hidden', 'true');
+    const description = document.createElement('span');
+    description.className = 'visually-hidden';
+    element.append(count, description);
+    return { element, count, description };
+  }
 
   if (typeof dialog.showModal === 'function') {
     dialog.querySelector('nav').append(contents.querySelector('ol').cloneNode(true));
     layout.classList.add('mirror-contents-ready');
     trigger.hidden = false;
-    const phoneLayout = matchMedia('(width <= 44rem)');
-    function placeContentsButton() {
-      if (phoneLayout.matches) pager.insertBefore(trigger, next);
-      else layout.insertBefore(trigger, dialog);
-    }
-    placeContentsButton();
-    phoneLayout.addEventListener('change', () => {
-      placeContentsButton();
-      positionPager();
-    });
+    pager.insertBefore(trigger, next);
     trigger.addEventListener('click', () => dialog.showModal());
     window.addEventListener('resize', () => {
       if (dialog.open && getComputedStyle(trigger).display === 'none') dialog.close();
@@ -58,6 +72,10 @@
     activeIndex = index;
     const poem = poems[index];
     for (const entry of poems) entry.hidden = entry !== poem;
+    for (const { count, description } of [triggerProgress, railProgress]) {
+      count.textContent = `${index + 1} / ${poems.length}`;
+      description.textContent = progressDescription(index + 1, poems.length);
+    }
     for (const [link, href] of languageLinks) {
       link.setAttribute('href', href + '#' + poem.id);
     }

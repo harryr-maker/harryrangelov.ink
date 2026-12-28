@@ -11,6 +11,18 @@ const lesson = document.querySelector('#lesson-booking-subject');
 const request = document.querySelector('#lesson-request');
 const sendButton = request.querySelector('button[type="submit"]');
 const sendStatus = request.querySelector('.lesson-send-status');
+const verificationContainer = request.querySelector('.booking-verification');
+const verificationMessage = bulgarian
+  ? 'Завършете проверката, че не сте робот, и опитайте отново.'
+  : 'Complete the human verification and try again.';
+
+function prepareBookingVerification() {
+  bookingAvailability.prepareVerification(verificationContainer, bulgarian ? 'bg' : 'en')?.catch(() => {
+    sendStatus.textContent = bulgarian
+      ? 'Проверката е недостъпна. Опитайте отново или използвайте формуляра за връзка.'
+      : 'Verification is unavailable. Try again or use the contact form.';
+  });
+}
 if (bookingAvailability.preview) {
   sendButton.disabled = true;
   sendStatus.textContent = bulgarian
@@ -177,6 +189,7 @@ for (const button of document.querySelectorAll('[data-book-lesson]')) {
     reportBookingVisibility();
     if (kind === 'seminar') checkSeminar();
     if (!sendButton.disabled) sendStatus.textContent = '';
+    prepareBookingVerification();
   });
 }
 
@@ -270,12 +283,19 @@ request.addEventListener('submit', async (event) => {
     : `${slot.slice(0, 10)} at 17:00–19:00 (Sofia time)`);
   if (attempt?.slot !== slot) attempt = { slot, requestId: crypto.randomUUID() };
 
+  const verificationToken = bookingAvailability.verificationToken();
+  if (!verificationToken || !fields.get('g-recaptcha-response')) {
+    sendStatus.textContent = verificationMessage;
+    prepareBookingVerification();
+    return;
+  }
   sendButton.disabled = true;
   sendStatus.textContent = bulgarian ? 'Изпращане на заявката…' : 'Sending your booking request…';
   let reserved = false;
   try {
     const reservation = await bookingAvailability.reserve({
       ...attempt,
+      verificationToken,
       form: fields.get('form-name'),
       lesson: fields.get('lesson'),
       name,
@@ -299,7 +319,15 @@ request.addEventListener('submit', async (event) => {
       body: new URLSearchParams(fields).toString(),
     });
     if (!response.ok) throw new Error('Booking request failed');
-  } catch {
+  } catch (error) {
+    if (!reserved && error.message === 'verification') {
+      sendStatus.textContent = verificationMessage;
+      return;
+    }
+    if (!reserved && error.message === 'rate-limited') {
+      sendStatus.textContent = bulgarian ? 'Изчакайте малко и опитайте отново.' : 'Wait a moment and try again.';
+      return;
+    }
     if (!reserved) {
       sendStatus.textContent = bulgarian
         ? 'Часът не можа да бъде запазен. Опитайте отново или ми пишете.'
@@ -308,10 +336,12 @@ request.addEventListener('submit', async (event) => {
     }
     // The pending event already contains the request if email delivery fails.
   } finally {
+    bookingAvailability.resetVerification();
     sendButton.disabled = false;
   }
 
   attempt = undefined;
+  window.grecaptcha?.reset();
   request.reset();
   if (availability) {
     selectedSlot = undefined;

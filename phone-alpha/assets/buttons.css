@@ -164,6 +164,35 @@ body.classical {
   color: var(--paper);
 }
 
+.classical.publications .publication-links .publication-read-link {
+  background-color: var(--action-fill);
+}
+
+.classical.publications .publication-links .publication-read-link:is(:active, :focus-visible) {
+  color: var(--paper);
+  background-color: var(--title-color);
+  border-color: var(--title-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .classical.publications .publication-links .publication-read-link:hover {
+    color: var(--paper);
+    background-color: var(--title-color);
+    border-color: var(--title-color);
+  }
+}
+
+.classical.publications .publication-text > .publication-links {
+  margin-block: .65rem 1rem;
+}
+
+.classical.article-reader .article-language-switch .article-language-input:checked + .back-link {
+  color: var(--paper);
+  background-color: var(--title-color);
+  border-color: var(--title-color);
+  font-weight: 700;
+}
+
 @media (pointer: coarse) {
   .classical .publication-links .publication-read-link { min-block-size: 44px; }
 }

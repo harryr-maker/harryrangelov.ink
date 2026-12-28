@@ -78,7 +78,12 @@ body.classical {
     text-decoration: none;
   }
 }
-.classical :is(.return-masthead .back-link, .row-return, .teaching-panel > .back-link) {
+.embedded-edition .classical.lesson-page .teaching-contents { display: block; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .embedded-edition .classical .teaching-panel-back { transition: translate .24s ease-out; }
+  .embedded-edition .classical .teaching-panel-back:hover { translate: 0 -.22rem; }
+}
+.classical :is(.return-masthead .back-link, .row-return) {
   display: none;
 }
 @media (max-width: 44rem), (hover: none), (pointer: coarse) {
@@ -386,24 +391,6 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
   }
 }
 
-
-
-.classical > .mobile-page-footer {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: .45em;
-  width: calc(100% - 2rem);
-  margin-inline: auto;
-  border-block-start: 1px solid var(--rule);
-  padding-block: .85rem calc(.95rem + env(safe-area-inset-bottom));
-  color: var(--text-grey);
-  font-size: clamp(.85rem, 3.65vw, 1.05rem);
-  white-space: nowrap;
-}
-
-.mobile-page-footer a { color: inherit; }
-
 .classical #main > .phone-directory {
   display: block;
   width: calc(100% - 2rem);
@@ -419,8 +406,7 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
 
 .classical #main > .sections,
 .classical .opening .hero-links,
-.classical .teaching-index > .branch-headings,
-.classical .section-nav > [data-alpha-mobile-hidden] {
+.classical .teaching-index > .branch-headings {
   display: none;
 }
 
@@ -495,14 +481,15 @@ html:has(.lesson-booking[open], .teaching-panel iframe[data-booking-open]) {
   .phone-directory .compact-heading-label {
     position: relative;
     top: 0;
-    background: var(--handwritten-line) left bottom / 0 3px no-repeat;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: .2em;
   }
   .phone-directory :is(summary, .phone-directory-link, li > a):is(:hover, :focus-visible) > .compact-heading-label {
-    background-size: 100% 3px;
+    text-decoration-color: currentColor;
   }
   @media (prefers-reduced-motion: no-preference) {
     .phone-directory .compact-heading-label {
-      transition: top .2s ease, background-size .32s ease-out;
+      transition: top .2s ease, text-decoration-color .24s ease-out;
     }
     .phone-directory :is(summary, .phone-directory-link, li > a):hover > .compact-heading-label {
       top: -.15rem;

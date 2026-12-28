@@ -19,10 +19,10 @@ function shiftedBendHeight(height, offsets) {
   return height + offsets[start] + fraction * (offsets[end] - offsets[start]);
 }
 
-function createDecorativeBranch(heading, index) {
+function createDecorativeBranch(heading, index, visibleHeight = 100) {
   const slot = document.createElement('div');
   slot.className = 'branch-slot';
-  slot.innerHTML = `<svg class="branch-line" viewBox="-12 0 124 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  slot.innerHTML = `<svg class="branch-line" viewBox="-12 0 124 ${visibleHeight}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d="${branchPath.replace(/([ML]-?[\d.]+ )([\d.]+)/g, (_, x, y) =>
       x + shiftedBendHeight(Number(y), bendOffsets[index]).toFixed(3))}"
       fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"

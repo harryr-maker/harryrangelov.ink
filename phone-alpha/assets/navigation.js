@@ -12,6 +12,8 @@ branchHeadings.setAttribute('role', 'group');
 branchHeadings.setAttribute('aria-label', ({ bg: 'Разгледайте сайта', fr: 'Explorer le site' })[locale] ?? 'Explore the website');
 const canopy = document.createElement('div');
 canopy.className = 'branch-canopy';
+const visibleBranchHeight = 60;
+canopy.style.setProperty('--branch-visible-fraction', visibleBranchHeight / 100);
 let activeBranch;
 
 const branches = [...sections.querySelectorAll(':scope > .section:not([hidden])')].map((section, index) => {
@@ -27,12 +29,15 @@ const branches = [...sections.querySelectorAll(':scope > .section:not([hidden])'
   button.className = 'branch-heading';
   const label = document.createElement('span');
   label.className = 'heading-with-tree';
+  const text = document.createElement('span');
+  text.className = 'underline-label';
   const heading = section.querySelector('h2').textContent.trim();
-  label.textContent = heading;
+  text.textContent = heading;
+  label.append(text);
   button.append(label);
   section.hidden = true;
   branchHeadings.append(button);
-  const slot = createDecorativeBranch(button, index);
+  const slot = createDecorativeBranch(button, index, visibleBranchHeight);
   slot.dataset.section = section.id;
   canopy.append(slot);
 
@@ -109,6 +114,7 @@ function closeBranch() {
   activeBranch.button.setAttribute('aria-expanded', 'false');
   activeBranch = undefined;
   sections.removeAttribute('data-branch-open');
+  markCurrentSection('');
 }
 
 function openBranch(branch) {
@@ -121,6 +127,7 @@ function openBranch(branch) {
   branch.reveal.hidden = false;
   branch.button.setAttribute('aria-expanded', 'true');
   sections.setAttribute('data-branch-open', '');
+  markCurrentSection('#' + branch.section.id);
 }
 
 function revealBranchForHash(hash) {
@@ -158,6 +165,27 @@ const compactSectionLinks = new Map([
   ['#about', '#phone-about'],
 ]);
 const sectionLinks = [...primaryNavigation.querySelectorAll('a[href^="#"]')].map(link => [link, link.getAttribute('href')]);
+const branchNavigationLinks = new Map(sectionLinks);
+const aboutLink = primaryNavigation.querySelector('a[href^="about."]');
+if (aboutLink) branchNavigationLinks.set(aboutLink, '#about');
+
+function markCurrentSection(hash) {
+  for (const [link, desktop] of branchNavigationLinks) {
+    if (hash === desktop || hash === compactSectionLinks.get(desktop)) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+}
+
+const directory = document.querySelector('.phone-directory');
+directory?.addEventListener('toggle', (event) => {
+  const details = event.target;
+  if (!phoneBranches.matches || !details.matches('.phone-directory > details')) return;
+  const current = details.open ? details : directory.querySelector('details[open]');
+  markCurrentSection(current ? '#' + current.id : '');
+}, true);
 
 function updateSectionDestinations() {
   for (const [link, original] of sectionLinks) {
@@ -168,18 +196,24 @@ function updateSectionDestinations() {
 updateSectionDestinations();
 phoneBranches.addEventListener('change', updateSectionDestinations);
 
+let keyboardSectionHash;
 primaryNavigation.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
       event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="#"]');
-  if (link?.hash === location.hash) {
+  if (!link) return;
+  const keyboardActivation = event.detail === 0;
+  if (link.hash === location.hash) {
     event.preventDefault();
-    scrollToSectionHash();
+    scrollToSectionHash(keyboardActivation);
+  } else {
+    keyboardSectionHash = keyboardActivation ? link.hash : undefined;
   }
 });
 
-function scrollToSectionHash() {
+function scrollToSectionHash(focusHeading = false) {
   let hash = location.hash;
+  markCurrentSection(hash);
   const sectionEntry = [...compactSectionLinks].find(([desktop, compact]) =>
     hash === desktop || hash === compact
   );
@@ -190,7 +224,7 @@ function scrollToSectionHash() {
       if (details) {
         details.open = true;
         const summary = details.querySelector('summary');
-        summary.focus({ preventScroll: true });
+        if (focusHeading) summary.focus({ preventScroll: true });
         summary.scrollIntoView({ block: 'start' });
         return;
       }
@@ -200,13 +234,17 @@ function scrollToSectionHash() {
   const target = revealBranchForHash(hash);
   if (!target) return;
   if (activeBranch?.section === target) {
-    activeBranch.button.focus({ preventScroll: true });
+    if (focusHeading) activeBranch.button.focus({ preventScroll: true });
     activeBranch.button.scrollIntoView({ block: 'start' });
   } else {
     target.scrollIntoView({ block: 'start' });
   }
 }
 
-window.addEventListener('hashchange', scrollToSectionHash);
-// Let the browser finish its initial fragment scroll before focusing the visible heading.
-window.addEventListener('load', () => requestAnimationFrame(scrollToSectionHash), { once: true });
+window.addEventListener('hashchange', () => {
+  const focusHeading = keyboardSectionHash === location.hash;
+  keyboardSectionHash = undefined;
+  scrollToSectionHash(focusHeading);
+});
+// Let the browser finish its initial fragment scroll before revealing the section.
+window.addEventListener('load', () => requestAnimationFrame(() => scrollToSectionHash()), { once: true });

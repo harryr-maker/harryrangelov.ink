@@ -20,43 +20,7 @@ window.addEventListener('scroll', () => {
 const notes = document.querySelector('.reader-notes');
 const contentsDialog = document.querySelector('#reader-contents-dialog');
 const contentsTrigger = document.querySelector('.reader-contents-trigger');
-const wideReader = matchMedia('(min-width: 65rem)');
 const article = document.querySelector('.reader-article');
-const noteList = notes.querySelector('ol');
-const noteEntries = [...(noteList?.children ?? [])].map((note) => {
-  const backlink = note.querySelector('.note-return');
-  return { note, marker: backlink ? document.getElementById(backlink.hash.slice(1)) : null };
-});
-
-function alignNotes() {
-  if (!noteList) return;
-  notes.classList.toggle('reader-notes-aligned', wideReader.matches);
-  if (!wideReader.matches) {
-    noteList.style.removeProperty('min-height');
-    return;
-  }
-
-  const listRect = noteList.getBoundingClientRect();
-  // Viewport rectangles include CSS zoom, but the notes' CSS offsets do not.
-  const scale = noteList.currentCSSZoom || (listRect.width / noteList.offsetWidth) || 1;
-  const positions = noteEntries.map(({ note, marker }) => ({
-    note,
-    referenceTop: marker
-      ? (marker.getBoundingClientRect().top - listRect.top) / scale - parseFloat(getComputedStyle(note).paddingBlockStart)
-      : 0,
-    height: note.getBoundingClientRect().height / scale,
-  }));
-
-  let nextTop = 0;
-  for (const { note, referenceTop, height } of positions) {
-    const top = Math.max(nextTop, referenceTop);
-    note.style.top = `${top}px`;
-    nextTop = top + height + 4;
-  }
-  noteList.style.minHeight = `${Math.ceil(nextTop)}px`;
-}
-
-const phoneReader = matchMedia('(max-width: 44rem)');
 let referenceHighlight;
 let returnedReference;
 let highlightTimer;
@@ -99,7 +63,6 @@ function drawReferenceHighlight() {
 notes.addEventListener('click', event => {
   const link = event.target.closest('a.note-return');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (!phoneReader.matches && !document.documentElement.hasAttribute('data-desktop-split')) return;
   const marker = document.getElementById(link.hash.slice(1));
   if (!marker) return;
 
@@ -119,18 +82,8 @@ notes.addEventListener('click', event => {
   }, 5000);
 });
 
-const readerResize = new ResizeObserver(() => {
-  alignNotes();
-  drawReferenceHighlight();
-});
-readerResize.observe(article);
-for (const block of notes.querySelectorAll('.reader-record, .reader-tags')) {
-  readerResize.observe(block);
-}
-wideReader.addEventListener('change', alignNotes);
-window.addEventListener('resize', alignNotes);
-document.fonts?.ready.then(alignNotes);
-alignNotes();
+new ResizeObserver(drawReferenceHighlight).observe(article);
+window.addEventListener('resize', drawReferenceHighlight);
 
 if (typeof contentsDialog.showModal === 'function') {
   contentsTrigger.hidden = false;
@@ -143,9 +96,6 @@ if (typeof contentsDialog.showModal === 'function') {
     contentsDialog.close();
     location.hash = link.hash;
     document.getElementById(link.hash.slice(1)).focus({ preventScroll: true });
-  });
-  wideReader.addEventListener('change', (event) => {
-    if (event.matches && contentsDialog.open) contentsDialog.close();
   });
 }
 

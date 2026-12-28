@@ -21,6 +21,14 @@
   const menuToggle = masthead.querySelector('.mobile-menu-toggle');
   if (menuToggle) {
     const primaryNavigation = masthead.querySelector('#primary-navigation');
+    for (const link of primaryNavigation.querySelectorAll('a')) {
+      const wrapper = document.createElement('span');
+      const label = document.createElement('span');
+      label.className = 'underline-label';
+      label.append(...link.childNodes);
+      wrapper.append(label);
+      link.append(wrapper);
+    }
     const phoneMenu = matchMedia('(max-width: 44rem)');
     menuToggle.hidden = false;
     masthead.dataset.mobileMenu = 'closed';

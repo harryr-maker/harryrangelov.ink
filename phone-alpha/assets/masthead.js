@@ -11,7 +11,7 @@
   new ResizeObserver(setScrollOffset).observe(masthead);
 
   if (location.protocol === 'https:') {
-    masthead.querySelector('.edition-languages')?.addEventListener('click', (event) => {
+    masthead.querySelector('.edition-languages')?.addEventListener('click', event => {
       const language = event.target.closest('a[hreflang]')?.hreflang;
       if (!['en', 'bg', 'fr'].includes(language)) return;
       document.cookie = `site_language=${language}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
@@ -21,7 +21,14 @@
   const menuToggle = masthead.querySelector('.mobile-menu-toggle');
   if (menuToggle) {
     const primaryNavigation = masthead.querySelector('#primary-navigation');
-    const phoneMenu = matchMedia('(max-width: 44rem)');
+    for (const link of primaryNavigation.querySelectorAll('a')) {
+      const wrapper = document.createElement('span');
+      const label = document.createElement('span');
+      label.className = 'underline-label';
+      label.append(...link.childNodes);
+      wrapper.append(label);
+      link.append(wrapper);
+    }
     menuToggle.hidden = false;
     masthead.dataset.mobileMenu = 'closed';
 
@@ -35,9 +42,8 @@
 
     menuToggle.addEventListener('click', () => setMenu(masthead.dataset.mobileMenu !== 'open'));
     primaryNavigation.addEventListener('click', (event) => {
-      if (phoneMenu.matches && event.target.closest('a')) setMenu(false);
+      if (event.target.closest('a')) setMenu(false);
     });
-    phoneMenu.addEventListener('change', () => setMenu(false));
     document.addEventListener('pointerdown', (event) => {
       if (!masthead.contains(event.target)) setMenu(false);
     });

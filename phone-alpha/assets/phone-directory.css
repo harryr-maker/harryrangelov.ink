@@ -1,0 +1,55 @@
+.phone-directory { display: none; }
+
+@media (max-width: 44rem) {
+  .classical > .masthead.sticky-masthead {
+    position: sticky;
+    inset-block-start: 0;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--rule) 45%, var(--ink));
+    border-radius: 0;
+    padding-block-start: max(.85rem, calc(env(safe-area-inset-top) / var(--masthead-scale, 1)));
+    background: color-mix(in srgb, var(--paper) 96%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .classical .sticky-masthead > .edition-languages {
+    background: none;
+    border: 0;
+    padding: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    transition: none;
+  }
+  .classical .sticky-masthead > .edition-languages:active {
+    scale: none;
+    box-shadow: none;
+  }
+  .classical .site-masthead:not([data-mobile-menu="open"]) > .section-nav {
+    display: none;
+  }
+
+  .classical .site-masthead > .mobile-menu-toggle:not([hidden]) {
+    min-inline-size: calc(44px / var(--masthead-scale, 1));
+    min-block-size: calc(44px / var(--masthead-scale, 1));
+  }
+
+  .lesson-booking .lesson-request-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lesson-request-fields > label {
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .lesson-request-fields > label > input {
+    width: 100%;
+    min-height: 44px;
+  }
+
+}
+
+@media (44rem < width <= 62rem) {
+  :root:not(.embedded-edition):has(body.classical:not(.book), body.teaching-landing) { zoom: 1; }
+}

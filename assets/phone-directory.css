@@ -27,10 +27,13 @@
     scale: none;
     box-shadow: none;
   }
-  .classical .sticky-masthead > .mobile-menu-toggle,
-  .classical .sticky-masthead[data-mobile-menu] > .section-nav,
-  .classical .site-masthead > .section-nav {
+  .classical .site-masthead:not([data-mobile-menu="open"]) > .section-nav {
     display: none;
+  }
+
+  .classical .site-masthead > .mobile-menu-toggle:not([hidden]) {
+    min-inline-size: calc(44px / var(--masthead-scale, 1));
+    min-block-size: calc(44px / var(--masthead-scale, 1));
   }
 
   .lesson-booking .lesson-request-fields {

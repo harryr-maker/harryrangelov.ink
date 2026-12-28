@@ -20,6 +20,9 @@
     if (!frame || event.source !== frame.contentWindow || event.origin !== origin) return;
     if (event.data?.type === 'lesson-booking-visibility' && typeof event.data.open === 'boolean') {
       frame.toggleAttribute('data-booking-open', event.data.open);
+    } else if (event.data?.type === 'lesson-close') {
+      if (history.state?.editorialLesson) history.back();
+      else closeLesson();
     }
   });
 
@@ -51,21 +54,12 @@
 
     const panel = document.createElement('section');
     panel.className = 'teaching-panel';
-    const back = document.createElement('button');
-    back.type = 'button';
-    back.className = 'back-link';
-    back.textContent = document.documentElement.lang === 'bg' ? 'Към уроците' : 'Back to Lessons';
     const frame = document.createElement('iframe');
     frame.title = link.innerText.replace(/\s+/g, ' ').trim();
     const frameContainer = document.createElement('div');
     frameContainer.className = 'teaching-frame';
     frameContainer.append(frame);
-    panel.append(back, frameContainer);
-
-    back.addEventListener('click', () => {
-      if (history.state?.editorialLesson) history.back();
-      else closeLesson();
-    });
+    panel.append(frameContainer);
 
     try {
       if (animate && !motion.matches && typeof link.animate === 'function') {
@@ -82,8 +76,7 @@
       headings.hidden = true;
       frame.src = link.href;
       index.append(panel);
-      if (!phone.matches) back.focus({ preventScroll: true });
-      else if (focusTitle) frame.focus({ preventScroll: true });
+      if (focusTitle) frame.focus({ preventScroll: true });
       panel.scrollIntoView({ block: 'start', behavior: motion.matches ? 'instant' : 'smooth' });
     } finally {
       if (currentNavigation === navigation) opening = false;
