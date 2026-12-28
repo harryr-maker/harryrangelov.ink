@@ -21,8 +21,8 @@ export default function chooseSiteLanguage(request, context) {
 
   if (!isSiteLanguage(language) || language === "en") return;
 
-  const phoneEdition = destination.pathname.startsWith("/phone-alpha");
-  destination.pathname = `${phoneEdition ? "/phone-alpha" : ""}/index.${language}.html`;
+  const phoneEdition = destination.pathname === "/phone-folio" || destination.pathname === "/phone-folio/";
+  destination.pathname = `${phoneEdition ? "/phone-folio" : ""}/index.${language}.html`;
   destination.searchParams.delete("lang");
   return new Response(null, {
     status: 302,
@@ -34,5 +34,5 @@ export default function chooseSiteLanguage(request, context) {
 }
 
 export const config = {
-  path: ["/", "/phone-alpha", "/phone-alpha/"],
+  path: ["/", "/phone-folio", "/phone-folio/"],
 };
