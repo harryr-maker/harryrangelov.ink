@@ -161,7 +161,6 @@ phoneBranches.addEventListener('change', arrangeBranches);
 const compactSectionLinks = new Map([
   ['#research', '#phone-research'],
   ['#music', '#phone-music'],
-  ['#literature', '#phone-poetry'],
   ['#about', '#phone-about'],
 ]);
 const sectionLinks = [...primaryNavigation.querySelectorAll('a[href^="#"]')].map(link => [link, link.getAttribute('href')]);
