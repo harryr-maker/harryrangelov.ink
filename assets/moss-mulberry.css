@@ -1,0 +1,132 @@
+/* Moss & Mulberry · Defined. Load last on editorial and Phone Folio pages. */
+:root {
+  --site-paper: #f2f1e7;
+  --site-masthead: #e6ecdf;
+  --site-sage: #cbdcc0;
+  --site-primary: #294b36;
+  --site-primary-ink: #fff9ee;
+  --site-mulberry: #6c3552;
+  --site-research-rule: #73425d;
+  --site-meta: #596354;
+  --site-label: #50624e;
+  --site-highlight: #e8dee5;
+}
+
+:root:not(.embedded-edition) {
+  color-scheme: light;
+  background: var(--site-paper);
+  filter: none;
+}
+
+body.classical,
+body.classical.folio-phone {
+  --paper: var(--site-paper);
+  --ink: #29352d;
+  --title-color: #203f2c;
+  --text-grey: #404b42;
+  --editorial-accent: #456149;
+  --rule: #9dad93;
+  --panel-border: #738571;
+  --panel-fill: var(--site-sage);
+  --desktop-button-fill: #e6ebdd;
+  --folio-wash: var(--desktop-button-fill);
+  --action-ink: var(--title-color);
+  --action-border: var(--panel-border);
+  --action-fill: var(--desktop-button-fill);
+  --action-primary-fill: #dce8d7;
+  --mobile-button-border: var(--panel-border);
+  --mobile-button-text: var(--title-color);
+}
+
+body.classical > header.masthead.sticky-masthead.site-masthead {
+  background: var(--site-masthead);
+  border-block-end-color: var(--rule);
+}
+
+.classical .site-masthead .section-nav > a:not([aria-current]) {
+  color: var(--text-grey);
+}
+
+html .classical .site-masthead > .mobile-menu-toggle[aria-expanded="true"] {
+  background-color: var(--action-fill);
+}
+
+:root .classical #main .research-highlights > section > h2 {
+  color: var(--site-label);
+}
+
+:root .classical #main .research-highlights > .ongoing-work {
+  background: var(--site-sage);
+  border-block-start-color: var(--site-research-rule);
+}
+
+.classical #main .ongoing-work .research-text-link {
+  color: var(--site-mulberry);
+}
+
+:root .classical #main :is(.publication-meta, .home-artwork figcaption),
+.classical .reader-record dt,
+.classical .reader-tags .reader-tag-label,
+body.classical > footer.site-footer {
+  color: var(--site-meta);
+}
+
+.classical .publication-meta .publication-type-badge {
+  color: var(--action-ink);
+  background: var(--action-fill);
+}
+
+:root .classical #main .research-highlights .recent-publications-all {
+  color: var(--site-primary-ink);
+  background-color: var(--site-primary);
+  border-color: var(--site-primary);
+}
+
+:root .classical #main .research-highlights .recent-publications-all:is(:hover, :focus-visible, :active) {
+  color: var(--site-primary-ink);
+  background-color: var(--title-color);
+  border-color: var(--title-color);
+}
+
+.classical .browse-tags li {
+  color: var(--action-ink);
+  background: var(--action-fill);
+}
+
+.classical .reader-contents a[aria-current] {
+  color: var(--site-mulberry);
+}
+
+.classical.article-reader .article-language-switch .article-language-input:checked + .back-link {
+  color: var(--site-primary-ink);
+  background-color: var(--site-primary);
+  border-color: var(--site-primary);
+}
+
+.classical .reader-reference-highlight,
+.classical .reader-notes > ol > li:is(:target, :focus) {
+  background: var(--site-highlight);
+  box-shadow: inset 0 0 0 1px var(--site-research-rule);
+}
+
+.classical :is(#reader-contents-dialog, .lesson-booking)::backdrop {
+  background: color-mix(in srgb, var(--ink) 44%, transparent);
+}
+
+.classical #lesson-request .lesson-format label:has(:checked),
+.classical .lesson-booking .lesson-slot[aria-pressed="true"] {
+  color: var(--title-color);
+  background-color: var(--action-primary-fill);
+  border-color: var(--site-primary);
+}
+
+.classical .contact-page form button {
+  color: var(--action-ink);
+  background: var(--action-fill);
+}
+
+@media (width > 44rem) and (hover: hover) and (pointer: fine) {
+  body.classical {
+    --handwritten-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 5' preserveAspectRatio='none'%3E%3Cpath d='M1 3.7 Q25 1.3 47 2.6 T84 2.6 Q104 1.7 119 2.9' fill='none' stroke='%23203f2c' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+}

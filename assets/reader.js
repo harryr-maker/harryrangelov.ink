@@ -56,7 +56,6 @@ function alignNotes() {
   noteList.style.minHeight = `${Math.ceil(nextTop)}px`;
 }
 
-const phoneReader = matchMedia('(max-width: 44rem)');
 let referenceHighlight;
 let returnedReference;
 let highlightTimer;
@@ -99,7 +98,7 @@ function drawReferenceHighlight() {
 notes.addEventListener('click', event => {
   const link = event.target.closest('a.note-return');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (!phoneReader.matches && !document.documentElement.hasAttribute('data-desktop-split')) return;
+  if (wideReader.matches) return;
   const marker = document.getElementById(link.hash.slice(1));
   if (!marker) return;
 

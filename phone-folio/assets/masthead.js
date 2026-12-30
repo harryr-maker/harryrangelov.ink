@@ -21,14 +21,6 @@
   const menuToggle = masthead.querySelector('.mobile-menu-toggle');
   if (menuToggle) {
     const primaryNavigation = masthead.querySelector('#primary-navigation');
-    for (const link of primaryNavigation.querySelectorAll('a')) {
-      const wrapper = document.createElement('span');
-      const label = document.createElement('span');
-      label.className = 'underline-label';
-      label.append(...link.childNodes);
-      wrapper.append(label);
-      link.append(wrapper);
-    }
     menuToggle.hidden = false;
     masthead.dataset.mobileMenu = 'closed';
 
@@ -37,6 +29,7 @@
       if (masthead.dataset.mobileMenu === state) return;
       masthead.dataset.mobileMenu = state;
       menuToggle.setAttribute('aria-expanded', String(open));
+      if (!open) primaryNavigation.querySelector('details[open]')?.removeAttribute('open');
       setScrollOffset();
     }
 

@@ -42,7 +42,7 @@ body.classical > .masthead.sticky-masthead.site-masthead {
 .classical .site-masthead > .section-nav > a:not(.phone-navigation-link) {
   padding: .35rem 0;
   font-size: 1.0626rem;
-  font-weight: 550;
+  font-weight: 600;
   line-height: 1.25;
 }
 .classical .site-masthead > .section-nav > a[aria-current] {

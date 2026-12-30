@@ -598,14 +598,11 @@ body.classical.article-reader { width: min(94%, 95rem); }
   }
 }
 
-@media (width > 44rem) and (hover: hover) and (pointer: fine) {
-  html:not([data-desktop-split]) .article-reader .reader-notes .note-return { display: none; }
-}
-
 @media (min-width: 65rem) {
   .reader-layout { grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr) minmax(11rem, 1.35fr); gap: clamp(1.25rem, 3vw, 3rem); }
   .reader-rail { align-self: start; padding: .35rem .8rem; }
   .reader-contents { position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow: auto; }
+  .classical.article-reader .reader-notes .note-return { display: none; }
   .reader-notes-aligned > ol { position: relative; }
   .reader-notes-aligned > ol > li { position: absolute; inset-inline: 0; }
   .reader-contents-trigger { display: none; }
